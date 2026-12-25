@@ -247,6 +247,8 @@
   let install = null; // the browser's own install offer (Chrome, Edge)
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; if (S.page === 'home') renderApk(); });
   window.addEventListener('appinstalled', () => { install = null; if (S.page === 'home') renderApk(); });
+  // The page moves into its own window once it is installed.
+  { const own = window.matchMedia('(display-mode: standalone)'); if (own.addEventListener) own.addEventListener('change', () => { if (S.page === 'home') renderApk(); }); }
   const N = window.Notify, ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* kept for this visit only */ } } };
   let picks = ls.get('epid_picks') || [], read = ls.get('epid_read') || [], feed = null, pushState = null;
   // Until feed.json has loaded, the dates in data.js are used.

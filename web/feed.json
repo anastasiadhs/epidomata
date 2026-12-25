@@ -224,8 +224,8 @@
    "type": "deadline",
    "date": "2026-12-31",
    "title": {
-    "el": "Επιστροφή ενοικίου: διορθώσεις έως 31/12/2026 αν δεν πληρωθήκατε",
-    "en": "Rent refund: fix errors by 31 Dec 2026 if you were not paid"
+    "el": "Δεν πήρατε επιστροφή ενοικίου; Διορθώσεις έως 31/12",
+    "en": "No rent refund yet? Fix errors by 31 Dec"
    }
   },
   {

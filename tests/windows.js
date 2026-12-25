@@ -29,14 +29,14 @@ const links = () => ps('links', UTF + 'Get-ChildItem "$env:APPDATA\\Microsoft\\W
   await p.evaluate(() => document.querySelector('#apkcard').scrollIntoView({ block: 'center' })); await wait(800); console.log('screen', shot('1-offer'));
   const own = async () => { for (const x of ctx.pages()) try { if (x.url().startsWith(U) && await x.evaluate(() => matchMedia('(display-mode: standalone)').matches)) return x; } catch (e) { /* closed */ } return null; };
   let app = null;
-  if (offer) { p.click('#btnInstall').catch(() => {}); await wait(4000); shot('2-question'); click(485, 399); /* "Install": the other button is the highlighted one */ for (let i = 0; i < 20 && !app; i++) { await wait(1000); app = await own(); } await wait(2500); shot('3-installed'); }
+  if (offer) { p.click('#btnInstall').catch(() => {}); await wait(4000); shot('2-question'); click(485, 399); /* "Install": the other button is the highlighted one */ for (let i = 0; i < 20 && !app; i++) { await wait(1000); app = await own(); } await wait(2500); shot('3-installed'); if (app) { click(573, 468); await wait(500); shot('3-ticked'); click(621, 556); /* a shortcut on the desktop too, then "Accept" */ await wait(3000); const t = await app.evaluate(() => document.querySelector('#apkcard').innerText); ok(/εγκατεστημένος|is installed/.test(t), 'the page knows that it is installed'); } }
   if (!ok(!!app, 'one click on "install" and it opens in its own window')) {
     const s = await b.newBrowserCDPSession(); try { await s.send('PWA.install', { manifestId: U + 'index.html', installUrlOrBundleUrl: U }); await s.send('PWA.launch', { manifestId: U + 'index.html' }); } catch (e) { console.log('second way:', e.message.slice(0, 200)); }
     for (let i = 0; i < 20 && !app; i++) { await wait(1000); app = await own(); } await wait(2000); shot('3-installed'); console.log('second way worked:', !!app);
   }
   const found = links(); ok(found.length > 0, 'shortcuts made: ' + found.map(x => path.basename(x)).join(', ')); if (!app) throw new Error('no app window');
 
-  await ctx.grantPermissions(['notifications'], { origin: ORIGIN }); await app.evaluate(() => { location.hash = 'alerts'; }); await app.waitForSelector('#btnPush', { timeout: 20000 }); await app.click('#btnPush'); await wait(2500);
+  { const bs = await b.newBrowserCDPSession(); await bs.send('Browser.setPermission', { permission: { name: 'notifications' }, setting: 'granted', origin: ORIGIN }); } await app.evaluate(() => { location.hash = 'alerts'; }); await app.waitForSelector('#btnPush', { timeout: 20000 }); await app.click('#btnPush'); await wait(2500);
   const ways = await app.evaluate(() => document.querySelector('#ways').innerText); ok(/Είναι ενεργές|They are on/.test(ways), 'reminders can be switched on'); console.log('checks by itself:', /ελέγχει μόνος του|checks on its own/.test(ways)); await app.evaluate(() => document.querySelector('#ways').scrollIntoView({ block: 'center' })); await wait(600); shot('4-reminders-on');
 
   // Five days before the next deadline.
@@ -46,7 +46,7 @@ const links = () => ps('links', UTF + 'Get-ChildItem "$env:APPDATA\\Microsoft\\W
   const s = await ctx.newCDPSession(app), regs = []; s.on('ServiceWorker.workerRegistrationUpdated', e => regs.push(...e.registrations)); await s.send('ServiceWorker.enable'); await wait(1500);
   const r = regs.find(x => x.scopeURL.startsWith(U) && !x.isDeleted); await app.evaluate(() => { location.hash = 'home'; }); await s.send('ServiceWorker.dispatchPeriodicSyncEvent', { origin: ORIGIN, registrationId: r.registrationId, tag: 'benefits' }); await wait(4000);
   const [w, h] = shot('5-reminder').split(' ').map(Number), list = await app.evaluate(async () => (await (await navigator.serviceWorker.ready).getNotifications()).map(x => ({ title: x.title, body: x.body, data: x.data }))); ok(list.some(x => x.title === ev.title.el || x.title === ev.title.en), 'the reminder is shown by Windows: ' + JSON.stringify(list));
-  click(w - 200, h - 130); await wait(4000); shot('6-clicked'); const at = await app.evaluate(() => location.hash); console.log('after a click on the reminder:', at, at === '#apply-' + ev.benefit ? '(right place)' : '');
+  click(w - 284, h - 86); await wait(4000); shot('6-clicked'); const at = await app.evaluate(() => location.hash); ok(at === '#apply-' + ev.benefit, 'a click on the reminder opens the benefit: ' + at);
 
   // Closed completely and started from the Start menu.
   ps('kill', 'Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force'); await wait(3000); const menu = found.find(x => /Start Menu/.test(x)) || found[0];
