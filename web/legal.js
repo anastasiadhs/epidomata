@@ -2,6 +2,10 @@
 window.LEGAL = {
   owner: { name: { el: 'Άγγελος Αναστασιάδης, ιδιώτης', en: 'Angelos Anastasiadis, private individual' }, email: 'anastasiadhs.dev@gmail.com' },
   updated: { el: '25 Δεκεμβρίου 2026', en: '25 December 2026' },
+  warn: {
+    h: { el: 'Μη στέλνετε προσωπικά δεδομένα με email', en: 'Do not send personal data by email' },
+    p: { el: 'Ποτέ ΑΦΜ, ΑΜΚΑ, ταυτότητα, IBAN, κωδικούς Taxisnet, εισοδήματα ή στοιχεία υγείας. Δεν τα χρειαζόμαστε και δεν θα σας τα ζητήσουμε.', en: 'Never your tax or social security number, ID, IBAN, Taxisnet codes, income or health details. We do not need them and will never ask for them.' }
+  },
   terms: [
     { h: { el: 'Τι είναι αυτός ο ιστότοπος', en: 'What this site is' },
       p: { el: ['Είναι ένας δωρεάν, ανεξάρτητος οδηγός για τα επιδόματα στην Ελλάδα. Τον διαχειρίζεται ο Άγγελος Αναστασιάδης, ιδιώτης.', 'Δεν είναι ιστότοπος του Δημοσίου. Δεν συνδέεται με το gov.gr, τον ΟΠΕΚΑ, την ΑΑΔΕ, τη ΔΥΠΑ, τον e-ΕΦΚΑ ή άλλο φορέα και δεν ενεργεί για λογαριασμό τους.', 'Δεν υποβάλλει αιτήσεις και δεν ζητά ποτέ χρήματα, κωδικούς Taxisnet, ΑΦΜ, ΑΜΚΑ ή IBAN. Αν κάποιος σας τα ζητήσει στο όνομά μας, μην τα δώσετε.'],
@@ -9,6 +13,12 @@ window.LEGAL = {
     { h: { el: 'Το αποτέλεσμα είναι ενδεικτικό', en: 'The result is only an indication' },
       p: { el: ['Οι πληροφορίες είναι γενικές. Δεν αποτελούν νομική, φορολογική, λογιστική ή άλλη επαγγελματική συμβουλή.', 'Το «Πιθανό» δεν σημαίνει ότι δικαιούστε το επίδομα και το «Όχι» δεν σημαίνει ότι αποκλείεστε. Αποφασίζει μόνο ο αρμόδιος φορέας.', 'Τα ποσά είναι εκτιμήσεις. Οι κανόνες και οι προθεσμίες αλλάζουν και μπορεί να υπάρχουν λάθη ή καθυστερήσεις.', 'Πριν κάνετε αίτηση, αφήσετε μια προθεσμία να περάσει ή πάρετε οικονομική απόφαση, επιβεβαιώστε τα στοιχεία στην επίσημη σελίδα ή με τον λογιστή σας.'],
            en: ['The information is general. It is not legal, tax, accounting or other professional advice.', '“Likely” does not mean you are entitled to the benefit, and “No” does not mean you are excluded. Only the responsible agency decides.', 'Amounts are estimates. Rules and deadlines change, and there may be mistakes or delays.', 'Before you apply, let a deadline pass or make a financial decision, confirm the details on the official page or with your accountant.'] } },
+    { h: { el: 'Απαντάτε μόνο σε ό,τι θέλετε', en: 'Answer only what you want' },
+      p: { el: ['Καμία ερώτηση δεν είναι υποχρεωτική. Μπορείτε να αφήσετε κενό ό,τι δεν θέλετε να δηλώσετε. Τότε το αποτέλεσμα θα είναι λιγότερο ακριβές και θα σας λέει τι λείπει.'],
+           en: ['No question is required. You can leave blank anything you would rather not say. The result will then be less precise and will tell you what is missing.'] } },
+    { h: { el: 'Θέλουμε τη γνώμη σας', en: 'We want your feedback' },
+      p: { el: ['Στόχος μας είναι ο οδηγός να είναι όσο πιο απλός και εύχρηστος γίνεται για κάθε πολίτη. Αν θέλετε κάποια χρήσιμη αλλαγή, γράψτε μας στο anastasiadhs.dev@gmail.com.', 'Διαβάζουμε τις προτάσεις, αλλά δεν μπορούμε να υποσχεθούμε ότι θα γίνουν όλες. Μπορούμε να χρησιμοποιήσουμε μια ιδέα σας για να βελτιώσουμε τον οδηγό, χωρίς να αναφέρουμε το όνομά σας.'],
+           en: ['Our aim is for the guide to be as simple and easy to use as possible for everyone. If you would like a useful change, write to us at anastasiadhs.dev@gmail.com.', 'We read suggestions but cannot promise to act on all of them. We may use your idea to improve the guide, without mentioning your name.'] } },
     { h: { el: 'Πώς ενημερώνεται', en: 'How it is updated' },
       p: { el: ['Η έρευνα, τα κείμενα και οι καθημερινές ενημερώσεις γίνονται αυτόματα με τη βοήθεια τεχνητής νοημοσύνης. Δεν ελέγχονται όλα από άνθρωπο πριν δημοσιευθούν.', 'Κάθε επίδομα αναφέρει τις πηγές του, ώστε να μπορείτε να τις ελέγξετε.', 'Αν βρείτε λάθος, γράψτε μας και θα το διορθώσουμε.'],
            en: ['The research, texts and daily updates are produced automatically with the help of artificial intelligence. Not everything is reviewed by a person before it goes live.', 'Every benefit lists its sources so you can check them.', 'If you find a mistake, tell us and we will correct it.'] } },
@@ -36,8 +46,8 @@ window.LEGAL = {
       p: { el: ['Ο ιστότοπος και το αρχείο της εφαρμογής φιλοξενούνται στο GitHub (GitHub, Inc., ΗΠΑ). Όπως κάθε διακομιστής, το GitHub καταγράφει τη διεύθυνση IP των επισκεπτών για λόγους ασφάλειας. Εμείς δεν έχουμε πρόσβαση σε αυτά τα αρχεία. Δείτε τη δήλωση απορρήτου του GitHub: docs.github.com/site-policy/privacy-policies', 'Αν ανοίξετε σύνδεσμο προς άλλη σελίδα, ισχύει η πολιτική εκείνης της σελίδας.'],
            en: ['The website and the app file are hosted on GitHub (GitHub, Inc., USA). Like any server, GitHub logs visitors’ IP addresses for security. We have no access to those logs. See GitHub’s privacy statement: docs.github.com/site-policy/privacy-policies', 'If you open a link to another site, that site’s policy applies.'] } },
     { h: { el: 'Αν μας γράψετε', en: 'If you write to us' },
-      p: { el: ['Υπεύθυνος για τα στοιχεία σας είναι ο Άγγελος Αναστασιάδης (anastasiadhs.dev@gmail.com). Κρατάμε τη διεύθυνση email και το μήνυμά σας μόνο για να σας απαντήσουμε και να διορθώσουμε λάθη, και μετά τα διαγράφουμε.', 'Το email μας είναι στο Gmail της Google. Μη μας στέλνετε ΑΦΜ, ΑΜΚΑ, κωδικούς ή στοιχεία υγείας. Δεν τα χρειαζόμαστε.'],
-           en: ['The person responsible for your data is Angelos Anastasiadis (anastasiadhs.dev@gmail.com). We keep your email address and message only to answer you and correct mistakes, and then delete them.', 'Our email is on Google’s Gmail. Do not send us tax or social security numbers, passwords or health details. We do not need them.'] } },
+      p: { el: ['Υπεύθυνος για τα στοιχεία σας είναι ο Άγγελος Αναστασιάδης (anastasiadhs.dev@gmail.com). Κρατάμε τη διεύθυνση email και το μήνυμά σας μόνο για να σας απαντήσουμε και να διορθώσουμε λάθη, και μετά τα διαγράφουμε.', 'Το email μας είναι στο Gmail της Google.'],
+           en: ['The person responsible for your data is Angelos Anastasiadis (anastasiadhs.dev@gmail.com). We keep your email address and message only to answer you and correct mistakes, and then delete them.', 'Our email is on Google’s Gmail.'], }, warn: true },
     { h: { el: 'Τα δικαιώματά σας', en: 'Your rights' },
       p: { el: ['Ο νόμος σάς δίνει δικαίωμα πρόσβασης, διόρθωσης, διαγραφής και εναντίωσης για τα προσωπικά σας δεδομένα. Εμείς δεν κρατάμε δεδομένα σας, εκτός αν μας γράψετε. Για οποιοδήποτε αίτημα, στείλτε μας email.', 'Μπορείτε να κάνετε καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα: www.dpa.gr'],
            en: ['The law gives you the right to access, correct, delete and object to the use of your personal data. We hold no data about you unless you write to us. For any request, send us an email.', 'You can complain to the Hellenic Data Protection Authority: www.dpa.gr'] } }

@@ -1,7 +1,9 @@
 /* Eligibility engine for the Greek benefits guide.
  * Pure functions: evaluate(answers) -> { d, results }.
  * Every reason carries Greek and English text. Thresholds follow the sources
- * listed in data.js and were checked on 21 Dec 2026. Results are indicative.
+ * listed in data.js. Results are indicative.
+ * A question left blank (or 'skip') is never read as 0 or "no": the reason becomes
+ * 'check', or the whole benefit 'unk' when the blank decides if it applies at all.
  */
 (function (root) {
   'use strict';
@@ -36,7 +38,10 @@
     birth: { gr: 0, eu: 0, prot: 12, homog: 0, third: 12 },
   };
 
-  function derive(a) {
+  function derive(given) {
+    const a = {};
+    Object.keys(given).forEach(k => { const v = given[k]; if (v !== '' && v !== 'skip' && v !== null && v !== undefined) a[k] = v; });
+    const miss = k => a[k] === undefined;
     const married = a.marital === 'married';
     const adults = Math.max(married ? 2 : 1, int(a.adults, 1));
     const minors = Math.max(0, int(a.minors, 0));
@@ -45,7 +50,7 @@
     const income = Math.max(0, num(a.income, 0));
     const six = num(a.income6, null);
     return {
-      a, married, adults, minors, students, kids,
+      a, miss, hh: ['marital', 'adults', 'minors', 'students'].some(miss), married, adults, minors, students, kids,
       sp: !married && kids > 0,
       members: adults + minors,
       age: int(a.age, 0),
@@ -69,7 +74,7 @@
       days14: num(a.days14, null),
       resigned: a.resigned === 'yes',
       baby: a.baby || 'none',
-      mom: a.mom || 'employee',
+      mom: a.mom || '',
       ins2y: num(a.ins2y, null),
       dis: a.dis || 'none',
       pension: a.pension || 'none',
@@ -87,6 +92,45 @@
     return { id, status, reasons, est: est || null, win: win || null };
   }
   const na = (id, el, en) => result(id, [T(null, el, en)], null, null, 'na');
+
+  const unk = (id, el, en) => result(id, [T('check', el, en)], null, null, 'unk');
+
+  function residence(d, table) {
+    const all = Object.values(table), lo = Math.min(...all), hi = Math.max(...all);
+    if (d.miss('res')) {
+      return d.miss('cit')
+        ? T('check', 'Δεν γράψατε πόσα έτη ζείτε στην Ελλάδα. Απαιτούνται <0> έως <1>, ανάλογα με την ιθαγένεια.', 'You did not say how long you have lived in Greece. <0> to <1> years are required, depending on citizenship.', lo, hi)
+        : T('check', 'Δεν γράψατε πόσα έτη ζείτε στην Ελλάδα. Απαιτούνται <0>.', 'You did not say how long you have lived in Greece. <0> years are required.', table[d.cit]);
+    }
+    if (!d.miss('cit')) return resReason(d, table[d.cit]);
+    if (d.res >= hi) return resReason(d, hi);
+    if (d.res < lo) return resReason(d, lo);
+    return T('check', 'Διαμονή στην Ελλάδα: <0> έτη. Απαιτούνται <1> έως <2>, ανάλογα με την ιθαγένεια.', 'Residence in Greece: <0> years. <1> to <2> are required, depending on citizenship.', d.res, lo, hi);
+  }
+
+  // Compares an amount with its limit. With household answers missing, `lim` is the lowest possible
+  // limit, so being under it is certain but being over it is not.
+  const WHAT = {
+    income: ['Εισόδημα', 'Income', 'εισόδημα', 'your income'],
+    property: ['Αξία ακινήτων', 'Property value', 'αξία ακινήτων', 'the value of your property'],
+    deposits: ['Καταθέσεις και επενδύσεις', 'Deposits and investments', 'καταθέσεις', 'your deposits'],
+    income6: ['Εισόδημα 6 μηνών', 'Six-month income', 'εισόδημα', 'your income'],
+  };
+  function under(d, key, lim, missing) {
+    const w = WHAT[key];
+    if (missing === undefined ? d.miss(key) : missing) {
+      return d.hh
+        ? T('check', 'Δεν γράψατε ' + w[2] + '. Το όριο είναι τουλάχιστον {0}, ανάλογα με το νοικοκυριό.', 'You did not give ' + w[3] + '. The limit is at least {0}, depending on the household.', lim)
+        : T('check', 'Δεν γράψατε ' + w[2] + '. Το όριο για εσάς είναι {0}.', 'You did not give ' + w[3] + '. The limit for you is {0}.', lim);
+    }
+    if (d[key] <= lim) return T(true, w[0] + ' {0} ≤ {1}.', w[1] + ' {0} ≤ {1}.', d[key], lim);
+    if (d.hh) return T('check', w[0] + ' {0}. Το όριο εξαρτάται από το νοικοκυριό, που δεν το γράψατε ολόκληρο.', w[1] + ' {0}. The limit depends on your household, which you did not fill in completely.', d[key]);
+    return T(false, w[0] + ' {0}: πάνω από το όριο των {1}.', w[1] + ' {0}: above the {1} limit.', d[key], lim);
+  }
+  const luxuryReason = d => (d.miss('luxury')
+    ? T('check', 'Δεν απαντήσατε για τον φόρο πολυτελούς διαβίωσης. Όποιος τον πληρώνει αποκλείεται.', 'You did not answer about luxury living tax. Anyone who pays it is excluded.')
+    : d.luxury ? T(false, 'Ο φόρος πολυτελούς διαβίωσης ή σχετικές δαπάνες αποκλείουν την παροχή.', 'Luxury living tax or related expenses rule this out.') : null);
+  const BABY = ['Δεν απαντήσατε για εγκυμοσύνη ή πρόσφατη γέννηση. Αν σας αφορά, δείτε τα κριτήρια παρακάτω.', 'You did not answer about pregnancy or a recent birth. If it applies to you, see the criteria below.'];
 
   const resReason = (d, need) => (d.res >= need
     ? T(true, 'Διαμονή στην Ελλάδα: <0> έτη (απαιτούνται <1>).', 'Residence in Greece: <0> years (<1> required).', d.res, need)
@@ -107,12 +151,18 @@
   /* ---------- Family ---------- */
 
   function a21(d) {
+    if (d.kids === 0 && (d.miss('minors') || d.miss('students'))) return unk('a21', 'Δεν γράψατε αν έχετε παιδιά. Αν έχετε, δείτε τα κριτήρια παρακάτω.', 'You did not say if you have children. If you do, see the criteria below.');
     if (d.kids === 0) return na('a21', 'Δεν δηλώσατε εξαρτώμενα τέκνα.', 'You did not list any dependent children.');
     const rs = [];
     rs.push(T(null, 'Εξαρτώμενα τέκνα: <0>.', 'Dependent children: <0>.', d.kids));
-    rs.push(resReason(d, NEED.a21[d.cit]));
+    rs.push(residence(d, NEED.a21));
     rs.push(taxReason(d));
     const sc = scale(d.married, d.kids);
+    const pay = b => { let m = 0; for (let i = 1; i <= d.kids; i++) m += (i <= 2 ? [70, 42, 28] : [140, 84, 56])[b]; return m; };
+    if (d.miss('income') || (d.hh && d.income / sc > 15000)) {
+      rs.push(T('check', 'Το ισοδύναμο εισόδημα της οικογένειας πρέπει να είναι έως {0}. Δεν γράψατε όλα τα στοιχεία που χρειάζονται για να το υπολογίσουμε.', 'The family’s equivalised income must be up to {0}. You did not give everything needed to work it out.', 15000));
+      return result('a21', rs, EST('{0} έως {1} / μήνα', '{0} to {1} / month', pay(2), pay(0)), a21Win());
+    }
     const eq = d.income / sc;
     const band = eq <= 6000 ? 0 : eq <= 10000 ? 1 : eq <= 15000 ? 2 : -1;
     const label = ['Α', 'Β', 'Γ'][band];
@@ -125,27 +175,27 @@
       'Equivalised income {0} (income {1} ÷ scale <2>): band ' + label + '.', eq, d.income, sc));
     rs.push(T(null, 'Τα παιδιά πρέπει να φοιτούν στην υποχρεωτική εκπαίδευση με επαρκή παρακολούθηση.',
       'Children must attend compulsory school with adequate attendance.'));
-    let monthly = 0;
-    for (let i = 1; i <= d.kids; i++) monthly += (i <= 2 ? [70, 42, 28] : [140, 84, 56])[band];
     return result('a21', rs,
-      EST('≈ {0} / μήνα', '≈ {0} / month', monthly), a21Win());
+      EST('≈ {0} / μήνα', '≈ {0} / month', pay(band)), a21Win());
   }
   const a21Win = () => W('deadline',
     'Η πλατφόρμα Α21 άνοιξε ξανά στις 22/12/2026 για νέες αιτήσεις και τροποποιήσεις του 2026 έως 15/1/2027 (23:59). Συμπληρωματική πληρωμή: 29/1/2027.',
     'The A21 platform reopened on 22 Dec 2026 for new 2026 applications and changes until 15 Jan 2027 (23:59). Supplementary payment: 29 Jan 2027.');
 
   function birth(d) {
+    if (d.miss('baby')) return unk('birth', ...BABY);
     if (d.baby === 'none') return na('birth', 'Δεν δηλώσατε εγκυμοσύνη ή πρόσφατη γέννηση.', 'No pregnancy or recent birth was listed.');
     const n = Math.max(1, d.kids + (d.baby === 'pregnant' ? 1 : 0));
     const amount = n === 1 ? 2400 : n === 2 ? 2700 : n === 3 ? 3000 : 4500 + 1000 * (n - 4);
     const rs = [];
-    const need = NEED.birth[d.cit];
-    rs.push(need === 0
+    rs.push(!d.miss('cit') && NEED.birth[d.cit] === 0
       ? T(true, 'Η μητέρα ή ο κηδεμόνας ζει νόμιμα και μόνιμα στην Ελλάδα.', 'The mother or custodian lives legally and permanently in Greece.')
-      : resReason(d, need));
+      : residence(d, NEED.birth));
     const sc = scale(d.married, n);
     const eq = d.income / sc;
-    rs.push(eq <= 40000
+    rs.push(d.miss('income') || (d.hh && eq > 40000)
+      ? T('check', 'Το ισοδύναμο εισόδημα πρέπει να είναι έως {0}. Δεν γράψατε όλα τα στοιχεία που χρειάζονται για να το υπολογίσουμε.', 'Equivalised income must be up to {0}. You did not give everything needed to work it out.', 40000)
+      : eq <= 40000
       ? T(true, 'Ισοδύναμο εισόδημα {0} ≤ {1}.', 'Equivalised income {0} ≤ {1}.', eq, 40000)
       : T(false, 'Ισοδύναμο εισόδημα {0} πάνω από το όριο των {1}.', 'Equivalised income {0} is above the {1} limit.', eq, 40000));
     if (d.baby === 'b3_8') {
@@ -157,17 +207,20 @@
     }
     rs.push(T(null, 'Το παιδί πρέπει να γεννηθεί ζωντανό στην Ελλάδα.', 'The child must be born alive in Greece.'));
     return result('birth', rs,
-      EST('{0} συνολικά (2 δόσεις)', '{0} in total (2 instalments)', amount),
+      d.miss('minors') || d.miss('students') ? EST('από {0} συνολικά (2 δόσεις)', 'from {0} in total (2 instalments)', amount) : EST('{0} συνολικά (2 δόσεις)', '{0} in total (2 instalments)', amount),
       W('deadline', 'Αίτηση εντός 3 μηνών από τη γέννηση, συνήθως στο μαιευτήριο.', 'Apply within 3 months of the birth, usually at the maternity hospital.'));
   }
 
   function maternity(d) {
+    if (d.miss('baby')) return unk('maternity', ...BABY);
     if (d.baby === 'none') return na('maternity', 'Δεν δηλώσατε εγκυμοσύνη ή πρόσφατη γέννηση.', 'No pregnancy or recent birth was listed.');
-    if (d.mom !== 'employee') {
+    if (!d.miss('mom') && d.mom !== 'employee') {
       return result('maternity', [T(false, 'Το επίδομα αυτό αφορά ασφαλισμένες μισθωτές. Για αυτοαπασχολούμενες δείτε την Ειδική παροχή προστασίας μητρότητας.',
         'This allowance covers insured employees. Self-employed mothers should look at the Special maternity protection benefit.')]);
     }
-    const rs = [T(true, 'Εργάζεστε ως μισθωτή.', 'You work as an employee.')];
+    const rs = [d.miss('mom')
+      ? T('check', 'Δεν απαντήσατε για την εργασία της μητέρας. Το επίδομα αφορά ασφαλισμένες μισθωτές.', 'You did not answer about the mother’s work. This allowance covers insured employees.')
+      : T(true, 'Εργάζεστε ως μισθωτή.', 'You work as an employee.')];
     if (d.ins2y === null) rs.push(T('check', 'Χρειάζονται 200 ημέρες ασφάλισης στα 2 τελευταία έτη (ή 120 σε 15 μήνες αν ασφαλίζεστε σε περισσότερα ταμεία).',
       'You need 200 insurance days in the last 2 years (or 120 in 15 months if insured with several funds).'));
     else if (d.ins2y >= 200) rs.push(T(true, 'Ημέρες ασφάλισης: <0> (απαιτούνται 200 στα 2 έτη).', 'Insurance days: <0> (200 required over 2 years).', d.ins2y));
@@ -181,13 +234,16 @@
   }
 
   function protection(d) {
+    if (d.miss('baby')) return unk('protection', ...BABY);
     if (d.baby === 'none') return na('protection', 'Δεν δηλώσατε εγκυμοσύνη ή πρόσφατη γέννηση.', 'No pregnancy or recent birth was listed.');
-    if (d.mom !== 'employee' && d.mom !== 'self') {
+    if (!d.miss('mom') && d.mom !== 'employee' && d.mom !== 'self') {
       return result('protection', [T(false, 'Η παροχή αφορά εργαζόμενες μητέρες (μισθωτές ή ασφαλισμένες ως μη μισθωτές στον e-ΕΦΚΑ).',
         'The benefit is for working mothers (employees, or insured as self-employed with e-EFKA).')]);
     }
     const rs = [
-      d.mom === 'employee'
+      d.miss('mom')
+        ? T('check', 'Δεν απαντήσατε για την εργασία της μητέρας. Η παροχή αφορά εργαζόμενες μητέρες.', 'You did not answer about the mother’s work. The benefit is for working mothers.')
+        : d.mom === 'employee'
         ? T(true, 'Εργάζεστε ως μισθωτή στον ιδιωτικό τομέα.', 'You work as a private-sector employee.')
         : T('check', 'Η ΔΥΠΑ διευκρίνισε (Νοέμβριος 2025) ότι καλύπτονται και αυτοαπασχολούμενες με υποχρεωτική ασφάλιση στον e-ΕΦΚΑ ως μη μισθωτές.',
           'DYPA clarified (Nov 2025) that self-employed mothers with mandatory e-EFKA insurance as non-employed are covered.'),
@@ -206,17 +262,20 @@
   const HOUSING_INC = [7000, 10500, 14000, 17500, 21000];
 
   function housing(d) {
+    if (d.miss('housing')) return unk('housing', 'Δεν απαντήσατε αν νοικιάζετε. Αν νοικιάζετε, δείτε τα κριτήρια παρακάτω.', 'You did not say if you rent. If you do, see the criteria below.');
     if (d.housing !== 'rent') return na('housing', 'Το επίδομα στέγασης αφορά όσους νοικιάζουν την κύρια κατοικία τους.', 'The housing allowance is for people who rent their main home.');
     const tier = Math.min(5, d.members + (d.sp && d.minors > 0 ? 1 : 0)) - 1;
     const rs = [];
-    rs.push(resReason(d, NEED.housing[d.cit]));
+    rs.push(residence(d, NEED.housing));
     rs.push(taxReason(d));
     rs.push(d.lease === 'yes'
       ? T(true, 'Υπάρχει δηλωμένο ηλεκτρονικό μισθωτήριο.', 'An electronic lease has been declared.')
       : d.lease === 'no'
         ? T(false, 'Απαιτείται ηλεκτρονικό μισθωτήριο, δηλωμένο στην ΑΑΔΕ, για όλη τη διάρκεια της παροχής.', 'A declared electronic lease covering the whole benefit period is required.')
         : T('check', 'Βεβαιωθείτε ότι ο ιδιοκτήτης έχει δηλώσει ηλεκτρονικό μισθωτήριο.', 'Make sure the landlord has declared an electronic lease.'));
-    rs.push(d.relLandlord
+    rs.push(d.miss('relLandlord')
+      ? T('check', 'Δεν απαντήσατε για τον ιδιοκτήτη. Αποκλείονται ενοικιάσεις από σύζυγο, σύντροφο ή συγγενή α΄ βαθμού.', 'You did not answer about the landlord. Rentals from a spouse, partner or first-degree relative are excluded.')
+      : d.relLandlord
       ? T(false, 'Αποκλείονται ενοικιάσεις από σύζυγο, σύντροφο ή συγγενή α΄ βαθμού.', 'Rentals from a spouse, partner or first-degree relative are excluded.')
       : T(true, 'Ο ιδιοκτήτης δεν είναι στενός συγγενής.', 'The landlord is not a close relative.'));
     rs.push(d.elec === 'yes'
@@ -225,36 +284,31 @@
         ? T(false, 'Ο λογαριασμός ρεύματος της μισθωμένης κατοικίας πρέπει να είναι στο όνομά σας ή μέλους του νοικοκυριού.', 'The electricity contract for the rented home must be in your or a household member’s name.')
         : T('check', 'Ελέγξτε ότι το ρεύμα είναι στο όνομα μέλους του νοικοκυριού.', 'Check that the electricity contract is in a household member’s name.'));
     const incLim = HOUSING_INC[tier];
-    rs.push(d.income <= incLim
-      ? T(true, 'Εισόδημα {0} ≤ {1}.', 'Income {0} ≤ {1}.', d.income, incLim)
-      : T(false, 'Εισόδημα {0} πάνω από το όριο των {1} για το νοικοκυριό σας.', 'Income {0} is above the {1} limit for your household.', d.income, incLim));
+    rs.push(under(d, 'income', incLim));
     const propLim = Math.min(180000, 120000 + 15000 * (d.members - 1));
-    rs.push(d.property <= propLim
-      ? T(true, 'Αξία ακινήτων {0} ≤ {1}.', 'Property value {0} ≤ {1}.', d.property, propLim)
-      : T(false, 'Αξία ακινήτων {0} πάνω από το όριο των {1}.', 'Property value {0} is above the {1} limit.', d.property, propLim));
-    rs.push(d.deposits <= incLim
-      ? T(true, 'Καταθέσεις και επενδύσεις {0} ≤ {1}.', 'Deposits and investments {0} ≤ {1}.', d.deposits, incLim)
-      : T(false, 'Καταθέσεις και επενδύσεις {0} πάνω από το όριο των {1}.', 'Deposits and investments {0} are above the {1} limit.', d.deposits, incLim));
-    if (d.luxury) rs.push(T(false, 'Φόρος πολυτελούς διαβίωσης ή σχετικές δαπάνες αποκλείουν την αίτηση.', 'Luxury living tax or related expenses rule out an application.'));
+    rs.push(under(d, 'property', propLim));
+    rs.push(under(d, 'deposits', incLim));
+    if (luxuryReason(d)) rs.push(luxuryReason(d));
     const amt = d.rent > 0 ? Math.min(d.rent, HOUSING_AMT[tier]) : HOUSING_AMT[tier];
-    return result('housing', rs, EST('≈ {0} / μήνα (έως {1})', '≈ {0} / month (up to {1})', amt, HOUSING_AMT[tier]),
+    return result('housing', rs, d.miss('rent') || d.hh ? EST('έως {0} / μήνα', 'up to {0} / month', d.hh ? 210 : HOUSING_AMT[tier]) : EST('≈ {0} / μήνα (έως {1})', '≈ {0} / month (up to {1})', amt, HOUSING_AMT[tier]),
       W('open', 'Αιτήσεις όλο το χρόνο στο epidomastegasis.gr· έγκριση για 6 μήνες, μετά νέα αίτηση.', 'Apply any time at epidomastegasis.gr; approval lasts 6 months, then you reapply.'));
   }
 
   function rentRefund(d) {
+    if (d.miss('housing')) return unk('rent', 'Δεν απαντήσατε αν νοικιάζετε. Αν νοικιάζετε, δείτε τα κριτήρια παρακάτω.', 'You did not say if you rent. If you do, see the criteria below.');
     if (d.housing !== 'rent') return na('rent', 'Η επιστροφή ενοικίου αφορά όσους νοικιάζουν την κύρια κατοικία τους.', 'The rent refund is for people who rent their main home.');
     const rs = [];
     const k = d.kids;
     let incLim = 25000;
     if (d.married) incLim = 35000 + 5000 * k;
     else if (k > 0) incLim = 39000 + 5000 * (k - 1);
-    rs.push(d.income <= incLim
-      ? T(true, 'Εισόδημα {0} ≤ {1}.', 'Income {0} ≤ {1}.', d.income, incLim)
-      : T(false, 'Εισόδημα {0} πάνω από το όριο των {1}.', 'Income {0} is above the {1} limit.', d.income, incLim));
+    rs.push(under(d, 'income', incLim));
     const extra = (d.married ? 1 : 0) + k;
     const lenient = 120000 + 20000 * extra;
     const strict = 120000 + 20000 * Math.max(0, extra - (k > 0 ? 1 : 0));
-    rs.push(d.property <= strict
+    rs.push(d.miss('property') || d.hh
+      ? under(d, 'property', strict)
+      : d.property <= strict
       ? T(true, 'Αξία ακινήτων {0} ≤ {1}.', 'Property value {0} ≤ {1}.', d.property, strict)
       : d.property <= lenient
         ? T('check', 'Αξία ακινήτων {0}: κοντά στο όριο ({1}–{2}). Δείτε την απόφαση της ΑΑΔΕ.', 'Property value {0} is near the limit ({1}–{2}). See the AADE decision.', d.property, strict, lenient)
@@ -267,30 +321,28 @@
     rs.push(taxReason(d));
     const cap = 800 + 50 * k;
     const est = d.rent > 0 ? Math.min(d.rent, cap) : cap;
-    return result('rent', rs, EST('≈ {0} (ένα ενοίκιο, έως {1})', '≈ {0} (one month’s rent, up to {1})', est, cap),
+    return result('rent', rs, d.miss('rent') ? EST('ένα ενοίκιο, έως {0}', 'one month’s rent, up to {0}', cap) : EST('≈ {0} (ένα ενοίκιο, έως {1})', '≈ {0} (one month’s rent, up to {1})', est, cap),
       W('auto', 'Αυτόματη πίστωση τον Νοέμβριο, χωρίς αίτηση. Ο Νοέμβριος 2027 θα καλύψει ενοίκια του 2026. Αν το δικαιούστε και δεν πληρωθήκατε φέτος, διορθώστε IBAN ή Ε1 έως 31/12/2026.', 'Paid automatically in November, no application. November 2027 will cover rent paid in 2026. If you qualify but were not paid this year, fix your IBAN or E1 by 31 Dec 2026.'));
   }
 
   const HEAT_REF = { oil: 300, gas: 325, lpg: 300, wood: 350, pellet: 360, district: 350, electric: 380 };
 
   function heating(d) {
-    if (!d.housing) return na('heating', 'Συμπληρώστε πρώτα τα στοιχεία κατοικίας.', 'Please fill in your housing details first.');
+    if (d.miss('heating')) return unk('heating', 'Δεν απαντήσατε πώς θερμαίνεστε. Δείτε τα κριτήρια παρακάτω.', 'You did not say how you heat your home. See the criteria below.');
     if (d.heating === 'none') return na('heating', 'Δεν δηλώσατε θέρμανση στην κύρια κατοικία.', 'You did not list heating in your main home.');
     const k = d.kids;
     const rs = [];
     let incLim = d.married ? 24000 : d.sp ? 29000 : 16000;
     incLim += d.sp ? 5000 * Math.max(0, k - 1) : 5000 * k;
-    rs.push(d.income <= incLim
-      ? T(true, 'Εισόδημα {0} ≤ {1}.', 'Income {0} ≤ {1}.', d.income, incLim)
-      : T(false, 'Εισόδημα {0} πάνω από το όριο των {1}.', 'Income {0} is above the {1} limit.', d.income, incLim));
+    rs.push(under(d, 'income', incLim));
     const propLim = (d.married || d.sp ? 260000 : 200000) + 40000 * k;
-    rs.push(d.property <= propLim
-      ? T(true, 'Αξία ακινήτων {0} ≤ {1}.', 'Property value {0} ≤ {1}.', d.property, propLim)
-      : T(false, 'Αξία ακινήτων {0} πάνω από το όριο των {1}.', 'Property value {0} is above the {1} limit.', d.property, propLim));
-    rs.push(d.cars <= 2
+    rs.push(under(d, 'property', propLim));
+    rs.push(d.miss('cars')
+      ? T('check', 'Δεν απαντήσατε για τα αυτοκίνητα. Επιτρέπονται έως δύο επιβατικά.', 'You did not answer about cars. Up to two passenger cars are allowed.')
+      : d.cars <= 2
       ? T(true, 'Έως δύο επιβατικά αυτοκίνητα.', 'No more than two passenger cars.')
       : T(false, 'Περισσότερα από δύο επιβατικά αυτοκίνητα αποκλείουν το επίδομα.', 'More than two passenger cars rule out the allowance.'));
-    if (d.luxury) rs.push(T(false, 'Ο φόρος πολυτελούς διαβίωσης αποκλείει το επίδομα.', 'Luxury living tax rules out the allowance.'));
+    if (luxuryReason(d)) rs.push(luxuryReason(d));
     if (d.heating === 'electric') rs.push(T(null, 'Με θέρμανση ρεύματος αποκλείονται οι δικαιούχοι Κοινωνικού Οικιακού Τιμολογίου.', 'With electric heating, Social Home Tariff beneficiaries are excluded.'));
     if (d.heating === 'wood' || d.heating === 'pellet') rs.push(T(null, 'Καυσόξυλα και πέλετ: όχι σε Αθήνα–Πειραιά, Θεσσαλονίκη, Ιωάννινα και μόνο σε μικρούς οικισμούς με κλιματικό συντελεστή ≥ 0,8.', 'Wood and pellets: not in Athens–Piraeus, Thessaloniki or Ioannina, and only in small settlements with a climate factor ≥ 0.8.'));
     const base = Math.max(100, Math.round(HEAT_REF[d.heating] * 1.3 * (1 + 0.2 * k)));
@@ -309,34 +361,36 @@
     const g = 216 + 108 * (adultsEff - 1) + 54 * minorsE;
     const cap = Math.min(5832, 6 * g);
     const rs = [];
+    const noInc = d.miss('income') && d.miss('income6');
     rs.push(T(null, 'Εγγυημένο μηνιαίο ποσό για το νοικοκυριό σας: {0}.', 'Guaranteed monthly amount for your household: {0}.', g));
-    rs.push(d.income6 <= cap
-      ? T(true, 'Εισόδημα 6 μηνών {0} ≤ {1}.', 'Six-month income {0} ≤ {1}.', d.income6, cap)
-      : T(false, 'Εισόδημα 6 μηνών {0} πάνω από το όριο των {1}.', 'Six-month income {0} is above the {1} limit.', d.income6, cap));
+    if (d.miss('income6') && !noInc && d.income6 > cap && d.income6 <= 2 * cap) rs.push(T('check', 'Δεν γράψατε το εισόδημα των τελευταίων 6 μηνών. Με βάση το ετήσιο είναι περίπου {0}, ενώ το όριο είναι {1}.', 'You did not give your income for the last 6 months. From the yearly figure it is about {0}, and the limit is {1}.', d.income6, cap));
+    else if (d.miss('income6') && !noInc && d.income6 <= cap) rs.push(T(true, 'Εισόδημα 6 μηνών περίπου {0} (το μισό του ετήσιου) ≤ {1}.', 'Six-month income about {0} (half the yearly figure) ≤ {1}.', d.income6, cap));
+    else rs.push(under(d, 'income6', cap, noInc));
     const propLim = Math.min(150000, 90000 + 15000 * (d.members - 1));
-    rs.push(d.property <= propLim
-      ? T(true, 'Αξία ακινήτων {0} ≤ {1}.', 'Property value {0} ≤ {1}.', d.property, propLim)
-      : T(false, 'Αξία ακινήτων {0} πάνω από το όριο των {1}.', 'Property value {0} is above the {1} limit.', d.property, propLim));
+    rs.push(under(d, 'property', propLim));
     const depLim = 4800 + 2400 * (adultsEff - 1) + 1200 * minorsE;
-    rs.push(d.deposits <= depLim
-      ? T(true, 'Καταθέσεις και επενδύσεις {0} ≤ {1}.', 'Deposits and investments {0} ≤ {1}.', d.deposits, depLim)
-      : T(false, 'Καταθέσεις και επενδύσεις {0} πάνω από το όριο των {1}.', 'Deposits and investments {0} are above the {1} limit.', d.deposits, depLim));
-    rs.push(d.carsHigh
+    rs.push(under(d, 'deposits', depLim));
+    rs.push(d.miss('carsHigh')
+      ? T('check', 'Δεν απαντήσατε για την αξία των οχημάτων. Το όριο είναι 6.000 € (αντικειμενική αξία).', 'You did not answer about the value of your vehicles. The limit is €6,000 (objective value).')
+      : d.carsHigh
       ? T(false, 'Η αντικειμενική αξία των οχημάτων ξεπερνά τα 6.000 €.', 'The combined objective value of vehicles exceeds €6,000.')
       : T(true, 'Οχήματα έως 6.000 € αντικειμενικής αξίας.', 'Vehicles worth up to €6,000 (objective value).'));
-    if (d.luxury) rs.push(T(false, 'Φόρος πολυτελούς διαβίωσης ή σχετικές δαπάνες αποκλείουν το ΕΕΕ.', 'Luxury living tax or related expenses rule out the benefit.'));
+    if (luxuryReason(d)) rs.push(luxuryReason(d));
     rs.push(T(null, 'Απαιτείται νόμιμη μόνιμη διαμονή στην Ελλάδα και, για παιδιά σχολικής ηλικίας, επαρκής φοίτηση.', 'Legal permanent residence in Greece is required and, for school-age children, adequate school attendance.'));
     const pay = Math.max(0, g - d.income6 / 6);
-    return result('eee', rs, EST('≈ {0} / μήνα', '≈ {0} / month', Math.round(pay)),
+    return result('eee', rs, noInc ? EST('έως {0} / μήνα', 'up to {0} / month', g) : EST('≈ {0} / μήνα', '≈ {0} / month', Math.round(pay)),
       W('open', 'Αίτηση όλο το χρόνο, ηλεκτρονικά ή μέσω Κέντρου Κοινότητας.', 'Apply any time, online or through a Community Centre.'));
   }
 
   function unemployment(d) {
+    if (d.miss('emp')) return unk('unemployment', 'Δεν απαντήσατε για την εργασία σας. Αν χάσατε πρόσφατα τη δουλειά σας, δείτε τα κριτήρια παρακάτω.', 'You did not answer about your work. If you recently lost your job, see the criteria below.');
     if (d.emp !== 'lost' && d.emp !== 'unemp_long') {
       return na('unemployment', 'Αφορά όσους έχασαν πρόσφατα τη δουλειά τους ως μισθωτοί.', 'This applies to employees who recently lost their job.');
     }
     const rs = [];
-    rs.push(d.resigned
+    rs.push(d.miss('resigned')
+      ? T('check', 'Δεν απαντήσατε αν παραιτηθήκατε. Η οικειοθελής παραίτηση συνήθως δεν δίνει δικαίωμα επιδότησης.', 'You did not say if you resigned. Voluntary resignation usually does not qualify.')
+      : d.resigned
       ? T(false, 'Η οικειοθελής παραίτηση δεν δίνει δικαίωμα επιδότησης.', 'Voluntary resignation does not qualify for the benefit.')
       : T(true, 'Η εργασία έληξε με λήξη σύμβασης ή απόλυση.', 'The job ended through expiry or dismissal.'));
     if (d.days14 === null) rs.push(T('check', 'Χρειάζονται 125 ημέρες ασφάλισης (100 στις οικοδομές) στους 14 μήνες πριν τη λήξη, χωρίς τους 2 τελευταίους.',
@@ -362,14 +416,13 @@
       : d.elec === 'no'
         ? T(false, 'Η παροχή πρέπει να είναι στο όνομα του δικαιούχου ή του/της συζύγου.', 'The supply must be in the name of the applicant or spouse.')
         : T('check', 'Ελέγξτε ότι η παροχή είναι στο όνομά σας ή του/της συζύγου.', 'Check that the supply is in your or your spouse’s name.'));
-    if (d.income <= lim) rs.push(T(true, 'Εισόδημα {0} ≤ ενδεικτικό όριο {1} για <2> μέλη.', 'Income {0} ≤ indicative limit {1} for <2> members.', d.income, lim, d.members));
+    if (d.miss('income') || (d.hh && d.income > lim)) rs.push(under(d, 'income', lim));
+    else if (d.income <= lim) rs.push(T(true, 'Εισόδημα {0} ≤ ενδεικτικό όριο {1} για <2> μέλη.', 'Income {0} ≤ indicative limit {1} for <2> members.', d.income, lim, d.members));
     else if (d.income <= lim * 1.25) rs.push(T('check', 'Εισόδημα {0}: λίγο πάνω από το ενδεικτικό όριο {1} για <2> μέλη. Τα όρια έχουν αναπροσαρμοστεί, ελέγξτε στο idika.gr/kot.',
       'Income {0} is slightly above the indicative {1} limit for <2> members. Limits have been revised, so check idika.gr/kot.', d.income, lim, d.members));
     else rs.push(T(false, 'Εισόδημα {0} πάνω από το όριο των {1} για <2> μέλη.', 'Income {0} is above the {1} limit for <2> members.', d.income, lim, d.members));
     const propLim = Math.min(180000, 120000 + 15000 * (d.members - 1));
-    rs.push(d.property <= propLim
-      ? T(true, 'Αξία ακινήτων {0} ≤ {1}.', 'Property value {0} ≤ {1}.', d.property, propLim)
-      : T(false, 'Αξία ακινήτων {0} πάνω από το όριο των {1}.', 'Property value {0} is above the {1} limit.', d.property, propLim));
+    rs.push(under(d, 'property', propLim));
     if (d.dis === 'kepa67') rs.push(T(null, 'Με αναπηρία ≥ 67% τα εισοδηματικά όρια είναι υψηλότερα.', 'With a disability of 67% or more, the income limits are higher.'));
     return result('kot', rs, EST('έκπτωση στον λογαριασμό ρεύματος', 'discount on the electricity bill'),
       W('open', 'Αίτηση στο idika.gr/kot· ανανέωση κάθε χρόνο μετά την εκκαθάριση της δήλωσης.', 'Apply at idika.gr/kot; renew every year after your tax return is processed.'));
@@ -378,16 +431,19 @@
   /* ---------- Elderly, disability, students ---------- */
 
   function elderly(d) {
+    if (d.miss('age')) return unk('elderly', 'Δεν γράψατε την ηλικία σας. Το επίδομα ξεκινά από τα 67 έτη.', 'You did not give your age. The allowance starts at 67.');
     if (d.age < 67) return na('elderly', 'Το επίδομα ξεκινά από την ηλικία των 67 ετών.', 'The allowance starts at age 67.');
     const rs = [T(true, 'Ηλικία <0> (απαιτούνται 67).', 'Age <0> (67 required).', d.age)];
-    rs.push(d.res >= 15
+    rs.push(d.miss('res')
+      ? T('check', 'Δεν γράψατε πόσα έτη ζείτε στην Ελλάδα. Απαιτούνται τουλάχιστον 15.', 'You did not say how long you have lived in Greece. At least 15 years are required.')
+      : d.res >= 15
       ? T(true, 'Διαμονή στην Ελλάδα <0> έτη (τουλάχιστον 15).', 'Residence in Greece <0> years (at least 15).', d.res)
       : T(false, 'Διαμονή στην Ελλάδα <0> έτη· απαιτούνται τουλάχιστον 15.', 'Residence in Greece <0> years; at least 15 are required.', d.res));
     const lim = d.married ? 8640 : 4320;
-    rs.push(d.income <= lim
-      ? T(true, 'Εισόδημα {0} ≤ {1}.', 'Income {0} ≤ {1}.', d.income, lim)
-      : T(false, 'Εισόδημα {0} πάνω από το όριο των {1}.', 'Income {0} is above the {1} limit.', d.income, lim));
-    rs.push(d.pension === 'none'
+    rs.push(under(d, 'income', lim));
+    rs.push(d.miss('pension')
+      ? T('check', 'Δεν απαντήσατε αν παίρνετε σύνταξη. Σύνταξη πάνω από το ποσό του επιδόματος αποκλείει τη χορήγηση.', 'You did not say if you receive a pension. A pension above the allowance amount rules it out.')
+      : d.pension === 'none'
       ? T(true, 'Δεν λαμβάνετε σύνταξη ή άλλη παροχή.', 'You receive no pension or comparable benefit.')
       : d.pension === 'small'
         ? T('check', 'Η λήψη σύνταξης κάτω από το ποσό του επιδόματος πρέπει να ελεγχθεί στο Κέντρο Κοινότητας.', 'Receiving a pension below the allowance amount must be checked at the Community Centre.')
@@ -395,11 +451,12 @@
     const full = 418.95;
     const amt = Math.round(full * Math.min(35, d.res) / 35 * 100) / 100;
     rs.push(T(null, 'Από 1/1/2027 οι παροχές αναπροσαρμόζονται με την αύξηση των συντάξεων (2,9% ανακοινώθηκε)· το ποσό θα αλλάξει.', 'From 1 Jan 2027 benefits are adjusted with the pension increase (2.9% announced), so the amount will change.'));
-    return result('elderly', rs, EST('≈ {0} / μήνα (2026)', '≈ {0} / month (2026 rate)', amt),
+    return result('elderly', rs, d.miss('res') ? EST('έως {0} / μήνα (2026)', 'up to {0} / month (2026 rate)', full) : EST('≈ {0} / μήνα (2026)', '≈ {0} / month (2026 rate)', amt),
       W('open', 'Αίτηση όλο το χρόνο στο Κέντρο Κοινότητας του δήμου σας.', 'Apply any time at your municipality’s Community Centre.'));
   }
 
   function disability(d) {
+    if (d.miss('dis')) return unk('disability', 'Δεν απαντήσατε για αναπηρία. Αν σας αφορά, δείτε τα κριτήρια παρακάτω.', 'You did not answer about disability. If it applies to you, see the criteria below.');
     if (d.dis === 'none') return na('disability', 'Δεν δηλώσατε πιστοποιημένη αναπηρία.', 'No certified disability was listed.');
     const rs = [];
     if (d.dis === 'kepa67') rs.push(T(true, 'Υπάρχει πιστοποίηση ΚΕΠΑ με ποσοστό 67% ή πάνω.', 'You have a KEPA certification of 67% or more.'));
@@ -412,24 +469,23 @@
   }
 
   function student(d) {
+    if (d.miss('stu')) return unk('student', 'Δεν απαντήσατε αν σπουδάζει κάποιος σε άλλη πόλη. Αν ναι, δείτε τα κριτήρια παρακάτω.', 'You did not say if someone studies in another city. If so, see the criteria below.');
     if (!d.stu) return na('student', 'Αφορά φοιτητές που νοικιάζουν σπίτι σε άλλη πόλη από την οικογενειακή κατοικία.', 'This is for students renting a home in a different city from the family home.');
     const rs = [];
     const lim = 30000 + 3000 * Math.max(0, d.kids - 1);
-    rs.push(d.income <= lim
-      ? T(true, 'Οικογενειακό εισόδημα {0} ≤ {1}.', 'Family income {0} ≤ {1}.', d.income, lim)
-      : T(false, 'Οικογενειακό εισόδημα {0} πάνω από το όριο των {1}.', 'Family income {0} is above the {1} limit.', d.income, lim));
-    rs.push(d.cit === 'gr' || d.cit === 'eu'
+    rs.push(under(d, 'income', lim));
+    rs.push(!d.miss('cit') && (d.cit === 'gr' || d.cit === 'eu')
       ? T(true, 'Έλληνας ή πολίτης ΕΕ.', 'Greek or EU citizen.')
       : T('check', 'Το επίδομα αναφέρεται σε Έλληνες και πολίτες ΕΕ· ελέγξτε την ετήσια εγκύκλιο.', 'The allowance refers to Greek and EU citizens; check the annual circular.'));
     rs.push(T(null, 'Μίσθωση τουλάχιστον 6 μηνών· επιτυχία στο ήμισυ των μαθημάτων· ταυτότητα φοιτητή σε ισχύ.', 'A lease of at least 6 months; at least half the courses passed; a valid student ID.'));
     const other = d.stuLoc === 'other';
     const amt = other && d.stuShare ? 2500 : other || d.stuShare ? 2000 : 1500;
-    return result('student', rs, EST('{0} τον χρόνο (ενδεικτικά)', '{0} a year (indicative)', amt),
+    return result('student', rs, d.miss('stuLoc') || d.miss('stuShare') ? EST('{0} έως {1} τον χρόνο', '{0} to {1} a year', 1500, 2500) : EST('{0} τον χρόνο (ενδεικτικά)', '{0} a year (indicative)', amt),
       W('closed', 'Αιτήσεις κάθε χρόνο 1–30 Ιουνίου (το 2026 έκλεισαν 31/7). Επόμενη ευκαιρία: Ιούνιος 2027.', 'Applications run each year in June (the 2026 round closed on 31 July). Next window: June 2027.'));
   }
 
   const ORDER = ['a21', 'birth', 'maternity', 'protection', 'housing', 'rent', 'heating', 'eee', 'unemployment', 'kot', 'elderly', 'disability', 'student'];
-  const RANK = { likely: 0, check: 1, no: 2, na: 3 };
+  const RANK = { likely: 0, check: 1, unk: 2, no: 3, na: 4 };
 
   function evaluate(answers) {
     const d = derive(answers || {});
