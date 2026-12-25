@@ -79,7 +79,7 @@
     summaryNo: { el: 'όχι', en: 'no' },
     nextSteps: { el: 'Ξεκινήστε από εδώ', en: 'Start here' },
     goTitle: { el: 'Επόμενο βήμα', en: 'Next step' },
-    goHint: { el: 'Βλέπετε τι θα χρειαστείτε, συμπληρώνετε τα έγγραφα εδώ και τα υποβάλλετε στην επίσημη σελίδα. Κωδικούς δεν ζητάμε.', en: 'See what you need, fill in the papers here and submit them on the official page. We never ask for passwords.' },
+    goHint: { el: 'Βλέπετε τι θα χρειαστείτε, συμπληρώνετε τα έγγραφα εδώ και τα υποβάλλετε στην επίσημη σελίδα. Κωδικούς Taxisnet δεν ζητάμε ποτέ.', en: 'See what you need, fill in the papers here and submit them on the official page. We never ask for Taxisnet codes.' },
     applyBtn: { el: 'Ξεκινήστε την αίτηση', en: 'Start the application' }, applyDone: { el: 'Η αίτησή μου', en: 'My application' }, applyAuto: { el: 'Τι να ελέγξετε', en: 'What to check' },
     acctLine: { el: 'Επικοινώνησε με τον λογιστή σου για το συγκεκριμένο επίδομα.', en: 'Contact your accountant about this specific benefit.' },
     starTip: { el: 'Όπου βλέπετε *, πατήστε το για μια απλή εξήγηση.', en: 'Wherever you see *, tap it for a plain explanation.' },
@@ -139,8 +139,8 @@
     },
     limitsH: { el: 'Όρια του εργαλείου', en: 'What this tool cannot do' },
     limits: {
-      el: ['Δεν είναι επίσημη υπηρεσία και δεν υποβάλλει αιτήσεις.', 'Δεν στέλνει τίποτα πουθενά: οι απαντήσεις μένουν στη συσκευή σας.', 'Οι κανόνες αλλάζουν. Επιβεβαιώστε πάντα στον φορέα πριν αποφασίσετε.', 'Δύο πεδία έχουν αβεβαιότητα στις πηγές: το ύψος του επιδόματος γέννησης για 4ο παιδί και πάνω, και η τρέχουσα μορφή του επιδόματος ανεργίας.'],
-      en: ['It is not an official service and does not submit applications.', 'It sends nothing anywhere: your answers stay on your device.', 'Rules change. Always confirm with the agency before you decide.', 'Two points are uncertain in the sources: the birth allowance for a 4th child and above, and the current form of the unemployment benefit.'],
+      el: ['Δεν είναι επίσημη υπηρεσία. Σας βοηθά να ετοιμάσετε την αίτηση, αλλά την υποβάλλετε εσείς στον φορέα.', 'Δεν στέλνει τίποτα πουθενά: οι απαντήσεις μένουν στη συσκευή σας.', 'Οι κανόνες αλλάζουν. Επιβεβαιώστε πάντα στον φορέα πριν αποφασίσετε.', 'Δύο πεδία έχουν αβεβαιότητα στις πηγές: το ύψος του επιδόματος γέννησης για 4ο παιδί και πάνω, και η τρέχουσα μορφή του επιδόματος ανεργίας.'],
+      en: ['It is not an official service. It helps you prepare the application, but you submit it to the agency yourself.', 'It sends nothing anywhere: your answers stay on your device.', 'Rules change. Always confirm with the agency before you decide.', 'Two points are uncertain in the sources: the birth allowance for a 4th child and above, and the current form of the unemployment benefit.'],
     },
     agree: { el: 'Το αποτέλεσμα είναι ενδεικτικό. Συνεχίζοντας, αποδέχεστε τους', en: 'The result is only an indication. By continuing, you accept the' },
     legalLink: { el: 'όρους χρήσης και το απόρρητο', en: 'terms of use and privacy notice' },
@@ -287,9 +287,15 @@
     if (!isAndroid) h += way(T('wCal'), [T(isIos ? 'wCalIos' : 'wCalPc')], calLinks());
     return h;
   }
+  function mineHTML() {
+    const m = apply.mine(); if (!m.length) return '';
+    return `<section class="block"><h2>${esc(apply.t('mine'))}</h2><ul class="dl">${m.map(x => `<li><a href="#apply-${x.id}-4"><span class="days">${esc(x.on.slice(0, 5))}</span><span class="what"><strong>${esc(X(bene(x.id).name))}</strong><span>${esc(apply.t('done').replace('{d}', x.on))}${x.next ? ' ' + esc(apply.t('again').replace('{d}', nice(x.next))) : ''}</span></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ul></section>`;
+  }
+  const nice = iso => iso.split('-').reverse().join('/');
   function renderAlerts() {
     const y = window.scrollY, items = current();
     $('#alertsbody').innerHTML = `<section class="block"><h2>${esc(T('aNow'))}</h2><div id="anews">${newsHTML(news())}</div></section>
+      ${mineHTML()}
       <section class="block"><h2 id="pickh">${esc(T('aPick'))}</h2><p>${esc(T('aPickLead'))}</p><ul class="picks" role="group" aria-labelledby="pickh">${items.map(x => `<li><label><input type="checkbox" data-pick="${x.b.id}"${picks.includes(x.b.id) ? ' checked' : ''}><span><strong>${esc(X(x.b.name))}</strong><span class="st">${esc(x.st[S.lang])}</span></span></label></li>`).join('')}</ul><p><button type="button" class="linkbtn" id="btnClear"${picks.length ? '' : ' hidden'}>${esc(T('aClear'))}</button></p></section>
       <section class="block"><h2>${esc(T('aWay'))}</h2><div id="ways">${waysHTML()}</div></section>`;
     // Seen now, so the bell stops counting them.
@@ -589,7 +595,7 @@
 
   // ---------- Applications ----------
   const ver = (/\?v=\w+/.exec((document.currentScript || {}).src || '') || [''])[0];
-  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, apk: window.DATA.apk.url, onDone: () => { S.done1 = true; } });
+  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, apk: window.DATA.apk.url, onDone: () => {} });
 
   function summaryText() {
     const { results } = Engine.evaluate(S.a);

@@ -44,6 +44,7 @@
     info: { el: 'Πληροφορίες από τον φορέα', en: 'Information from the agency' },
     doneQ: { el: 'Την υποβάλατε;', en: 'Have you submitted it?' }, doneP: { el: 'Σημειώστε το, για να μην το ψάχνετε. Το θυμάται μόνο η συσκευή σας.', en: 'Note it, so you do not have to look for it later. Only your device remembers it.' }, doneBtn: { el: 'Ναι, την υπέβαλα', en: 'Yes, I submitted it' },
     done: { el: 'Υποβάλατε την αίτηση στις {d}.', en: 'You submitted the application on {d}.' }, keepNo: { el: 'Κρατήστε τον αριθμό πρωτοκόλλου που σας έδωσαν.', en: 'Keep the reference number they gave you.' }, again: { el: 'Χρειάζεται νέα αίτηση περίπου στις {d}.', en: 'A new application is needed around {d}.' }, againBtn: { el: 'Υπενθύμιση στο ημερολόγιο', en: 'Calendar reminder' }, undo: { el: 'Αναίρεση', en: 'Undo' }, againT: { el: 'Ανανέωση: {b}', en: 'Renew: {b}' },
+    oldPdf: { el: 'Αυτή η έκδοση της εφαρμογής δεν αποθηκεύει έγγραφα. Ανοίξτε τον οδηγό στον browser του κινητού σας.', en: 'This version of the app cannot save papers. Open the guide in your phone’s browser.' },
     oldApp: { el: 'Για να ανοίγουν οι αιτήσεις και τα έγγραφα μέσα στην εφαρμογή, χρειάζεστε τη νέα έκδοση. Απεγκαταστήστε την παλιά και κατεβάστε τη νέα.', en: 'To open applications and papers inside the app you need the new version. Uninstall the old one and download the new one.' }, oldBtn: { el: 'Κατεβάστε τη νέα έκδοση', en: 'Download the new version' },
     acct: { el: 'Επικοινώνησε με τον λογιστή σου για το συγκεκριμένο επίδομα.', en: 'Contact your accountant about this specific benefit.' }, acctPre: { el: 'Αν κάπου κολλήσετε:', en: 'If you get stuck:' },
     yes: { el: 'Ναι', en: 'Yes' }, no: { el: 'Όχι', en: 'No' }, quizH: { el: 'Θα σας ρωτήσουν και αυτά', en: 'They will also ask you this' },
@@ -90,7 +91,8 @@
         ${by('auto').length ? `<h3 class="sec">${esc(t('auto'))}</h3><p class="hint wide">${esc(t('autoLead'))}</p><ul class="checks">${by('auto').map(y => `<li class="c-true"><span class="ic" aria-hidden="true">✓</span><span>${esc(X(y.x.l))}</span></li>`).join('')}</ul>` : ''}
         <p class="gohint">${esc(t('more'))} ${p.src ? `<a href="${esc(p.src)}" target="_blank" rel="noopener noreferrer">${esc(t(p.full ? 'srcFull' : 'srcPart'))}</a>.` : ''}</p>`;
     }
-    function old() { return native() && !can('official') ? `<div class="warnbox"><p>${esc(t('oldApp'))}</p><div class="gobtns"><a class="btn sm" href="${esc(h.apk)}">${esc(t('oldBtn'))}</a></div></div>` : ''; }
+    // Shown only once the new app file is out (DATA.apk.v is its version code).
+    function old() { return native() && !can('official') && root.DATA.apk.v >= 3 ? `<div class="warnbox"><p>${esc(t('oldApp'))}</p><div class="gobtns"><a class="btn sm" href="${esc(h.apk)}">${esc(t('oldBtn'))}</a></div></div>` : ''; }
     function auto(p, be) {
       const links = (root.DATA.go[S.apply] || []).map(l => `<button type="button" class="btn" data-official="${esc(l.u)}">${esc(X(l.t))} ↗</button>`).join('');
       return `<div class="card"><h2>${esc(t('autoTitle'))}</h2><p>${esc(t('autoP'))}</p><ul class="needs">${p.need.map((x, i) => needItem(x, i, ticks().includes(i))).join('')}</ul><p>${esc(X(be.timing))}</p>${links ? `<div class="gobtns">${links}</div>` : ''}</div>`;
@@ -147,6 +149,7 @@
     const say = m => { note = m; const el = $('#amsg'); if (el) el.textContent = m; };
     async function out(how) {
       if (how === 'print' && !native()) { $('#printroot').innerHTML = chosen().map(paperHTML).join(''); document.body.classList.add('printing'); window.print(); return; }
+      if (native() && !can('paper')) { say(t('oldPdf')); return; }
       say(t('making'));
       try {
         const f = await file();

@@ -47,6 +47,7 @@
     open: ['ανοιχτ', 'ανοικτ', 'τωρα', 'διαθεσιμ', 'open now', 'open', 'available'],
     soon: ['αναμεν', 'περιμεν', 'νεα επιδομ', 'καινουρ', 'ερχοντ', 'upcoming', 'expected', 'new benefit', 'coming'],
     notify: ['ειδοποι', 'υπενθυμ', 'notif', 'remind', 'alert'],
+    fill: ['συμπληρ', 'υπευθυνη. δηλωση', 'εξουσιοδοτ', 'εντυπο', 'pdf', 'χωρις. λογιστη', 'απο. εδω', 'fill', 'form', 'declaration'],
     privacy: ['ασφαλ', 'δεδομεν', 'ανωνυμ', 'απορρητ', 'privacy', 'data', 'safe', 'anonym'],
     contact: ['επικοινων', 'email', 'μαιλ', 'contact', 'λαθος', 'mistake', 'προταση'],
     who: ['ποιος εισαι', 'τι εισαι', 'ρομποτ', 'τεχνητ', 'who are you', 'robot', 'ai.'],
@@ -61,6 +62,7 @@
       hello: 'Γεια σας! Ρωτήστε με για ένα επίδομα, π.χ. «ποια είναι τα κριτήρια για το επίδομα στέγασης;»',
       thanks: 'Παρακαλώ! Αν θέλετε κάτι άλλο, γράψτε μου.',
       who: 'Είμαι ένας αυτόματος βοηθός. Απαντώ μόνο από τις πληροφορίες αυτού του οδηγού και δουλεύω στη συσκευή σας. Δεν είμαι άνθρωπος ούτε δημόσια υπηρεσία και μπορεί να κάνω λάθος.',
+      fill: 'Ναι, τα έγγραφα τα συμπληρώνετε εδώ: βλέπετε τι θα χρειαστείτε, γράφετε τα στοιχεία σας και βγαίνει έτοιμο PDF. Μένουν μόνο στη συσκευή σας. Η υποβολή γίνεται στη σελίδα ή στο γραφείο του φορέα. Διαλέξτε ένα επίδομα και πατήστε «Ξεκινήστε την αίτηση».', goFill: 'Συμπλήρωση εγγράφων',
       privacy: 'Η αναζήτηση είναι ανώνυμη. Οι απαντήσεις σας και όσα γράφετε εδώ μένουν στη συσκευή σας και δεν τα κρατάμε.',
       install: 'Ο οδηγός εγκαθίσταται δωρεάν σε Windows, Android και iPhone. Τα βήματα είναι στην αρχική σελίδα.',
       phone: 'Για επιδόματα του ΟΠΕΚΑ καλέστε στο 1555. Βοήθεια δίνουν και τα Κέντρα Κοινότητας του δήμου σας.',
@@ -81,6 +83,7 @@
       hello: 'Hello! Ask me about a benefit, for example “what are the criteria for the housing allowance?”',
       thanks: 'You are welcome! Write again if you need anything else.',
       who: 'I am an automatic assistant. I answer only from the information in this guide and work on your device. I am not a person or a public service, and I can make mistakes.',
+      fill: 'Yes, you fill in the papers here: see what you need, write your details and get a finished PDF. They stay only on your device. You submit on the agency’s page or at its office. Choose a benefit and press “Start the application”.', goFill: 'Fill in the papers',
       privacy: 'The search is anonymous. Your answers and what you write here stay on your device, and we do not keep them.',
       install: 'You can install the guide free on Windows, Android and iPhone. The steps are on the home page.',
       phone: 'For OPEKA benefits, call 1555. Community Centres in your municipality also help.',
@@ -120,6 +123,7 @@
       if (has('who')) return { p: [t.who], ask: t.start };
       if (has('install')) return { p: [t.install], go: [{ t: t.goInstall, h: 'home', focus: 'install' }] };
       if (has('notify')) return { p: [t.notify], go: [{ t: t.goAlerts, h: 'alerts' }] };
+      if (has('fill')) return { p: [t.fill], go: [all] };
       if (has('privacy')) return { p: [t.privacy], go: [{ t: t.goLegal, h: 'legal' }] };
       if (has('contact')) return { p: [t.contact], go: [{ t: t.goAbout, h: 'about' }] };
       if (has('check')) return has('open') ? { p: [t.open], ul: list('open'), go: [all] } : { p: [t.check], go: [search, all] };
@@ -144,7 +148,11 @@
     const site = (D.go && D.go[id] || [])[0];
     if (want === 'amount') out.p.push(X(b.amount));
     else if (want === 'crit') { out.ul = b.crit[lang]; out.go.unshift(search); }
-    else if (want === 'docs') out.p.push(X(b.docs));
+    else if (want === 'docs') {
+      const plan = root.Apply && root.Apply.PLAN[id];
+      if (plan) out.ul = plan.need.filter(x => x.by !== 'auto').map(x => X(x.l) + (x.if ? ' (' + X(x.if).charAt(0).toLowerCase() + X(x.if).slice(1) + ')' : '')); else out.p.push(X(b.docs));
+      out.go.unshift({ t: t.goFill, h: 'apply-' + id });
+    }
     else if (want === 'apply') { out.ul = b.apply[lang]; if (cur) out.p.push(cur.st[lang] + '.'); }
     else if (want === 'when') { if (cur) out.p.push(cur.st[lang] + '.'); out.p.push(X(b.timing)); }
     else { out.p.push(X(b.sum)); if (cur) out.p.push(cur.st[lang] + '.'); }
