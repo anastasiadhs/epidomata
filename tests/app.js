@@ -24,7 +24,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-official]'); await wait(600); await shot('6-submit');
   await p.click('[data-official]'); await wait(12000); await shot('7-official');
   const top = adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1'); ok(/chrome/i.test(top), 'official page in a browser tab: ' + top.trim()); ok(new RegExp(PKG).test(adb('shell dumpsys activity activities | grep -A3 "Task{" | head -8')), 'inside the app’s own task');
-  await d.tap({ text: 'ΑΜΚΑ' }).catch(async () => { await d.tap({ res: PKG + ':id/c1' }); }); await wait(900); await shot('8-copied');
+  adb('logcat -c'); await d.tap({ res: PKG + ':id/c1' }); await wait(900); await shot('8-copied'); console.log(adb(`shell "logcat -d | grep -iE 'CopyReceiver|${PKG}|clipboard|toast' | tail -8"`));
   await d.input.press('Back'); await wait(2500); await shot('9-back');
   ok(new RegExp(PKG + '/.MainActivity').test(adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1')), 'back leads to the app');
   // What the button copied: paste it into a field of the page.
@@ -33,6 +33,6 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   // Nothing personal is kept by the app.
   const kept = adb(`shell "run-as ${PKG} sh -c 'cat shared_prefs/*.xml; ls -R cache files app_webview 2>/dev/null'"`); ok(!/05035401230|012345670|Παπαδοπούλου/.test(kept), 'nothing personal in the app’s storage');
   // The noted application reaches the app, which will remind about the renewal.
-  await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-act="adone"]'); await p.click('[data-act="adone"]'); await wait(800); console.log('state', adb(`shell "run-as ${PKG} cat shared_prefs/notif.xml"`).slice(0, 700));
+  await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-act="adone"]'); await p.click('[data-act="adone"]'); await wait(800); const state = adb(`shell "run-as ${PKG} cat shared_prefs/notif.xml"`); ok(/renew.{1,12}:.{1,12}housing/.test(state), 'the app knows when to remind about the renewal');
   await d.close(); console.log(bad ? bad + ' FAILED' : 'app ok'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message); try { execSync('adb exec-out screencap -p > out/failure.png'); } catch (x) { /* no picture */ } process.exit(1); });

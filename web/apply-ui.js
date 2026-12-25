@@ -139,20 +139,21 @@
         <h3 class="sec">${esc(t('preview'))}</h3><div class="papers" id="papers" tabindex="0" role="region" aria-label="${esc(t('preview'))}"></div>`;
     }
     function paperHTML(p) {
-      return `<article class="paper" lang="el"><h3>${esc(p.title)}</h3><p class="psub">${esc(p.sub)}</p>${p.to ? `<p class="pto">${esc(p.to)}</p>` : ''}${p.blocks.map(x => x.t === 'h' ? `<h4>${esc(x.x)}</h4>` : x.t === 'grid' ? `<div class="pgrid">${x.rows.map(r => `<div class="prow">${r.map(c => `<div class="pcell${c.side ? ' side' : ''}" style="flex-basis:${Math.round(c.w * 1000) / 10}%"><span>${esc(c.l)}</span><b>${esc(c.v) || (c.side ? '……' : '&nbsp;')}</b></div>`).join('')}</div>`).join('')}</div>` : x.t === 'ul' ? `<ul>${x.items.map(i => `<li><i>${i.on ? '✓' : ''}</i>${esc(i.x)}</li>`).join('')}</ul>` : x.t === 'lines' ? '<div class="plines">' + '<i></i>'.repeat(x.n) + '</div>' : x.t === 'sign' ? `<div class="psign"><span>Ημερομηνία: ${esc(x.date)}</span><span><b>${esc(x.who)}</b><i></i>(Υπογραφή)${x.name ? '<br>' + esc(x.name) : ''}</span></div>` : `<p class="${x.t === 'small' ? 'psmall' : x.strong ? 'pstrong' : ''}">${esc(x.x)}</p>`).join('')}</article>`;
+      return `<article class="paper" lang="${p.lang || 'el'}"><h3>${esc(p.title)}</h3><p class="psub">${esc(p.sub)}</p>${p.to ? `<p class="pto">${esc(p.to)}</p>` : ''}${p.blocks.map(x => x.t === 'h' ? `<h4>${esc(x.x)}</h4>` : x.t === 'grid' ? `<div class="pgrid">${x.rows.map(r => `<div class="prow">${r.map(c => `<div class="pcell${c.side ? ' side' : ''}" style="flex-basis:${Math.round(c.w * 1000) / 10}%"><span>${esc(c.l)}</span><b>${esc(c.v) || (c.side ? '……' : '&nbsp;')}</b></div>`).join('')}</div>`).join('')}</div>` : x.t === 'ul' ? `<ul>${x.items.map(i => `<li><i>${i.on ? '✓' : ''}</i>${esc(i.x)}</li>`).join('')}</ul>` : x.t === 'lines' ? '<div class="plines">' + '<i></i>'.repeat(x.n) + '</div>' : x.t === 'sign' ? `<div class="psign"><span>Ημερομηνία: ${esc(x.date)}</span><span><b>${esc(x.who)}</b><i></i>(Υπογραφή)${x.name ? '<br>' + esc(x.name) : ''}</span></div>` : `<p class="${x.t === 'small' ? 'psmall' : x.strong ? 'pstrong' : ''}">${esc(x.x)}</p>`).join('')}</article>`;
     }
     function preview() { const el = $('#papers'); if (el) el.innerHTML = chosen().map(paperHTML).join(''); }
     let lib = null;
     const load = () => lib || (lib = Promise.all(['pdf-font.js', 'pdf.js'].map(f => new Promise((ok, no) => { if (f === 'pdf.js' ? root.Pdf : root.PdfFont) { ok(); return; } const s = document.createElement('script'); s.src = f + h.ver; s.onload = ok; s.onerror = no; document.head.appendChild(s); }))).catch(e => { lib = null; throw e; }));
-    async function file() { await load(); const ps = chosen(), r = root.Pdf.build(ps, root.PdfFont); return { name: ps[0].file + '.pdf', bytes: r.bytes }; }
+    async function file(ps) { await load(); const r = root.Pdf.build(ps, root.PdfFont); return { name: ps[0].file + '.pdf', bytes: r.bytes }; }
     const canShare = () => can('paper') || (h.phone && !!navigator.canShare && typeof File === 'function' && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] }));
     const say = m => { note = m; const el = $('#amsg'); if (el) el.textContent = m; };
-    async function out(how) {
-      if (how === 'print' && !native()) { $('#printroot').innerHTML = chosen().map(paperHTML).join(''); document.body.classList.add('printing'); window.print(); return; }
+    async function out(how, given) {
+      const ps = given || chosen();
+      if (how === 'print' && !native()) { $('#printroot').innerHTML = ps.map(paperHTML).join(''); document.body.classList.add('printing'); window.print(); return; }
       if (native() && !can('paper')) { say(t('oldPdf')); return; }
       say(t('making'));
       try {
-        const f = await file();
+        const f = await file(ps);
         if (can('paper')) { native().paper(f.name, b64(f.bytes), how); say(how === 'save' ? t('saved') : ''); return; }
         const blob = new Blob([f.bytes], { type: 'application/pdf' });
         if (how === 'share') { try { await navigator.share({ files: [new File([blob], f.name, { type: 'application/pdf' })], title: f.name }); } catch (e) { /* closed by the visitor */ } say(''); return; }
@@ -250,7 +251,7 @@
     function clear() { const keep = {}; if (S.page === 'apply' && plan() && plan().ask) A.groups(S.apply, ctx()).filter(g => g.rows).forEach(g => { keep[g.key] = [{}]; }); V = Object.assign({ rep: {}, host: {} }, keep); quiz = []; ydText = {}; $('#printroot').innerHTML = ''; }
     const hash = i => 'apply-' + S.apply + (i ? '-' + (i + 1) : '');
     window.addEventListener('afterprint', () => { document.body.classList.remove('printing'); $('#printroot').innerHTML = ''; });
-    return { render, onInput, onChange, onClick, official, hash, mine, doneOn, busy: filled, t, copyText };
+    return { render, onInput, onChange, onClick, official, hash, mine, doneOn, busy: filled, t, copyText, out };
   }
   root.ApplyUI = { create, U };
 })(window);
