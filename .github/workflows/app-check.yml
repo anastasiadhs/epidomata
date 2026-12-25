@@ -23,25 +23,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - run: |
-          mkdir -p app/src/main/assets out && cp -r web/*.js web/*.css web/index.html web/feed.json web/fonts app/src/main/assets/
-          keytool -genkeypair -keystore /tmp/check.jks -alias epidomata -keyalg RSA -keysize 2048 -validity 30 -storepass checkcheck -dname "CN=Check" 2>/dev/null
-          APP_KEYSTORE=/tmp/check.jks APP_KEYSTORE_PASS=checkcheck gradle assembleDebug assembleRelease --no-daemon 2>&1 | tee out/build.txt | tail -40
-          ls -la app/build/outputs/apk/*/*.apk | tee -a out/build.txt
+      - run: mkdir -p out
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright >/dev/null 2>&1 && npx playwright install android 2>&1 | tail -2
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_6
           disable-animations: true
           script: |
-            node tests/app.js 2>&1 | tee out/log.txt
-            node tests/reminders.js app/build/outputs/apk/release/app-release.apk 2>&1 | tee out/reminders.txt
+            node tests/android-guide.js 2>&1 | tee out/guide.txt
       - if: always()
         run: |
           git config user.name "app-check"; git config user.email "app-check@users.noreply.github.com"

@@ -1,0 +1,21 @@
+// ONE-OFF: what a person sees in Greek when they download and install the app file with Chrome.
+const { execSync } = require('child_process');
+const run = c => execSync(c, { maxBuffer: 1 << 27, stdio: ['ignore', 'pipe', 'pipe'], shell: '/bin/bash' }).toString().trim(), adb = c => run('adb ' + c), quiet = c => { try { return adb(c); } catch (e) { return String(e.stdout) + e.stderr; } };
+const wait = ms => new Promise(r => setTimeout(r, ms)), shot = n => run(`adb exec-out screencap -p > out/${n}.png`);
+const nodes = async () => { for (let i = 0; i < 6; i++) { quiet('shell rm -f /sdcard/u.xml'); quiet('shell uiautomator dump /sdcard/u.xml'); const x = quiet('shell cat /sdcard/u.xml'), l = [...x.matchAll(/<node[^>]*>/g)].map(m => m[0]).map(n => ({ t: (/ text="([^"]*)"/.exec(n) || [])[1] || (/content-desc="([^"]*)"/.exec(n) || [])[1] || '', c: (/class="([^"]*)"/.exec(n) || [])[1], ck: / checkable="true"/.test(n), b: (/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(n) || []).slice(1).map(Number) })); if (l.length > 3) return l; await wait(1500); } return []; };
+const see = async n => { shot(n); const l = await nodes(); console.log(`[${n}]`, [...new Set(l.map(x => x.t).filter(Boolean))].join(' | ').slice(0, 1200)); return l; };
+const tap = async (l, re, what) => { const m = l.filter(x => (re === 'switch' ? x.ck : re.test(x.t))).pop(); console.log(m ? 'tap: ' + (m.t || what) : 'NOT THERE: ' + (what || re)); if (m) adb(`shell input tap ${(m.b[0] + m.b[2]) >> 1} ${(m.b[1] + m.b[3]) >> 1}`); await wait(5000); return !!m; };
+(async () => {
+  for (let i = 0; i < 8; i++) { const s = quiet('root'); await wait(3000); quiet('wait-for-device'); if (/already/.test(s)) break; }
+  adb('shell "setprop persist.sys.locale el-GR; setprop ctl.restart zygote"'); await wait(20000); for (let i = 0; i < 40 && quiet('shell getprop sys.boot_completed') !== '1'; i++) await wait(2000); await wait(25000); console.log('language', quiet('shell getprop persist.sys.locale'), '| chrome', quiet('shell dumpsys package com.android.chrome | grep versionName | head -1'));
+  adb(`shell "echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"`); quiet('shell am set-debug-app --persistent com.android.chrome'); quiet('shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS');
+  adb('shell am start -a android.intent.action.VIEW -d https://anastasiadhs.github.io/epidomata/ com.android.chrome'); await wait(15000); let l = await see('g0-site');
+  // the site's own offer to install, and Chrome's menu
+  await tap(l, /Περισσότερες επιλογές|More options|Προσαρμογή/, 'three dots'); l = await see('g1-menu'); quiet('shell input swipe 800 1600 800 700 300'); await wait(1500); l = await see('g1-menu-below'); if (await tap(l, /αρχική οθόνη|Εγκατάσταση/, 'add to home')) { l = await see('g1-add'); await tap(l, /^Εγκατάσταση$|^Install$/, 'install'); l = await see('g1-add2'); await tap(l, /^Εγκατάσταση$|^Προσθήκη$/, 'install'); await wait(8000); await see('g1-add3'); }
+  quiet('shell input keyevent HOME'); await wait(1500);
+  adb('shell am start -a android.intent.action.VIEW -d https://github.com/anastasiadhs/epidomata/releases/latest/download/epidomata.apk com.android.chrome'); await wait(12000); l = await see('g2-download');
+  await tap(l, /ούτως ή άλλως|anyway|^Λήψη$|^Download$/, 'download anyway'); await wait(9000); l = await see('g3-downloaded');
+  if (!await tap(l, /^Άνοιγμα( αρχείου)?$|^Open$/, 'open')) { quiet('shell cmd statusbar expand-notifications'); await wait(2500); l = await see('g3-shade'); await tap(l, /epidomata/, 'the file'); }
+  l = await see('g4-source'); await tap(l, /Ρυθμίσεις|Settings/, 'settings'); l = await see('g5-allow'); await tap(l, 'switch', 'the switch'); l = await see('g5-allowed'); quiet('shell input keyevent BACK'); await wait(4000); l = await see('g6-install'); await tap(l, /^Εγκατάσταση$|^Install$/, 'install'); await wait(12000); l = await see('g7-done'); await tap(l, /^Άνοιγμα$|^Open$/, 'open'); await wait(9000); await see('g8-app');
+  console.log('installed:', quiet('shell pm list packages gr.epidomata.guide')); process.exit(0);
+})().catch(e => { console.log('FAIL', String(e.stack || e).slice(0, 800)); try { shot('g-fail'); } catch (x) { /* none */ } process.exit(0); });
