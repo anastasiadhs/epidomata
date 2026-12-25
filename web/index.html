@@ -345,9 +345,11 @@ footer .wrap { display: grid; gap: 6px; }
 .chip.go { background: var(--primary); color: var(--primary-ink); border-radius: 4px; font-weight: 600; }
 .asst form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--rule); } .asst form .num { min-width: 0; } .asst form .btn { padding: 10px 16px; }
 footer { padding-bottom: 88px; }
+/* In the questions the button sits beside "back", so it never covers "continue". */
+body[data-page="search"] .asstbtn { position: absolute; z-index: 4; top: 88px; bottom: auto; right: max(16px, calc((100vw - 1120px) / 2 + 16px)); min-height: 44px; padding-block: 7px; box-shadow: none; }
 @media (max-width: 600px) {
   .picks { grid-template-columns: minmax(0, 1fr); }
-  .asst { right: 0; left: 0; bottom: 0; width: auto; max-width: none; height: min(86dvh, 640px); border-radius: 12px 12px 0 0; border-inline: 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .asst { right: 0; left: 0; bottom: var(--kb, 0px); width: auto; max-width: none; height: min(640px, calc(var(--vh, 100dvh) - 56px)); border-radius: 12px 12px 0 0; border-inline: 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
   .notifyme .btn { width: 100%; }
 }
 @media (max-width: 1139px) { .top .wrap { gap: 0 10px; } }
@@ -507,7 +509,7 @@ footer { padding-bottom: 88px; }
 // Keep an open page current: when a newer version is online, or the day changes, reload (never during the questions or on the results).
 (function () {
   var tag = document.querySelector('script[src*="app.js?v="]'), day = new Date().toDateString(), last = 0;
-  function idle() { return !/search|results/.test(document.body.dataset.page); }
+  function idle() { return !/search|results/.test(document.body.dataset.page) && !document.querySelector('.asst.open'); }
   function check() {
     if (document.hidden || !idle()) return;
     if (new Date().toDateString() !== day) { location.reload(); return; }

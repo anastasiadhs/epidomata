@@ -416,9 +416,14 @@
   }
   function add(cls, html) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; const log = $('#asstlog'); log.appendChild(d); log.scrollTo({ top: cls === 'me' ? log.scrollHeight : d.offsetTop - log.offsetTop - 70, behavior: calm() ? 'auto' : 'smooth' }); }
   function askIt(q) { q = q.trim(); if (!q) return; const r = window.Assistant.reply(q, S.lang, ctx()); if (r.last) lastId = r.last; add('me', esc(r.warn ? '•••' : q)); say(r); }
+  // Keeps the panel above the phone's keyboard.
+  function fitAsst() {
+    const v = window.visualViewport, p = $('#asst'); if (!v || Math.abs(v.scale - 1) > .01) return;
+    p.style.setProperty('--kb', Math.max(0, Math.round(window.innerHeight - v.height - v.offsetTop)) + 'px'); p.style.setProperty('--vh', Math.round(v.height) + 'px');
+  }
   function openAsst(on) {
     const p = $('#asst'); if (p.classList.contains('open') === on) return;
-    p.classList.toggle('open', on); p.inert = !on; $('#asstbtn').setAttribute('aria-expanded', String(on));
+    fitAsst(); p.classList.toggle('open', on); p.inert = !on; $('#asstbtn').setAttribute('aria-expanded', String(on));
     if (on) { if (!$('#asstlog').children.length) say({ p: [window.Assistant.hello(S.lang)], ask: window.Assistant.start(S.lang) }); (isPhone ? $('#asstx') : $('#asstin')).focus({ preventScroll: true }); } else $('#asstbtn').focus({ preventScroll: true });
   }
 
@@ -753,6 +758,7 @@
     window.addEventListener('scroll', () => { const t = trail[trail.length - 1]; if (t && t.h === parse().h) t.y = window.scrollY; }, { passive: true });
     window.addEventListener('hashchange', route);
     wide.addEventListener('change', fixMenu);
+    if (window.visualViewport) ['resize', 'scroll'].forEach(n => window.visualViewport.addEventListener(n, () => { if ($('#asst').classList.contains('open')) fitAsst(); }));
     $('#wiz').addEventListener('submit', e => { e.preventDefault(); $('#btnNext').click(); });
     setStatic();
     if (data && data.hash && !location.hash) { location.hash = data.hash; } else route();
