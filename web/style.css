@@ -39,6 +39,8 @@ a { color: var(--primary); text-underline-offset: 2px; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 3px; }
+/* Titles take the focus only so that screen readers read the new page; there is nothing to press. */
+h1[tabindex="-1"], h2[tabindex="-1"] { outline: none; }
 [hidden] { display: none !important; }
 .wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

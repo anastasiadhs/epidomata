@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -33,6 +34,8 @@ public class MainActivity extends Activity {
     /** Extra of a reminder: the part of the page to open, for example "apply-rent". */
     static final String GO = "go";
     private WebView web;
+    private String next = ""; // where a tapped reminder leads, until the page is there to go
+    private boolean ready;
 
     /** "#apply-rent", or nothing. Only letters, digits and dashes are accepted: other apps can start this screen too. */
     private static String place(Intent i) {
@@ -73,6 +76,12 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {
+                ready = true;
+                go();
+            }
+
+            @Override
             public void onReceivedError(WebView view, WebResourceRequest request, android.webkit.WebResourceError error) {
                 fallback(view, request);
             }
@@ -100,12 +109,23 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (savedInstanceState != null) {
-            web.restoreState(savedInstanceState);
-        } else {
-            // Test builds can open the pages inside the app file, to try changes that are not online yet.
-            web.loadUrl((BuildConfig.DEBUG && getIntent().getBooleanExtra("bundled", false) ? BUNDLED : LIVE) + place(getIntent()));
-        }
+        // Test builds can open the pages inside the app file, to try changes that are not online yet.
+        open((BuildConfig.DEBUG && getIntent().getBooleanExtra("bundled", false) ? BUNDLED : LIVE) + place(getIntent()), savedInstanceState);
+    }
+
+    /**
+     * Loads the page, or brings back the last one, once the screen has its size. A page that is ready sooner, like the one
+     * inside the app, can get a size of 0 and stay white.
+     */
+    private void open(final String url, final Bundle saved) {
+        web.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                if (r - l <= 0 || b - t <= 0) return;
+                web.removeOnLayoutChangeListener(this);
+                web.post(() -> { if (saved == null || web.restoreState(saved) == null) web.loadUrl(url); });
+            }
+        });
     }
 
     private void scheduleChecks() {
@@ -149,13 +169,20 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** A reminder was tapped while the app is open: only the part after # changes, so nothing typed is lost. */
+    /** A reminder was tapped and the app was already there, open or put aside by the phone. */
     @Override
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         setIntent(i);
-        String p = place(i);
-        if (!p.isEmpty()) web.evaluateJavascript("location.hash='" + p.substring(1) + "'", null);
+        next = place(i);
+        go();
+    }
+
+    /** Only the part after # changes, so nothing typed is lost. If the page is still coming back, this waits for it. */
+    private void go() {
+        if (!ready || next.isEmpty()) return;
+        web.evaluateJavascript("location.hash='" + next.substring(1) + "'", null);
+        next = "";
     }
 
     @Override
