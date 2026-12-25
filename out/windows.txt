@@ -1,0 +1,14 @@
+windows Microsoft Windows Server 2025 Datacenter | edge 159.0.4402.55
+ok   the page offers to install
+screen 1024 768
+ok   the page knows that it is installed
+ok   one click on "install" and it opens in its own window
+ok   shortcuts made: Οδηγός επιδομάτων.lnk
+ok   reminders can be switched on
+checks by itself: true
+clock 2026-12-26T10:00:00
+the page thinks it is Sat Dec 26 2026 10:01:10 GMT+0000 (Συντονισμένη Παγκόσμια Ώρα)
+ok   the reminder is shown by Windows: [{"title":"Δεν πήρατε επιστροφή ενοικίου; Διορθώσεις έως 31/12","body":"Απομένουν 5 ημέρες.","data":"#apply-rent"}]
+ok   a click on the reminder opens the benefit: #apply-rent
+ok   starts from the Start menu: Οδηγός επιδομάτων
+windows ok
