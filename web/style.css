@@ -429,7 +429,7 @@ body[data-page="page"] .backbtn { color: var(--ink); text-decoration: none; } bo
 /* ---------- Get the app: the button on the home page and the page with one guide per device ---------- */
 .now.get { margin-top: 48px; display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; padding: 24px 26px; border-top: 5px solid var(--gold); }
 .now.get h2 { font-size: calc(26px * var(--fs, 1)); } .now.get p { margin-top: 6px; color: var(--ink-2); max-width: 56ch; } .now.get .btn { flex: none; font-size: calc(17px * var(--fs, 1)); padding: 14px 22px; }
-@media (min-width: 1180px) { .nav .getapp { display: none; } } body.inapp .getapp { display: none; }
+body.inapp .getapp { display: none; }
 .devs { border: 0; margin: 0; padding: 0; } .devs legend { padding: 0; font-family: var(--f-display); font-weight: 600; font-size: calc(22px * var(--fs, 1)); }
 .devs > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; max-width: 640px; }
 .devs .opt-l span { display: grid; justify-items: center; align-content: start; gap: 2px; height: 100%; padding: 14px 8px 12px; text-align: center; line-height: 1.3; }
@@ -488,3 +488,15 @@ body[data-page="page"] .backbtn { color: var(--ink); text-decoration: none; } bo
 @media (max-width: 350px) { .findbtn, .bell, .menubtn { width: 40px; } .brand .mark { display: none; } }
 @media (min-width: 1180px) and (max-width: 1279px) { .nav a { padding-inline: 5px; } .top .wrap { column-gap: 8px; } }
 @media (max-width: 420px) { .devs > div { gap: 7px; } .devs .opt-l span { padding-inline: 3px; font-size: calc(14px * min(var(--fs, 1), 1.15)); overflow-wrap: anywhere; } }
+
+/* "Get the app" is part of the menu at every width, drawn as a button so that it is seen */
+.nav a.getapp, .nav a.getapp[aria-current="page"] { background: var(--primary); color: var(--primary-ink); font-weight: 600; border-radius: 4px; }
+.nav a.getapp:hover { color: var(--primary-ink); filter: brightness(1.08); }
+@media (max-width: 1179px) { .nav a.getapp, .nav a.getapp[aria-current="page"] { margin-top: 6px; border-left: 0; text-align: center; } }
+/* On a computer the menu has its own line, under the name, so that all of it fits */
+@media (min-width: 1180px) {
+  .top .wrap { flex-wrap: wrap; row-gap: 6px; padding-bottom: 8px; }
+  .menu { order: 4; flex: 1 0 100%; margin-left: 0; }
+  .menu > .in { flex: 1; justify-content: flex-end; }
+}
+
