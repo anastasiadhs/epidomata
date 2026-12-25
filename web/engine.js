@@ -268,7 +268,7 @@
     const cap = 800 + 50 * k;
     const est = d.rent > 0 ? Math.min(d.rent, cap) : cap;
     return result('rent', rs, EST('≈ {0} (ένα ενοίκιο, έως {1})', '≈ {0} (one month’s rent, up to {1})', est, cap),
-      W('auto', 'Αυτόματη πίστωση τον Νοέμβριο, χωρίς αίτηση. Ο Νοέμβριος 2027 θα καλύψει ενοίκια του 2026.', 'Paid automatically in November, no application. November 2027 will cover rent paid in 2026.'));
+      W('auto', 'Αυτόματη πίστωση τον Νοέμβριο, χωρίς αίτηση. Ο Νοέμβριος 2027 θα καλύψει ενοίκια του 2026. Αν το δικαιούστε και δεν πληρωθήκατε φέτος, διορθώστε IBAN ή Ε1 έως 31/12/2026.', 'Paid automatically in November, no application. November 2027 will cover rent paid in 2026. If you qualify but were not paid this year, fix your IBAN or E1 by 31 Dec 2026.'));
   }
 
   const HEAT_REF = { oil: 300, gas: 325, lpg: 300, wood: 350, pellet: 360, district: 350, electric: 380 };

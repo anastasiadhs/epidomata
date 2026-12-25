@@ -72,7 +72,8 @@ button { cursor: pointer; }
 
 /* Intro */
 main { padding-block: 32px 56px; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.hero { max-width: 760px; }
+#all { margin-top: 48px; scroll-margin-top: 16px; } #all h2 { font-size: clamp(28px, 4vw, 38px); } .alllead { margin-top: 6px; color: var(--ink-2); } #all .group { margin-top: 24px; } .s-home .c-est { color: var(--primary); font-weight: 600; } .s-home .sub { font-size: 14px; color: var(--ink-2); }
 .hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; }
 .hero .lead { margin-top: 16px; font-size: 18px; color: var(--ink-2); max-width: 56ch; }
 .cta { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
@@ -178,7 +179,7 @@ select { max-width: 460px; }
 .ic { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 2px; }
 .c-true .ic { background: var(--ok-soft); color: var(--ok); } .c-false .ic { background: var(--bad-soft); color: var(--bad); }
 .c-check .ic { background: var(--warn-soft); color: var(--warn); } .c-null .ic { background: var(--na-soft); color: var(--na); } .c-null { color: var(--ink-2); }
-.notebox { column-span: all; background: var(--warn-soft); border-radius: 4px; padding: 0 14px 12px; } .notebox h4 { color: var(--warn); }
+.notebox { column-span: all; margin-top: 12px; background: var(--warn-soft); border-radius: 4px; padding: 0 14px 12px; } .notebox h4 { color: var(--warn); }
 
 /* Library, sources */
 .pagehead h2 { font-size: clamp(28px, 4vw, 38px); } .pagehead p { margin-top: 6px; color: var(--ink-2); max-width: 64ch; }
@@ -211,7 +212,6 @@ footer { border-top: 1px solid var(--rule); background: var(--surface); padding-
 footer .wrap { display: grid; gap: 6px; }
 
 @media (max-width: 860px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .wiz-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .rail { display: none; }
   .now ul { grid-template-columns: minmax(0, 1fr); }
@@ -261,7 +261,6 @@ footer .wrap { display: grid; gap: 6px; }
           <p class="lead" data-i="heroLead">Απαντήστε σε πέντε σύντομες ενότητες.</p>
           <div class="cta">
             <button type="button" class="btn" id="btnStart" data-i="start">Ξεκινήστε τον έλεγχο</button>
-            <button type="button" class="btn ghost" id="btnExample" data-i="example">Δείτε παράδειγμα</button>
           </div>
           <ul class="facts">
             <li data-i="f1">13 επιδόματα</li>
@@ -270,15 +269,11 @@ footer .wrap { display: grid; gap: 6px; }
             <li><span data-i="f4">Πηγές ελέγχθηκαν στις </span><span id="verified"></span></li>
           </ul>
         </div>
-        <aside class="pcard" aria-label="Example">
-          <span class="tag" data-i="previewTag">Παράδειγμα αποτελέσματος</span>
-          <ul id="preview"></ul>
-          <p class="pn" data-i="previewNote"></p>
-        </aside>
       </div>
-      <section class="now" aria-labelledby="nowh">
-        <h2 id="nowh" data-i="nowTitle">Τι ισχύει αυτή την περίοδο</h2>
-        <ul id="now"></ul>
+      <section id="all" aria-labelledby="allh">
+        <h2 id="allh" data-i="listTitle">Όλα τα επιδόματα</h2>
+        <p class="alllead" data-i="listLead"></p>
+        <div id="homelist"></div>
       </section>
       <section class="now apk" id="apkcard" hidden></section>
     </div>
@@ -319,11 +314,6 @@ footer .wrap { display: grid; gap: 6px; }
     </div>
   </section>
 
-  <section id="view-library" hidden>
-    <div class="pagehead"><h2 data-i="libTitle">Όλα τα επιδόματα</h2><p data-i="libLead"></p></div>
-    <div class="tools"><input type="search" id="libq" aria-label="Search"><div class="chips" id="libcats"></div></div>
-    <ul class="ledger" id="liblist"></ul>
-  </section>
 
   <section id="view-sources" hidden>
     <div class="pagehead"><h2 data-i="srcTitle">Πηγές και μέθοδος</h2><p><span data-i="srcLead"></span><span id="verified2"></span>.</p></div>

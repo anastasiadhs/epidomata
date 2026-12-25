@@ -14,28 +14,17 @@
     heroTitle: { el: 'Ποια επιδόματα δικαιούστε;', en: 'Which benefits are you entitled to?' },
     heroLead: { el: 'Απαντήστε σε πέντε σύντομες ενότητες. Ο οδηγός ελέγχει 13 επιδόματα με βάση τους όρους που δημοσιεύουν ο ΟΠΕΚΑ, η ΑΑΔΕ, η ΔΥΠΑ και ο e-ΕΦΚΑ, και σας δείχνει πώς να κάνετε αίτηση.', en: 'Answer five short sections. The guide checks 13 benefits against the terms published by OPEKA, AADE, DYPA and e-EFKA, and shows you how to apply.' },
     start: { el: 'Ξεκινήστε τον έλεγχο', en: 'Start the check' },
-    example: { el: 'Δείτε παράδειγμα', en: 'See an example' },
     f1: { el: '13 επιδόματα', en: '13 benefits' },
     f2: { el: 'περίπου 4 λεπτά', en: 'about 4 minutes' },
     f3: { el: 'Οι απαντήσεις μένουν στη συσκευή σας', en: 'Answers stay on your device' },
     f4: { el: 'Πηγές ελέγχθηκαν στις ', en: 'Sources checked on ' },
-    previewTag: { el: 'Παράδειγμα αποτελέσματος', en: 'Example result' },
-    previewNote: { el: 'Οικογένεια με 2 παιδιά, ενοίκιο 380 €, εισόδημα 14.000 €. Δεν είναι δικά σας στοιχεία.', en: 'Family with 2 children, €380 rent, €14,000 income. These are not your figures.' },
-    nowTitle: { el: 'Τι ισχύει αυτή την περίοδο', en: 'What is happening now' },
-    now: {
-      el: [
-        ['Επίδομα παιδιού Α21', 'Η πλατφόρμα δέχεται νέες αιτήσεις και τροποποιήσεις του 2026 έως 15 Ιανουαρίου 2027.'],
-        ['Επίδομα θέρμανσης', 'Η προκαταβολή πιστώθηκε στις 23 Δεκεμβρίου. Η εξόφληση έρχεται έως 28 Μαΐου 2027.'],
-        ['Επίδομα γέννησης', 'Αυξημένο με τον ν. 5355/2026. Τα αναδρομικά πληρώνονται έως 31 Δεκεμβρίου 2026.'],
-        ['Από 1 Ιανουαρίου 2027', 'Οι συντάξεις αυξάνονται 2,9% και τα αναπηρικά επιδόματα ακολουθούν το ίδιο ποσοστό.'],
-      ],
-      en: [
-        ['A21 child benefit', 'The platform takes new 2026 applications and changes until 15 January 2027.'],
-        ['Heating allowance', 'The advance was paid on 23 December. The balance follows by 28 May 2027.'],
-        ['Birth allowance', 'Raised by Law 5355/2026. Back pay is due by 31 December 2026.'],
-        ['From 1 January 2027', 'Pensions rise 2.9% and disability benefits follow the same rate.'],
-      ],
-    },
+    listTitle: { el: 'Όλα τα επιδόματα', en: 'All benefits' },
+    listLead: { el: 'Πατήστε ένα επίδομα για να δείτε τα κριτήρια και πώς κάνετε αίτηση.', en: 'Tap a benefit to see its criteria and how to apply.' },
+    gOpen: { el: 'Ανοιχτά τώρα', en: 'Open now' },
+    gSoon: { el: 'Αναμένονται', en: 'Expected later' },
+    stOpen: { el: 'Ανοιχτό', en: 'Open' },
+    stSoon: { el: 'Αναμένεται', en: 'Expected' },
+    seeCrit: { el: 'Κριτήρια', en: 'Criteria' },
     step: { el: 'Ενότητα', en: 'Section' },
     of: { el: 'από', en: 'of' },
     back: { el: 'Πίσω', en: 'Back' },
@@ -63,7 +52,7 @@
     winClosed: { el: 'Κλειστό τώρα', en: 'Closed now' },
     winAuto: { el: 'Αυτόματο', en: 'Automatic' },
     yourCheck: { el: 'Ο έλεγχός σας', en: 'Your check' },
-    terms: { el: 'Βασικοί όροι', en: 'Key conditions' },
+    terms: { el: 'Κριτήρια', en: 'Criteria' },
     amount: { el: 'Ποσό', en: 'Amount' },
     howTo: { el: 'Πώς κάνετε αίτηση', en: 'How to apply' },
     docs: { el: 'Δικαιολογητικά', en: 'Documents' },
@@ -90,10 +79,6 @@
     iosNote: { el: 'Δεν είναι εφαρμογή του App Store και δεν στέλνει ειδοποιήσεις στο iPhone· ανοίξτε την για να δείτε τα νεότερα.', en: 'It is not an App Store app and cannot send notifications on iPhone; open it to see the latest.' },
     helpLabel: { el: 'Εξήγηση', en: 'Explanation' },
     nextNone: { el: 'Με τις απαντήσεις σας δεν προέκυψε επίδομα με ανοιχτή αίτηση. Δείτε τις ενότητες παρακάτω για προθεσμίες και εναλλακτικές.', en: 'Your answers did not point to a benefit with an open application. See the sections below for deadlines and alternatives.' },
-    libTitle: { el: 'Όλα τα επιδόματα', en: 'All benefits' },
-    libLead: { el: 'Οι όροι, τα ποσά και οι προθεσμίες κάθε επιδόματος, όπως ελέγχθηκαν στις πηγές.', en: 'Conditions, amounts and deadlines for each benefit, as checked against the sources.' },
-    search: { el: 'Αναζήτηση επιδόματος', en: 'Search benefits' },
-    all: { el: 'Όλα', en: 'All' },
     srcTitle: { el: 'Πηγές και μέθοδος', en: 'Sources and method' },
     srcLead: { el: 'Κάθε όρος προέρχεται από σελίδα δημόσιου φορέα ή από δημοσίευμα που αναφέρεται ρητά. Τα όρια και τα ποσά ελέγχθηκαν στις ', en: 'Every condition comes from a public-authority page or from a report named explicitly. Limits and amounts were checked on ' },
     methodH: { el: 'Πώς γίνεται ο έλεγχος', en: 'How the check works' },
@@ -205,11 +190,6 @@
 
   function num(v) { if (v === '' || v == null) return null; const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; }
 
-  const EXAMPLE = {
-    age: '38', cit: 'gr', res: '38', marital: 'married', adults: '2', minors: '2', students: '0', baby: 'none', dis: 'none',
-    tax: 'yes', income: '14000', property: '40000', deposits: '3000', cars: '1', luxury: 'no',
-    housing: 'rent', rent: '380', lease: 'yes', relLandlord: 'no', elec: 'yes', heating: 'gas', stu: 'no', emp: 'employee',
-  };
 
   // ---------- State ----------
   const S = { lang: 'el', view: 'check', phase: 'intro', step: 0, a: {}, open: {}, libCat: 'all', libQ: '' };
@@ -235,26 +215,26 @@
     $('#verified2').textContent = window.DATA.verified[S.lang];
     $('#verified3').textContent = window.DATA.verified[S.lang];
     $$('.langbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
-    $('#libq').placeholder = T('search');
   }
 
   function showView(v) {
     S.view = v;
-    ['check', 'library', 'sources'].forEach(n => { $('#view-' + n).hidden = n !== v; });
+    ['check', 'sources'].forEach(n => { $('#view-' + n).hidden = n !== v; });
     $$('.nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.view === v)));
     save();
   }
 
   // ---------- Intro ----------
+  function todayISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function renderIntro() {
     renderApk();
-    const now = UI.now[S.lang];
-    $('#now').innerHTML = now.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('');
-    const ex = Engine.evaluate(EXAMPLE).results.filter(r => ['a21', 'housing', 'eee'].includes(r.id));
-    $('#preview').innerHTML = ex.map(r => {
-      const b = window.DATA.benefits.find(x => x.id === r.id);
-      return `<li class="prow"><span class="pill s-${r.status}">${esc(T('st' + cap(r.status)))}</span><span class="pname">${esc(X(b.name))}</span><span class="pest">${r.est && r.status !== 'no' ? esc(X(r.est)) : ''}</span></li>`;
-    }).join('');
+    const day = todayISO();
+    const items = Object.keys(window.DATA.status).map(id => ({ b: bene(id), st: window.DATA.status[id].find(x => !x.to || x.to >= day) })).filter(x => x.b && x.st);
+    const group = (g, title) => {
+      const arr = items.filter(x => x.st.g === g);
+      return arr.length ? `<div class="group"><h3>${esc(T(title))} <span class="cnt">${arr.length}</span></h3><ul class="ledger">${arr.map(x => rowHTML(x.b, null, 'h_' + x.b.id, x.st)).join('')}</ul></div>` : '';
+    };
+    $('#homelist').innerHTML = group('open', 'gOpen') + group('soon', 'gSoon');
   }
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -363,25 +343,27 @@
   function actionsHTML(b) {
     const links = (window.DATA.go && window.DATA.go[b.id]) || [];
     const btns = links.map((l, i) => `<a class="btn sm${i ? ' ghost' : ''}" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(X(l.t))} ↗</a>`).join('');
-    return `<section class="gobox"><h4>${esc(T('goTitle'))}</h4>${btns ? `<div class="gobtns">${btns}</div>` : ''}<p class="gohint">${esc(T('goHint'))}</p><p class="acctline">${esc(T('acctLine'))}</p></section>`;
+    return `<section class="gobox"><h4>${esc(T('goTitle'))}</h4>${btns ? `<div class="gobtns">${btns}</div>` : ''}${btns && !['rent', 'pension', 'public'].includes(b.id) ? `<p class="gohint">${esc(T('goHint'))}</p>` : ''}<p class="acctline">${esc(T('acctLine'))}</p></section>`;
   }
 
-  function rowHTML(b, r, key) {
+  function rowHTML(b, r, key, home) {
     const open = !!S.open[key];
-    const status = r ? r.status : 'info';
-    const left = r ? `<span class="pill s-${status}">${esc(statusLabel(status))}</span>` : `<span class="body-tag">${esc(b.body)}</span>`;
-    const estimate = r && r.est && (r.status === 'likely' || r.status === 'check') ? esc(X(r.est)) : '';
-    const sub = r ? `${esc(b.body)} · ${esc(X(window.DATA.cats[b.cat]))}` : esc(X(window.DATA.cats[b.cat]));
-    let det = actionsHTML(b);
+    const status = r ? r.status : home ? 'home' : 'info';
+    const left = r ? `<span class="pill s-${status}">${esc(statusLabel(status))}</span>` : home ? `<span class="pill s-${home.g === 'open' ? 'likely' : 'check'}">${esc(T(home.g === 'open' ? 'stOpen' : 'stSoon'))}</span>` : `<span class="body-tag">${esc(b.body)}</span>`;
+    const estimate = r && r.est && (r.status === 'likely' || r.status === 'check') ? esc(X(r.est)) : home ? esc(T('seeCrit')) : '';
+    const sub = home ? esc(home[S.lang]) : r ? `${esc(b.body)} · ${esc(X(window.DATA.cats[b.cat]))}` : esc(X(window.DATA.cats[b.cat]));
+    const crit = `<section><h4>${esc(T('terms'))}</h4>${listHTML(b.crit[S.lang])}</section>`;
+    let det = r ? actionsHTML(b) : crit;
     if (r) {
       det += `<section><h4>${esc(T('yourCheck'))}</h4><ul class="checks">${r.reasons.map(x => `<li class="c-${String(x.ok)}"><span class="ic" aria-hidden="true">${ICON[x.ok]}</span><span>${esc(x[S.lang])}</span></li>`).join('')}</ul></section>`;
       if (r.win) det += `<section><h4>${esc(T('timing'))}</h4><p>${winBadge(r.win)} ${esc(X(r.win))}</p></section>`;
     }
     det += `<section><h4>${esc(T('amount'))}</h4><p>${esc(X(b.amount))}</p></section>`;
-    det += `<section><h4>${esc(T('terms'))}</h4>${listHTML(b.crit[S.lang])}</section>`;
+    if (r) det += crit;
     det += `<section><h4>${esc(T('howTo'))}</h4><ol class="plain">${b.apply[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`;
     det += `<section><h4>${esc(T('docs'))}</h4><p>${esc(X(b.docs))}</p></section>`;
     if (!r) det += `<section><h4>${esc(T('timing'))}</h4><p>${esc(X(b.timing))}</p></section>`;
+    if (!r) det += actionsHTML(b);
     if (b.note) det += `<section class="notebox"><h4>${esc(T('note'))}</h4><p>${esc(X(b.note))}</p></section>`;
     det += `<section><h4>${esc(T('sources'))}</h4><ul class="plain srcs">${b.src.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(X(s.t))}</a> <span class="kind k-${s.kind}">${esc(T(s.kind))}</span></li>`).join('')}</ul></section>`;
     return `<li class="row s-${status}" data-key="${key}">
@@ -397,7 +379,7 @@
   // Android app only: tell the native side which benefits apply, so reminders are personal.
   function syncBridge() {
     try {
-      if (!window.AndroidBridge || S.isExample) return;
+      if (!window.AndroidBridge) return;
       let ids = null;
       if (S.a && Object.keys(S.a).length) ids = Engine.evaluate(S.a).results.filter(r => r.status === 'likely' || r.status === 'check').map(r => r.id);
       window.AndroidBridge.save(JSON.stringify({ lang: S.lang, eligible: ids }));
@@ -450,14 +432,6 @@
   }
 
   // ---------- Library & sources ----------
-  function renderLibrary() {
-    const cats = ['all'].concat(Object.keys(window.DATA.cats));
-    $('#libcats').innerHTML = cats.map(c => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${S.libCat === c}">${esc(c === 'all' ? T('all') : X(window.DATA.cats[c]))}</button>`).join('');
-    const q = S.libQ.trim().toLowerCase();
-    const list = window.DATA.benefits.filter(b => (S.libCat === 'all' || b.cat === S.libCat) && (!q || (X(b.name) + ' ' + X(b.sum) + ' ' + b.body).toLowerCase().includes(q)));
-    $('#liblist').innerHTML = list.map(b => `<li class="row s-info" data-key="l_${b.id}">${rowHTML(b, null, 'l_' + b.id).replace(/^<li[^>]*>/, '').replace(/<\/li>$/, '')}</li>`).join('') || `<li class="empty">—</li>`;
-  }
-
   function renderSources() {
     const seen = {}; const rows = [];
     window.DATA.benefits.forEach(b => b.src.forEach(s => { if (!seen[s.u]) { seen[s.u] = 1; rows.push({ s, b }); } }));
@@ -473,17 +447,16 @@
       const li = t.closest('.row'); const key = li.dataset.key; const open = t.getAttribute('aria-expanded') !== 'true';
       t.setAttribute('aria-expanded', String(open)); $('#p_' + key).hidden = !open; S.open[key] = open; return;
     }
-    if (t.dataset.view) { showView(t.dataset.view); if (t.dataset.view === 'library') renderLibrary(); if (t.dataset.view === 'sources') renderSources(); window.scrollTo(0, 0); return; }
+    if (t.dataset.view === 'library') { S.view = 'check'; go('intro'); showView('check'); $$('.nav button').forEach(b => b.setAttribute('aria-current', String(b === t))); $('#all').scrollIntoView(); return; }
+    if (t.dataset.view) { showView(t.dataset.view); if (t.dataset.view === 'sources') renderSources(); window.scrollTo(0, 0); return; }
     if (t.dataset.lang) { S.lang = t.dataset.lang; try { localStorage.setItem('epid_lang', S.lang); } catch (x) { /* ignore */ } syncBridge(); rerender(); return; }
     if (t.dataset.go !== undefined) { go('wizard', parseInt(t.dataset.go, 10)); return; }
     if (t.dataset.act === 'help') {
       const box = $('#' + t.getAttribute('aria-controls')); const open = t.getAttribute('aria-expanded') !== 'true';
       t.setAttribute('aria-expanded', String(open)); if (box) box.hidden = !open; return;
     }
-    if (t.dataset.cat) { S.libCat = t.dataset.cat; renderLibrary(); return; }
     switch (t.id) {
-      case 'btnStart': S.isExample = false; showView('check'); S.a = {}; go('wizard', 0); break;
-      case 'btnExample': S.isExample = true; S.a = Object.assign({}, EXAMPLE); S.open = {}; showView('check'); go('results'); break;
+      case 'btnStart': showView('check'); go('wizard', 0); break;
       case 'btnBack': go('wizard', Math.max(0, S.step - 1)); break;
       case 'btnNext': if (validateStep()) { if (S.step < STEPS.length - 1) go('wizard', S.step + 1); else go('results'); } break;
       case 'btnEdit': go('wizard', 0); break;
@@ -497,21 +470,18 @@
     setStatic(); renderIntro();
     if (S.phase === 'wizard') renderWizard();
     if (S.phase === 'results') renderResults();
-    if (S.view === 'library') renderLibrary();
     if (S.view === 'sources') renderSources();
     save();
   }
 
   function boot(data) {
-    if (data && data.a) { S.a = data.a; S.lang = data.lang || S.lang; S.phase = data.phase || 'intro'; S.step = data.step || 0; S.view = data.view || 'check'; }
+    if (data && data.a) { S.a = data.a; S.lang = data.lang || S.lang; S.phase = data.phase || 'intro'; S.step = data.step || 0; S.view = data.view === 'sources' ? 'sources' : 'check'; }
     document.addEventListener('click', onClick);
     document.addEventListener('input', onInput);
     document.addEventListener('change', onInput);
-    $('#libq').addEventListener('input', e => { S.libQ = e.target.value; renderLibrary(); });
     $('#wiz').addEventListener('submit', e => { e.preventDefault(); $('#btnNext').click(); });
     setStatic(); renderIntro(); renderSources();
     showView(S.view);
-    if (S.view === 'library') renderLibrary();
     if (S.phase === 'wizard') go('wizard', S.step); else if (S.phase === 'results') go('results'); else go('intro');
     window.scrollTo(0, 0);
   }

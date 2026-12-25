@@ -136,9 +136,9 @@ window.DATA = {
       },
       apply: { el: ['Δεν υπάρχει αίτηση. Ο ιδιοκτήτης δηλώνει το μισθωτήριο και εσείς δηλώνετε το ενοίκιο στο Ε1.', 'Η ΑΑΔΕ ελέγχει τα κριτήρια και πιστώνει το ποσό αυτόματα.'], en: ['There is no application. The landlord declares the lease and you declare the rent in your E1.', 'AADE checks the criteria and pays automatically.'] },
       docs: { el: 'Δεν απαιτούνται· ελέγξτε ότι το μισθωτήριο είναι δηλωμένο.', en: 'None required. Check that the lease is declared.' },
-      timing: { el: 'Πληρωμή τον Νοέμβριο για ενοίκια του προηγούμενου έτους. Ο Νοέμβριος 2027 αφορά ενοίκια του 2026.', en: 'Paid in November for the previous year’s rent. November 2027 covers rent paid in 2026.' },
+      timing: { el: 'Πληρωμή τον Νοέμβριο για ενοίκια του προηγούμενου έτους. Όσοι το δικαιούνται αλλά δεν πληρώθηκαν (λάθος IBAN ή ελλιπές Ε1) έχουν διορία για διορθώσεις έως 31/12/2026, με νέα πληρωμή που αναμένεται στις 31/1/2027.', en: 'Paid in November for the previous year’s rent. If you qualify but were not paid (wrong IBAN or incomplete E1), you can fix it until 31 Dec 2026; the extra payment is expected on 31 Jan 2027.' },
       note: { el: 'Τα όρια περιουσίας στις οδηγίες της ΑΑΔΕ έχουν διατύπωση που επιδέχεται δύο αναγνώσεις· ο έλεγχος εδώ δείχνει «έλεγχος» όταν είστε ανάμεσά τους.', en: 'The AADE property-limit wording can be read two ways. The check here says “to check” when you fall between them.' },
-      src: [{ kind: 'official', t: { el: 'ΑΑΔΕ – Συχνές ερωτήσεις επιστροφής ενοικίου (Νοέμβριος 2026)', en: 'AADE – Rent refund FAQ (November 2026)' }, u: 'https://www.aade.gr/sites/default/files/2026-11/FAQs_epistrofi_enoikiou_v2.pdf' }],
+      src: [{ kind: 'official', t: { el: 'ΑΑΔΕ – Συχνές ερωτήσεις επιστροφής ενοικίου (Νοέμβριος 2026)', en: 'AADE – Rent refund FAQ (November 2026)' }, u: 'https://www.aade.gr/sites/default/files/2026-11/FAQs_epistrofi_enoikiou_v2.pdf' }, { kind: 'press', t: { el: 'News247 – Διορθώσεις έως 31 Δεκεμβρίου', en: 'News247 – Corrections until 31 December' }, u: 'https://www.news247.gr/oikonomia/epistrofi-enoikiou-nea-efkairia-gia-30-000-dikaiouxous-oi-diorthoseis-kai-i-pliromi/' }],
     },
     {
       id: 'heating', cat: 'housing', body: 'ΑΑΔΕ',
@@ -293,3 +293,48 @@ window.DATA.go = {
 // Address of the Android installer. Set after the first build, e.g.
 // https://github.com/YOUR-NAME/YOUR-REPO/releases/latest/download/epidomata.apk
 window.DATA.apk = { url: 'https://github.com/anastasiadhs/epidomata/releases/latest/download/epidomata.apk' };
+
+// Benefits shown in the list only (not part of the questionnaire).
+window.DATA.benefits.push(
+  { id: 'pension', cat: 'care', body: 'e-ΕΦΚΑ',
+    name: { el: 'Ετήσια ενίσχυση συνταξιούχων (Νοέμβριος)', en: 'Yearly support for pensioners (November)' },
+    sum: { el: 'Ποσό που δίνεται μία φορά τον χρόνο, τον Νοέμβριο.', en: 'An amount paid once a year, in November.' },
+    amount: { el: '400 € στην πληρωμή της 30/11/2026. Το ποσό για το 2027 δεν έχει ανακοινωθεί.', en: '€400 in the payment of 30 Nov 2026. The 2027 amount has not been announced.' },
+    crit: { el: ['Συνταξιούχοι άνω των 65 ετών, χωρίς εισοδηματικά ή περιουσιακά κριτήρια.', 'Συνταξιούχοι άνω των 60 ετών που παίρνουν μόνο σύνταξη χηρείας.', 'Άτομα με αναπηρία, ανεξάρτητα από ηλικία.', 'Ανασφάλιστοι υπερήλικες του ΟΠΕΚΑ.'], en: ['Pensioners over 65, with no income or property limits.', 'Pensioners over 60 who receive only a survivor’s pension.', 'People with disabilities, at any age.', 'Uninsured elderly people paid by OPEKA.'] },
+    apply: { el: ['Οι πηγές που ελέγξαμε δεν αναφέρουν αίτηση. Ρωτήστε τον e-ΕΦΚΑ ή τον ΟΠΕΚΑ πριν από τον Νοέμβριο.'], en: ['The sources we checked do not mention an application. Ask e-EFKA or OPEKA before November.'] },
+    docs: { el: 'Δεν αναφέρονται.', en: 'None mentioned.' },
+    timing: { el: 'Η τελευταία πληρωμή ορίστηκε για τις 30/11/2026. Η επόμενη αναμένεται τον Νοέμβριο του 2027.', en: 'The last payment was set for 30 Nov 2026. The next is expected in November 2027.' },
+    note: { el: 'Τα κριτήρια είναι της πληρωμής του 2026 και προέρχονται από δημοσιεύματα. Μπορεί να αλλάξουν για το 2027.', en: 'These are the 2026 criteria, taken from press reports. They may change for 2027.' },
+    src: [{ kind: 'press', t: { el: 'Lifo – Η ενίσχυση του Νοεμβρίου χωρίς κριτήρια', en: 'Lifo – November support without income limits' }, u: 'https://www.lifo.gr/now/greece/horis-eisodimatika-kai-perioysiaka-kritiria-epidoma-stoys-syntaxioyhoys-ton-noembrio' }, { kind: 'press', t: { el: 'Meteora Voice – 400 € στις 30 Νοεμβρίου 2026', en: 'Meteora Voice – €400 on 30 November 2026' }, u: 'https://www.meteoravoice.com.gr/2026/09/blog-post_261.html' }] },
+  { id: 'public', cat: 'income', body: 'Δημόσιο',
+    name: { el: 'Ετήσιο επίδομα Χριστουγέννων για το Δημόσιο', en: 'Yearly Christmas allowance for public employees' },
+    sum: { el: 'Νέο ετήσιο επίδομα για όσους εργάζονται στο Δημόσιο.', en: 'A new yearly allowance for public-sector workers.' },
+    amount: { el: 'Έως 500 € μεικτά για ολόκληρο έτος: 41,67 € για κάθε πλήρη μήνα εργασίας.', en: 'Up to €500 gross for a full year: €41.67 for each full month worked.' },
+    crit: { el: ['Εργάζεστε στο Δημόσιο: μόνιμοι, ιδιωτικού δικαίου ή ορισμένου χρόνου, εκπαιδευτικοί, υγειονομικοί, ένστολοι, δήμοι και περιφέρειες.', 'Μετράει η εργασία από 1/12/2026 έως 30/11/2027.', 'Με μερική απασχόληση ή λιγότερους μήνες το ποσό μειώνεται αναλογικά.', 'Δεν αφορά μέλη διοικήσεων που αμείβονται μόνο ανά συνεδρίαση.'], en: ['You work in the public sector: permanent, private-law or fixed-term staff, teachers, health staff, uniformed personnel, local government.', 'Work from 1 Dec 2026 to 30 Nov 2027 counts.', 'Part-time work or fewer months reduce the amount proportionally.', 'It does not cover board members paid only per meeting.'] },
+    apply: { el: ['Πληρώνεται μέσω της μισθοδοσίας. Η πηγή δεν αναφέρει αίτηση· ρωτήστε την υπηρεσία σας.'], en: ['Paid through payroll. The source does not mention an application; ask your employer.'] },
+    docs: { el: 'Δεν αναφέρονται.', en: 'None mentioned.' },
+    timing: { el: 'Πρώτη πληρωμή στις 16/12/2027 και μετά κάθε χρόνο στις 16 Δεκεμβρίου.', en: 'First payment on 16 Dec 2027, then every year on 16 December.' },
+    note: { el: 'Προβλέπεται στο άρθρο 28 του ν. 5355/2026, όπως το περιγράφει το δημοσίευμα.', en: 'Set out in Article 28 of Law 5355/2026, as described by the press report.' },
+    src: [{ kind: 'press', t: { el: 'Sofokleousin – Πότε καταβάλλεται το επίδομα στο Δημόσιο', en: 'Sofokleousin – When the public-sector allowance is paid' }, u: 'https://www.sofokleousin.gr/oikonomia/pote-katavalletai-to-ektakto-epidoma-sto-dimosio' }] }
+);
+
+// What the home page list shows. For each benefit the first entry whose `to` date has not passed is used.
+// g: 'open' = can apply or act now, 'soon' = expected later.
+window.DATA.status = {
+  a21: [{ to: '2027-01-15', g: 'open', el: 'Αιτήσεις έως 15/1/2027', en: 'Apply by 15 Jan 2027' }, { g: 'soon', el: 'Περιμένουμε να ανοίξουν οι αιτήσεις του 2027', en: 'Waiting for the 2027 applications to open' }],
+  rent: [{ to: '2026-12-31', g: 'open', el: 'Δεν πληρωθήκατε; Διορθώσεις έως 31/12/2026', en: 'Not paid yet? Fix errors by 31 Dec 2026' }, { to: '2027-01-31', g: 'soon', el: 'Συμπληρωματική πληρωμή: αναμένεται 31/1/2027', en: 'Extra payment expected on 31 Jan 2027' }, { g: 'soon', el: 'Επόμενη πληρωμή: Νοέμβριος 2027', en: 'Next payment: November 2027' }],
+  birth: [{ g: 'open', el: 'Αίτηση μέσα σε 3 μήνες από τη γέννηση', en: 'Apply within 3 months of the birth' }],
+  maternity: [{ g: 'open', el: 'Αίτηση μέσα σε 8 μήνες από τη γέννηση', en: 'Apply within 8 months of the birth' }],
+  protection: [{ g: 'open', el: 'Αίτηση μέσα σε 60 ημέρες από την ειδική άδεια', en: 'Apply within 60 days of the special leave' }],
+  unemployment: [{ g: 'open', el: 'Αίτηση μέσα σε 60 ημέρες από την απόλυση', en: 'Apply within 60 days of losing the job' }],
+  housing: [{ g: 'open', el: 'Αιτήσεις όλο τον χρόνο', en: 'Apply all year' }],
+  eee: [{ g: 'open', el: 'Αιτήσεις όλο τον χρόνο', en: 'Apply all year' }],
+  kot: [{ g: 'open', el: 'Αιτήσεις όλο τον χρόνο', en: 'Apply all year' }],
+  elderly: [{ g: 'open', el: 'Αιτήσεις όλο τον χρόνο', en: 'Apply all year' }],
+  disability: [{ g: 'open', el: 'Αιτήσεις όλο τον χρόνο', en: 'Apply all year' }],
+  student: [{ g: 'soon', el: 'Αιτήσεις: αναμένονται τον Ιούνιο 2027', en: 'Applications expected in June 2027' }],
+  heating: [{ g: 'soon', el: 'Νέες αιτήσεις: αναμένονται το φθινόπωρο 2027', en: 'New applications expected in autumn 2027' }],
+  pension: [{ g: 'soon', el: 'Επόμενη πληρωμή: αναμένεται Νοέμβριο 2027', en: 'Next payment expected in November 2027' }],
+  public: [{ g: 'soon', el: 'Πρώτη πληρωμή: 16/12/2027', en: 'First payment: 16 Dec 2027' }]
+};
+window.DATA.go.pension = [{ t: { el: 'e-ΕΦΚΑ – ηλεκτρονικές υπηρεσίες', en: 'e-EFKA – e-services' }, u: 'https://www.efka.gov.gr/el/elektronikes-yperesies' }];
