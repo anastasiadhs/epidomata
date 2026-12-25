@@ -1,0 +1,15 @@
+versionCode=4 minSdk=26 targetSdk=34  versionName=1.3
+deadline rent 2026-12-31 Επιστροφή ενοικίου: διορθώσεις έως 31/12/2026 αν δεν πληρωθήκατε
+ok   8 days before: nothing yet
+FAIL the daily job is not there
+FAIL 5 days before: 
+FAIL a tap opens the benefit: the reminder is not on the screen
+FAIL the daily job is not there
+FAIL 1 day before: 
+ok   a reminder goes away once it is tapped
+FAIL the daily job is not there
+FAIL an application with no answer yet: 
+FAIL the daily job is not there
+FAIL two at once: 
+ok   no crash 
+9 FAILED
