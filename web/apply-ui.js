@@ -27,7 +27,7 @@
     dRep: { el: 'Εξουσιοδότηση', en: 'Authorisation' }, dRepP: { el: 'Αν θα πάει άλλος για εσάς.', en: 'If someone else goes for you.' }, repWho: { el: 'Ποιος θα πάει για εσάς', en: 'Who goes for you' },
     dHost: { el: 'Δήλωση φιλοξενίας', en: 'Hosting declaration' }, dHostP: { el: 'Αν μένετε στο σπίτι άλλου. Την υπογράφει όποιος σας φιλοξενεί.', en: 'If you stay in someone’s home. Your host signs it.' }, hostWho: { el: 'Ποιος σας φιλοξενεί', en: 'Who hosts you' },
     gov: { el: 'Με κωδικούς Taxisnet την εκδίδετε και ψηφιακά, χωρίς υπογραφή στο χέρι.', en: 'With Taxisnet codes you can also issue it digitally, with no handwritten signature.' }, govBtn: { el: 'Έκδοση στο gov.gr', en: 'Issue it on gov.gr' }, sigNote: { el: 'Στο χαρτί, το γνήσιο της υπογραφής βεβαιώνεται δωρεάν σε ΚΕΠ.', en: 'On paper, a KEP certifies the signature for free.' },
-    pdf: { el: 'Αποθήκευση PDF', en: 'Save as PDF' }, print: { el: 'Εκτύπωση', en: 'Print' }, share: { el: 'Αποστολή', en: 'Send' }, making: { el: 'Ετοιμάζεται…', en: 'Preparing…' }, saved: { el: 'Το αρχείο αποθηκεύτηκε στη συσκευή σας.', en: 'The file is saved on your device.' }, pdfErr: { el: 'Το αρχείο δεν δημιουργήθηκε. Δοκιμάστε την εκτύπωση ή ανοίξτε ξανά τη σελίδα με σύνδεση στο διαδίκτυο.', en: 'The file was not created. Try printing, or open the page again while online.' },
+    pdf: { el: 'Αποθήκευση PDF', en: 'Save as PDF' }, pdfIos: { el: 'Αποθήκευση ή αποστολή PDF', en: 'Save or send the PDF' }, pdfIosP: { el: 'Για να το κρατήσετε στο κινητό, πατήστε στο μενού που ανοίγει «Αποθήκευση στα Αρχεία».', en: 'To keep it on your phone, tap “Save to Files” in the menu that opens.' }, print: { el: 'Εκτύπωση', en: 'Print' }, share: { el: 'Αποστολή', en: 'Send' }, making: { el: 'Ετοιμάζεται…', en: 'Preparing…' }, saved: { el: 'Το αρχείο αποθηκεύτηκε στη συσκευή σας.', en: 'The file is saved on your device.' }, pdfErr: { el: 'Το αρχείο δεν δημιουργήθηκε. Δοκιμάστε την εκτύπωση ή ανοίξτε ξανά τη σελίδα με σύνδεση στο διαδίκτυο.', en: 'The file was not created. Try printing, or open the page again while online.' },
     preview: { el: 'Έτσι θα είναι', en: 'How it will look' },
     s4Lead: { el: 'Τελευταίο βήμα. Η αίτηση παραδίδεται μόνο στην υπηρεσία που πληρώνει το επίδομα.', en: 'Last step. The application can only be handed to the service that pays the benefit.' },
     wWeb: { el: 'Στην επίσημη σελίδα', en: 'On the official page' },
@@ -149,7 +149,7 @@
         ${opt('yd', 'dYd', 'dYdP', `${own}<div class="field"><label for="ydtext">${esc(t('ydText'))}</label><textarea class="num area" id="ydtext" rows="5" placeholder="${esc(t('ydPh'))}">${esc(ydText[S.apply] !== undefined ? ydText[S.apply] : A.YD[p.yd] || '')}</textarea></div>${gov(YDGOV)}`)}
         ${opt('rep', 'dRep', 'dRepP', person('rep', 'repWho') + gov(REPGOV))}
         ${p.host ? opt('host', 'dHost', 'dHostP', person('host', 'hostWho', ['since'])) : ''}</ul>
-        <div class="gobtns big"><button type="button" class="btn" data-act="apdf">${esc(t('pdf'))}</button><button type="button" class="btn ghost" data-act="aprint">${esc(t('print'))}</button>${canShare() ? `<button type="button" class="btn ghost" data-act="ashare">${esc(t('share'))}</button>` : ''}</div><p class="gohint" id="amsg" role="status">${esc(note)}</p>
+        ${fileBtns()}
         <h3 class="sec">${esc(t('preview'))}</h3><div class="papers" id="papers" tabindex="0" role="region" aria-label="${esc(t('preview'))}"></div>`;
     }
     function paperHTML(p) {
@@ -160,6 +160,12 @@
     const load = () => lib || (lib = Promise.all(['pdf-font.js', 'pdf.js'].map(f => new Promise((ok, no) => { if (f === 'pdf.js' ? root.Pdf : root.PdfFont) { ok(); return; } const s = document.createElement('script'); s.src = f + h.ver; s.onload = ok; s.onerror = no; document.head.appendChild(s); }))).catch(e => { lib = null; throw e; }));
     async function file(ps) { await load(); const r = root.Pdf.build(ps, root.PdfFont); return { name: ps[0].file + '.pdf', bytes: r.bytes }; }
     const canShare = () => can('paper') || (h.phone && !!navigator.canShare && typeof File === 'function' && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] }));
+    // On an iPhone a download opens over the page and what was typed could be lost, so the phone’s own menu is used: it saves, prints and sends.
+    const sheet = () => h.ios && !native() && canShare();
+    function fileBtns() {
+      const btn = (act, k, cls) => `<button type="button" class="btn${cls || ''}" data-act="${act}">${esc(t(k))}</button>`;
+      return `<div class="gobtns big">${sheet() ? btn('ashare', 'pdfIos') : btn('apdf', 'pdf')}${btn('aprint', 'print', ' ghost')}${!sheet() && canShare() ? btn('ashare', 'share', ' ghost') : ''}</div>${sheet() ? `<p class="gohint">${esc(t('pdfIosP'))}</p>` : ''}<p class="gohint" id="amsg" role="status">${esc(note)}</p>`;
+    }
     const say = m => { note = m; const el = $('#amsg'); if (el) el.textContent = m; };
     async function out(how, given) {
       const ps = given || chosen();
@@ -218,7 +224,7 @@
       const area = (id, k, title, hint) => `<div class="field"><label for="${id}">${esc(t(title))}</label>${hint ? `<p class="hint wide">${esc(t(hint))}</p>` : ''}<textarea class="num area" id="${id}" data-obj="${k}" rows="${k === 'why' ? 7 : 3}">${esc(V.obj[k] || '')}</textarea></div>`;
       return `<h2 id="astep" tabindex="-1">${esc(t('objT'))}</h2>${old()}<p class="hint wide">${esc(t('objLead'))} ${p.appeal ? esc(X(p.appeal)) : ''}</p>
         <fieldset class="fset"><legend>${esc(t('objDec'))}</legend><div class="fgrid">${field('dno', 'obj.dno', V.obj.dno)}${field('ddec', 'obj.ddec', V.obj.ddec)}</div><br>${area('owhy', 'why', 'objWhy', 'objWhyP')}${area('odocs', 'docs', 'objDocs')}</fieldset>${set('me')}${set('contact')}${set('home')}${privacy()}
-        <div class="gobtns big"><button type="button" class="btn" data-act="apdf">${esc(t('pdf'))}</button><button type="button" class="btn ghost" data-act="aprint">${esc(t('print'))}</button>${canShare() ? `<button type="button" class="btn ghost" data-act="ashare">${esc(t('share'))}</button>` : ''}</div><p class="gohint" id="amsg" role="status">${esc(note)}</p><p class="gohint">${esc(t('noH'))}</p>
+        ${fileBtns()}<p class="gohint">${esc(t('noH'))}</p>
         <h3 class="sec">${esc(t('preview'))}</h3><div class="papers" id="papers" tabindex="0" role="region" aria-label="${esc(t('preview'))}"></div>`;
     }
 

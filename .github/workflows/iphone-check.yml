@@ -10,7 +10,7 @@ permissions:
 jobs:
   safari:
     runs-on: macos-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,8 +23,9 @@ jobs:
       - if: always()
         run: |
           sw_vers | tee out/versions.txt; xcodebuild -version | tee -a out/versions.txt
+          node tests/iphone.js taps 2>&1 | tee out/taps.txt
           node tests/iphone.js simulator 2>&1 | tee out/simulator.txt
-        timeout-minutes: 20
+        timeout-minutes: 30
         continue-on-error: true
       - if: always()
         run: |

@@ -53,6 +53,7 @@ public class MainActivity extends Activity {
 
         if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true); // test builds only
         Papers.clean(this);
+        if (isTaskRoot()) OfficialPage.forget(this);
         web = new WebView(this);
         setContentView(web);
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
@@ -185,10 +186,11 @@ public class MainActivity extends Activity {
         next = "";
     }
 
+    /** Back after another screen covered this one. onResume would be too early: it can also run while that screen is still opening. */
     @Override
-    protected void onResume() {
-        super.onResume();
-        OfficialPage.forget();
+    protected void onRestart() {
+        super.onRestart();
+        OfficialPage.forget(this);
     }
 
     @Override

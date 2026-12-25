@@ -649,7 +649,7 @@
 
   // ---------- Applications ----------
   const ver = (/\?v=\w+/.exec((document.currentScript || {}).src || '') || [''])[0];
-  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, apk: window.DATA.apk.url, onDone: () => { savePicks().catch(() => {}); } });
+  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, ios: isIos, apk: window.DATA.apk.url, onDone: () => { savePicks().catch(() => {}); } });
   window.epidBusy = () => apply.busy(); // live.js does not reload the page while details are filled in
 
   function summaryText() {

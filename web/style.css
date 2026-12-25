@@ -235,6 +235,7 @@ footer .wrap { display: grid; gap: 6px; }
 .fold.field > .in { padding: 0 3px; margin: 0 -3px; } .fold.field { margin-bottom: 0; } .fold.field > .in > .pad { padding-bottom: 24px; }
 .view.enter { animation: pagein .38s ease both; } @keyframes pagein { from { opacity: 0; } }
 .slide-f { animation: slidef .38s cubic-bezier(.3,.7,.2,1) both; } .slide-b { animation: slideb .38s cubic-bezier(.3,.7,.2,1) both; }
+main { overflow-x: clip; } /* a step sliding in never widens the page */
 @keyframes slidef { from { opacity: 0; transform: translateX(28px); } } @keyframes slideb { from { opacity: 0; transform: translateX(-28px); } }
 .card { overflow: hidden; }
 .btn, .opt-l span, .row-head, .num, select { transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, filter .2s; }

@@ -1,6 +1,7 @@
 // The pages in the iPhone's browser. "node tests/iphone.js webkit": Safari's engine through Playwright, every page and one whole
-// application. "node tests/iphone.js simulator": Safari itself on a simulated iPhone (macOS). See .github/workflows/iphone-check.yml
-const http = require('http'), fs = require('fs'), path = require('path'), { execSync } = require('child_process');
+// application. "node tests/iphone.js simulator": Safari itself on a simulated iPhone (macOS). "node tests/iphone.js taps": the same Safari
+// in Greek, with real taps and typing (tests/ios). See .github/workflows/iphone-check.yml
+const http = require('http'), fs = require('fs'), path = require('path'), { execSync, spawn } = require('child_process');
 const WEB = path.join(__dirname, '../web'), PORT = 8123, U = `http://localhost:${PORT}/`, wait = ms => new Promise(r => setTimeout(r, ms));
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', woff2: 'font/woff2', png: 'image/png', webmanifest: 'application/manifest+json', ics: 'text/calendar; charset=utf-8', xml: 'application/xml' };
 let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) bad++; };
@@ -52,14 +53,29 @@ async function engine() {
   await p.goto(U + '#alerts'); await wait(400); console.log('calendar links', await p.evaluate(() => [...document.querySelectorAll('#ways a')].map(a => a.href).slice(0, 2).join(' '))); await b.close();
 }
 
-async function simulator() {
-  const sh = c => execSync(c, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 }).toString().trim();
+const sh = c => execSync(c, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 }).toString().trim();
+function phone() {
   const all = JSON.parse(sh('xcrun simctl list devices available -j')).devices, list = Object.entries(all).flatMap(([os, ds]) => ds.filter(x => /^iPhone \d+/.test(x.name)).map(x => ({ os: os.split('.').pop(), ...x }))).sort((a, b2) => (a.os < b2.os ? -1 : 1));
-  const dev = list[list.length - 1]; console.log('simulator', dev.name, dev.os); try { sh(`xcrun simctl boot ${dev.udid}`); } catch (e) { /* already on */ } sh(`xcrun simctl bootstatus ${dev.udid} -b`);
+  const dev = list[list.length - 1]; console.log('simulator', dev.name, dev.os); start(dev.udid); return dev;
+}
+function start(id) { try { sh(`xcrun simctl boot ${id}`); } catch (e) { /* already on */ } sh(`xcrun simctl bootstatus ${id} -b`); }
+
+async function taps() {
+  const { udid } = phone(), pics = '/tmp/ios-out'; fs.rmSync(pics, { recursive: true, force: true }); fs.mkdirSync(pics);
+  sh(`xcrun simctl spawn ${udid} defaults write "Apple Global Domain" AppleLanguages -array el-GR`); sh(`xcrun simctl spawn ${udid} defaults write "Apple Global Domain" AppleLocale -string el_GR`); sh(`xcrun simctl shutdown ${udid}`); start(udid);
+  try { sh('which xcodegen'); } catch (e) { sh('brew install xcodegen'); }
+  sh('cd tests/ios && xcodegen'); let out = '';
+  await new Promise(done => { const x = spawn('xcodebuild', ['test', '-project', 'tests/ios/Check.xcodeproj', '-scheme', 'Taps', '-destination', `platform=iOS Simulator,id=${udid}`, '-derivedDataPath', '/tmp/dd', '-parallel-testing-enabled', 'NO']); x.stdout.on('data', d => { out += d; }); x.stderr.on('data', d => { out += d; }); x.on('close', done); });
+  fs.writeFileSync('out/xcode.txt', out.slice(-60000)); const lines = out.split('\n').filter(x => /^TAPS | error: |\*\* TEST|Test Case .*(passed|failed)/.test(x)); console.log(lines.join('\n')); bad += lines.filter(x => /^TAPS FAIL| error: /.test(x)).length; if (!/^TAPS ok/m.test(out)) bad++;
+  for (const f of fs.readdirSync(pics)) fs.copyFileSync(path.join(pics, f), path.join('out', f));
+}
+
+async function simulator() {
+  const dev = phone();
   const shot = n => sh(`xcrun simctl io ${dev.udid} screenshot out/${n}.png`), see = async (h, n, ms) => { sh(`xcrun simctl openurl ${dev.udid} "${U}#${h}"`); await wait(ms || 6000); shot(n); };
   await see('home', 's-first', 45000); await see('home', 's-home', 8000); for (const h of ['benefits', 'apply-housing', 'apply-housing-2', 'apply-housing-3', 'alerts']) await see(h, 's-' + h);
   for (const what of ['pdf', 'print']) { sh(`xcrun simctl openurl ${dev.udid} "${U}?do=${what}#home"`); await wait(22000); shot('s-' + what); }
   ok(told.length === 4, 'Safari reported back'); ok(!told.some(x => x.bad.length || (x.wide || []).length), 'no errors in Safari, nothing blocked, nothing wider than the screen'); ok(told.filter(x => x.at).every(x => /-3$/.test(x.at) && x.papers.length), 'the papers are ready in Safari');
 }
 
-(async () => { fs.mkdirSync('out', { recursive: true }); await (process.argv[2] === 'simulator' ? simulator : engine)(); console.log(bad ? bad + ' FAILED' : process.argv[2] + ' ok'); process.exit(0); })().catch(e => { console.log('FAIL', (e.stack || e.message || String(e)).slice(0, 900), e.cause || ''); process.exit(0); });
+(async () => { fs.mkdirSync('out', { recursive: true }); await ({ simulator, taps }[process.argv[2]] || engine)(); console.log(bad ? bad + ' FAILED' : process.argv[2] + ' ok'); process.exit(0); })().catch(e => { console.log('FAIL', (e.stack || e.message || String(e)).slice(0, 900), e.cause || ''); process.exit(0); });

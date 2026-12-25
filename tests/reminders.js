@@ -9,7 +9,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
 const plus = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
 const clock = iso => { const [y, m, d] = iso.split('-'); adb(`shell date ${m}${d}1000${y}.00`); };
 const shown = () => [...new Set(adb('shell dumpsys notification --noredact').split('NotificationRecord(').slice(1).filter(x => x.includes('pkg=' + PKG)).map(x => ['title', 'text'].map(k => (new RegExp(`android\\.${k}=String \\((.*)\\)`).exec(x) || [])[1]).join(' | ')))].filter(x => !/^undefined/.test(x));
-const screen = async () => { for (let i = 0; i < 4; i++) { quiet('shell uiautomator dump /sdcard/u.xml'); const x = quiet('shell cat /sdcard/u.xml'); if (x.includes('<node')) return x; await wait(1500); } return ''; };
+const screen = async () => { let why = ''; for (let i = 0; i < 8; i++) { quiet('shell rm -f /sdcard/u.xml'); why = quiet('shell uiautomator dump /sdcard/u.xml'); const x = quiet('shell cat /sdcard/u.xml'); if ((x.match(/<node/g) || []).length > 12) return x; await wait(1500); } console.log('cannot read the screen:', why.slice(0, 200)); return ''; };
 // As the phone does when it needs the memory: the process ends, the app stays in the list of recent apps.
 const close = async () => { adb('shell input keyevent HOME'); await wait(2500); const pid = quiet(`shell pidof ${PKG}`); if (/^\d+/.test(pid)) quiet(`shell kill -9 ${pid}`); await wait(800); };
 const newest = JSON.parse(fs.readFileSync(path.join(__dirname, '../web/feed.json'), 'utf8')), ev = newest.events.filter(e => e.type === 'deadline').sort((a, b) => (a.date < b.date ? -1 : 1)).find(e => e.date >= new Date().toISOString().slice(0, 10));

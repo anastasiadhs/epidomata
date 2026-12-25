@@ -27,6 +27,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   const top = adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1'); ok(/chrome/i.test(top), 'official page in a browser tab: ' + top.trim()); ok(new RegExp(PKG).test(adb('shell dumpsys activity activities | grep -A3 "Task{" | head -8')), 'inside the app’s own task');
   // The buttons are drawn by the browser from our layout. Press the second one (ΑΜΚΑ) like a finger would; see 7-official.png.
   const [w, h] = /(\d+)x(\d+)/.exec(adb('shell wm size')).slice(1).map(Number); adb(`shell input tap ${Math.round(w * .3)} ${Math.round(h * .9425)}`); await wait(900); await shot('8-copied');
+  const copies = () => (adb('logcat -d -s EPID:I').match(/copied ΑΜΚΑ/g) || []).length; ok(copies() === 1, 'the copy button answers');
   await d.input.press('Back'); await wait(2500); await shot('9-back');
   ok(new RegExp(PKG + '/.MainActivity').test(adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1')), 'back leads to the app');
   // What the button copied: paste it into a field of the page.
@@ -36,5 +37,8 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   const kept = adb(`shell "run-as ${PKG} sh -c 'cat shared_prefs/*.xml; ls -R cache files app_webview 2>/dev/null'"`); ok(!/05035401230|012345670|Παπαδοπούλου/.test(kept), 'nothing personal in the app’s storage');
   // The noted application reaches the app, which will remind about the renewal.
   await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-act="adone"]'); await p.click('[data-act="adone"]'); await wait(800); const state = adb(`shell "run-as ${PKG} cat shared_prefs/notif.xml"`); ok(/follow/.test(state) && /check/.test(state) && /housing/.test(state), 'the app knows when to ask about the decision');
+  // Again and again: opening the page and pressing a button must work every time.
+  let worked = 0; for (let i = 0; i < 6; i++) { await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-official]'); await wait(500); adb('logcat -c'); await p.click('[data-official]'); await wait(6000); adb(`shell input tap ${Math.round(w * .3)} ${Math.round(h * .9425)}`); await wait(1200); worked += copies(); await d.input.press('Back'); await wait(1800); }
+  ok(worked === 6, `the copy button answers every time: ${worked} of 6`);
   await d.close(); console.log(bad ? bad + ' FAILED' : 'app ok'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message); try { execSync('adb exec-out screencap -p > out/failure.png'); } catch (x) { /* no picture */ } process.exit(1); });
