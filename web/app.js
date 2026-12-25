@@ -35,7 +35,7 @@
     dayLeft: { el: '1 ημέρα', en: '1 day' },
     today: { el: 'Σήμερα', en: 'Today' },
     stopMove: { el: 'Σταμάτημα κίνησης', en: 'Stop the movement' },
-    aboutText: { el: ['Ο Οδηγός επιδομάτων φτιάχτηκε για να βρίσκει ο καθένας εύκολα ποια επιδόματα μπορεί να πάρει, χωρίς να ψάχνει σε πολλές σελίδες.', 'Είναι δωρεάν, χωρίς διαφημίσεις και χωρίς εγγραφή. Δεν είναι ιστότοπος του Δημοσίου.'], en: ['The Benefits guide was made so that anyone can easily find which benefits they may get, without searching through many sites.', 'It is free, with no ads and no sign-up. It is not a government site.'] },
+    aboutText: { el: ['Ο Οδηγός επιδομάτων φτιάχτηκε για να βρίσκει ο καθένας εύκολα ποια επιδόματα μπορεί να πάρει και να ετοιμάζει την αίτηση μόνος του, χωρίς να ψάχνει σε πολλές σελίδες.', 'Είναι δωρεάν, χωρίς διαφημίσεις και χωρίς εγγραφή. Δεν είναι ιστότοπος του Δημοσίου.'], en: ['The Benefits guide was made so that anyone can easily find which benefits they may get and prepare the application by themselves, without searching through many sites.', 'It is free, with no ads and no sign-up. It is not a government site.'] },
     aboutWho: { el: 'Υπεύθυνος ιστοτόπου', en: 'Who runs the site' },
     fbTitle: { el: 'Πείτε μας τη γνώμη σας', en: 'Tell us what you think' },
     fbText: { el: 'Θέλουμε ο οδηγός να είναι όσο πιο απλός γίνεται για κάθε πολίτη. Αν κάτι σας δυσκόλεψε, λείπει ή θα το θέλατε αλλιώς, γράψτε μας.', en: 'We want the guide to be as simple as possible for everyone. If something was hard, is missing or could be better, write to us.' },
