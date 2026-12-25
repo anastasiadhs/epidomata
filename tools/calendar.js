@@ -1,7 +1,8 @@
 // Writes web/cal/<el|en>/<benefit>.ics and all.ics from feed.json. Run by the deploy step.
 // Phones subscribe to these files, so every file must always exist, even with no dates in it.
 const fs = require('fs'), path = require('path'), W = path.join(__dirname, '../web');
-const feed = JSON.parse(fs.readFileSync(path.join(W, 'feed.json'), 'utf8')), SITE = 'https://anastasiadhs.github.io/epidomata/';
+global.window = {}; require('../web/data.js');
+const feed = JSON.parse(fs.readFileSync(path.join(W, 'feed.json'), 'utf8')), SITE = window.DATA.site;
 const today = new Date().toISOString().slice(0, 10), LAUNCH = '2026-12-25';
 const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), flat = d => d.replace(/-/g, '');
 const esc = s => s.replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n');
