@@ -30,6 +30,7 @@ public class CopyReceiver extends BroadcastReceiver {
                 d.getDescription().setExtras(x);
             }
             ((ClipboardManager) c.getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(d);
+            if (BuildConfig.DEBUG) android.util.Log.i("EPID", "copied " + labels.get(n)); // for tests/app.js
             Toast.makeText(c, labels.get(n) + ": " + i.getStringExtra(OfficialPage.COPIED), Toast.LENGTH_SHORT).show();
             return;
         }

@@ -9,4 +9,4 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL
 e.respondWith(fetch(r.url,{cache:'no-cache',redirect:r.mode==='navigate'?'manual':'follow'}).then(res=>{if(res.ok&&!res.redirected){const c=res.clone();e.waitUntil(caches.open(C).then(x=>x.put(key(r.url),c)))}return res}).catch(()=>caches.match(key(r.url))))});
 // Installed app (Windows, Chrome, Edge): the browser wakes this up now and then to look for reminders.
 self.addEventListener('periodicsync',e=>{if(e.tag==='benefits')e.waitUntil(Notify.run(self.registration))});
-self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(w=>w.length?w[0].focus().then(c=>c.navigate('./#alerts')).catch(()=>{}):self.clients.openWindow('./#alerts')))});
+self.addEventListener('notificationclick',e=>{const to='./'+(e.notification.data||'#alerts');e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(w=>w.length?w[0].focus().then(c=>c.navigate(to)).catch(()=>{}):self.clients.openWindow(to)))});

@@ -25,7 +25,7 @@ import java.util.ArrayList;
 final class OfficialPage {
     static final String VALUES = "values", LABELS = "labels", COPIED = "copied";
     static final int[] BUTTONS = {R.id.c0, R.id.c1, R.id.c2, R.id.c3, R.id.c4};
-    private static PendingIntent copy;
+    private static final int CODE = 7;
 
     private OfficialPage() { }
 
@@ -53,12 +53,11 @@ final class OfficialPage {
                 }
                 // Held by the system until the visitor comes back to the app, see forget().
                 Intent i = new Intent(a, CopyReceiver.class)
+                        .addFlags(Intent.FLAG_RECEIVER_FOREGROUND) // someone is waiting: do not queue it behind background work
                         .putStringArrayListExtra(VALUES, values)
                         .putStringArrayListExtra(LABELS, labels)
                         .putExtra(COPIED, in.optString("copied"));
-                copy = PendingIntent.getBroadcast(a, 7, i, PendingIntent.FLAG_UPDATE_CURRENT
-                        | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0));
-                b.setSecondaryToolbarViews(bar, BUTTONS, copy);
+                b.setSecondaryToolbarViews(bar, BUTTONS, PendingIntent.getBroadcast(a, CODE, i, PendingIntent.FLAG_UPDATE_CURRENT | MUTABLE));
             }
         } catch (JSONException ignored) { /* the page still opens, without the buttons */ }
         CustomTabsIntent tab = b.build();
@@ -71,8 +70,12 @@ final class OfficialPage {
         }
     }
 
-    /** The visitor is back in the app: drop the details held for the buttons. */
-    static void forget() {
-        if (copy != null) { copy.cancel(); copy = null; }
+    // The browser adds which button was pressed.
+    private static final int MUTABLE = Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0;
+
+    /** The visitor is back in the app: drop the details held for the buttons, also if the app was closed in between. */
+    static void forget(Activity a) {
+        PendingIntent held = PendingIntent.getBroadcast(a, CODE, new Intent(a, CopyReceiver.class), PendingIntent.FLAG_NO_CREATE | MUTABLE);
+        if (held != null) held.cancel();
     }
 }

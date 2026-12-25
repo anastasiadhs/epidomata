@@ -1,0 +1,27 @@
+# Makes the small Xcode project that holds the taps: xcodegen (see tests/iphone.js).
+name: Check
+options:
+  bundleIdPrefix: gr.epidomata
+settings:
+  base:
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGNING_ALLOWED: NO
+    SWIFT_VERSION: "5.0"
+targets:
+  Host:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Host.swift]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: gr.epidomata.host } }
+  Taps:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Taps.swift]
+    dependencies: [{ target: Host }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: gr.epidomata.taps } }
+schemes:
+  Taps:
+    build: { targets: { Host: all, Taps: [test] } }
+    test: { targets: [Taps] }

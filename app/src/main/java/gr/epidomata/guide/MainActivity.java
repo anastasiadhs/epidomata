@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -30,7 +31,17 @@ public class MainActivity extends Activity {
     private static final String LIVE_HOST = "anastasiadhs.github.io";
     private static final String LIVE = "https://" + LIVE_HOST + "/epidomata/";
     private static final String BUNDLED = "https://" + HOST + "/assets/index.html";
+    /** Extra of a reminder: the part of the page to open, for example "apply-rent". */
+    static final String GO = "go";
     private WebView web;
+    private String next = ""; // where a tapped reminder leads, until the page is there to go
+    private boolean ready;
+
+    /** "#apply-rent", or nothing. Only letters, digits and dashes are accepted: other apps can start this screen too. */
+    private static String place(Intent i) {
+        String g = i == null ? null : i.getStringExtra(GO);
+        return g != null && g.matches("[a-z0-9-]{1,40}") ? "#" + g : "";
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +53,7 @@ public class MainActivity extends Activity {
 
         if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true); // test builds only
         Papers.clean(this);
+        if (isTaskRoot()) OfficialPage.forget(this);
         web = new WebView(this);
         setContentView(web);
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
@@ -65,6 +77,12 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {
+                ready = true;
+                go();
+            }
+
+            @Override
             public void onReceivedError(WebView view, WebResourceRequest request, android.webkit.WebResourceError error) {
                 fallback(view, request);
             }
@@ -75,7 +93,7 @@ public class MainActivity extends Activity {
             }
 
             private void fallback(WebView view, WebResourceRequest request) {
-                if (request.isForMainFrame() && !HOST.equals(request.getUrl().getHost())) view.loadUrl(BUNDLED);
+                if (request.isForMainFrame() && !HOST.equals(request.getUrl().getHost())) view.loadUrl(BUNDLED + place(getIntent()));
             }
 
             @Override
@@ -92,12 +110,23 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (savedInstanceState != null) {
-            web.restoreState(savedInstanceState);
-        } else {
-            // Test builds can open the pages inside the app file, to try changes that are not online yet.
-            web.loadUrl(BuildConfig.DEBUG && getIntent().getBooleanExtra("bundled", false) ? BUNDLED : LIVE);
-        }
+        // Test builds can open the pages inside the app file, to try changes that are not online yet.
+        open((BuildConfig.DEBUG && getIntent().getBooleanExtra("bundled", false) ? BUNDLED : LIVE) + place(getIntent()), savedInstanceState);
+    }
+
+    /**
+     * Loads the page, or brings back the last one, once the screen has its size. A page that is ready sooner, like the one
+     * inside the app, can get a size of 0 and stay white.
+     */
+    private void open(final String url, final Bundle saved) {
+        web.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                if (r - l <= 0 || b - t <= 0) return;
+                web.removeOnLayoutChangeListener(this);
+                web.post(() -> { if (saved == null || web.restoreState(saved) == null) web.loadUrl(url); });
+            }
+        });
     }
 
     private void scheduleChecks() {
@@ -109,6 +138,10 @@ public class MainActivity extends Activity {
 
     /** Called from the page (app.js) so reminders cover only the benefits that fit this person. */
     private class Bridge {
+        /** Lets the page say when a newer version is out (DATA.apk.v in web/data.js). */
+        @JavascriptInterface
+        public int version() { return BuildConfig.VERSION_CODE; }
+
         /** Opens an official page inside the app, with buttons that copy the visitor's details. */
         @JavascriptInterface
         public void official(final String url, final String json) {
@@ -137,10 +170,27 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** A reminder was tapped and the app was already there, open or put aside by the phone. */
     @Override
-    protected void onResume() {
-        super.onResume();
-        OfficialPage.forget();
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        next = place(i);
+        go();
+    }
+
+    /** Only the part after # changes, so nothing typed is lost. If the page is still coming back, this waits for it. */
+    private void go() {
+        if (!ready || next.isEmpty()) return;
+        web.evaluateJavascript("location.hash='" + next.substring(1) + "'", null);
+        next = "";
+    }
+
+    /** Back after another screen covered this one. onResume would be too early: it can also run while that screen is still opening. */
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        OfficialPage.forget(this);
     }
 
     @Override

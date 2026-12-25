@@ -39,6 +39,8 @@ a { color: var(--primary); text-underline-offset: 2px; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 3px; }
+/* Titles take the focus only so that screen readers read the new page; there is nothing to press. */
+h1[tabindex="-1"], h2[tabindex="-1"] { outline: none; }
 [hidden] { display: none !important; }
 .wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -233,6 +235,7 @@ footer .wrap { display: grid; gap: 6px; }
 .fold.field > .in { padding: 0 3px; margin: 0 -3px; } .fold.field { margin-bottom: 0; } .fold.field > .in > .pad { padding-bottom: 24px; }
 .view.enter { animation: pagein .38s ease both; } @keyframes pagein { from { opacity: 0; } }
 .slide-f { animation: slidef .38s cubic-bezier(.3,.7,.2,1) both; } .slide-b { animation: slideb .38s cubic-bezier(.3,.7,.2,1) both; }
+main { overflow-x: clip; } /* a step sliding in never widens the page */
 @keyframes slidef { from { opacity: 0; transform: translateX(28px); } } @keyframes slideb { from { opacity: 0; transform: translateX(-28px); } }
 .card { overflow: hidden; }
 .btn, .opt-l span, .row-head, .num, select { transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, filter .2s; }

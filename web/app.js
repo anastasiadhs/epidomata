@@ -382,7 +382,7 @@
 
   function renderApk() {
     const box = $('#apkcard'); if (!box) return;
-    if (window.AndroidBridge) { box.hidden = true; box.innerHTML = ''; return; }
+    if (window.AndroidBridge) { box.innerHTML = apply.update(); box.hidden = !box.innerHTML; return; }
     const url = window.DATA.apk && window.DATA.apk.url;
     const android = url ? `<div class="platform"><h3>${esc(T('andTitle'))}</h3><ol class="plain">${UI.apkSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="gobtns"><a class="btn" href="${esc(url)}" rel="noopener noreferrer">${esc(T('apkBtn'))} ↓</a></div><p class="gohint">${esc(T('apkOld'))}</p></div>` : '';
     const ios = `<div class="platform"><h3>${esc(T('iosTitle'))}</h3><ol class="plain">${UI.iosSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="gohint">${esc(T('iosNote'))}</p></div>`;
@@ -486,6 +486,8 @@
     if (h === 'my-results') return { h, page: 'results', step: 0 };
     const p = /^apply-([a-z0-9]+?)(?:-([2-5]))?$/.exec(h);
     if (p && window.Apply.PLAN[p[1]] && bene(p[1])) return { h, page: 'apply', id: p[1], step: p[2] && !window.Apply.PLAN[p[1]].auto ? +p[2] - 1 : 0 };
+    const f = /^benefit-([a-z0-9]+)$/.exec(h); // the list, opened at one benefit
+    if (f) return { h, page: 'benefits', step: 0, focus: f[1] };
     return PAGES.includes(h) && h !== 'results' && h !== 'apply' ? { h, page: h, step: 0 } : { h: 'home', page: 'home', step: 0 };
   }
   function nav(h) { if (trail.length > 1 && trail[trail.length - 2].h === h) history.back(); else if (location.hash.slice(1) === h) route(); else location.hash = h; }
@@ -495,6 +497,7 @@
   function route() {
     const r = parse();
     if ((r.page === 'results' || (r.page === 'search' && r.step > 1)) && !started()) { swap('search'); return; }
+    if (r.focus) S.focus = r.focus;
     const was = trail[trail.length - 1], prev = trail[trail.length - 2];
     let y = 0, dir = 'f';
     if (replacing) { trail.pop(); trail.push({ h: r.h, y: 0 }); }
@@ -646,7 +649,7 @@
 
   // ---------- Applications ----------
   const ver = (/\?v=\w+/.exec((document.currentScript || {}).src || '') || [''])[0];
-  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, apk: window.DATA.apk.url, onDone: () => { savePicks().catch(() => {}); } });
+  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, ios: isIos, apk: window.DATA.apk.url, onDone: () => { savePicks().catch(() => {}); } });
   window.epidBusy = () => apply.busy(); // live.js does not reload the page while details are filled in
 
   function summaryText() {
