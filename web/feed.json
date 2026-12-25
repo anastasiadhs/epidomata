@@ -135,6 +135,87 @@
     "el": "Επίδομα Χριστουγέννων για το Δημόσιο",
     "en": "Christmas allowance for public employees"
    }
+  },
+  {
+   "id": "ltu",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα μακροχρονίως ανέργων",
+    "en": "Long-term unemployment benefit"
+   }
+  },
+  {
+   "id": "selfaid",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Βοήθημα ανεργίας ελεύθερων επαγγελματιών",
+    "en": "Unemployment aid for the self-employed"
+   }
+  },
+  {
+   "id": "parental",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα γονικής άδειας",
+    "en": "Parental leave allowance"
+   }
+  },
+  {
+   "id": "sickness",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα ασθενείας",
+    "en": "Sickness benefit"
+   }
+  },
+  {
+   "id": "funeral",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Έξοδα κηδείας",
+    "en": "Funeral expenses"
+   }
+  },
+  {
+   "id": "nursery",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Voucher για παιδικούς σταθμούς και ΚΔΑΠ",
+    "en": "Voucher for nurseries and activity centres"
+   }
+  },
+  {
+   "id": "youthpass",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Youth Pass",
+    "en": "Youth Pass"
+   }
+  },
+  {
+   "id": "mountain",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Ενίσχυση ορεινών και μειονεκτικών περιοχών",
+    "en": "Support for mountain and disadvantaged areas"
+   }
+  },
+  {
+   "id": "seasonal",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Ειδικό εποχικό βοήθημα",
+    "en": "Special seasonal aid"
+   }
   }
  ],
  "events": [
@@ -173,6 +254,36 @@
    "title": {
     "el": "Φοιτητικό στεγαστικό επίδομα: ανοίγουν οι αιτήσεις",
     "en": "Student housing allowance: applications open"
+   }
+  },
+  {
+   "benefit": "youthpass",
+   "type": "opens",
+   "date": "2027-04-01",
+   "expected": true,
+   "title": {
+    "el": "Youth Pass: ανοίγουν οι αιτήσεις",
+    "en": "Youth Pass: applications open"
+   }
+  },
+  {
+   "benefit": "mountain",
+   "type": "opens",
+   "date": "2027-09-01",
+   "expected": true,
+   "title": {
+    "el": "Ενίσχυση ορεινών περιοχών: ανοίγουν οι αιτήσεις",
+    "en": "Support for mountain areas: applications open"
+   }
+  },
+  {
+   "benefit": "seasonal",
+   "type": "opens",
+   "date": "2027-09-10",
+   "expected": true,
+   "title": {
+    "el": "Ειδικό εποχικό βοήθημα: ανοίγουν οι αιτήσεις",
+    "en": "Special seasonal aid: applications open"
    }
   }
  ]

@@ -2,10 +2,7 @@
 (function () {
   'use strict';
 
-  const o = (v, el, en) => ({ v, el, en });
-  const yn = [o('yes', 'Ναι', 'Yes'), o('no', 'Όχι', 'No')];
-  const has = v => !!v && v !== 'none' && v !== 'skip';
-  const ynu = [o('yes', 'Ναι', 'Yes'), o('no', 'Όχι', 'No'), o('unsure', 'Δεν ξέρω', 'Not sure')];
+  const { STEPS, num } = window.Questions;
 
   const UI = {
     brand: { el: 'Οδηγός επιδομάτων', en: 'Benefits guide' },
@@ -82,7 +79,8 @@
     summaryNo: { el: 'όχι', en: 'no' },
     nextSteps: { el: 'Ξεκινήστε από εδώ', en: 'Start here' },
     goTitle: { el: 'Επόμενο βήμα', en: 'Next step' },
-    goHint: { el: 'Η αίτηση γίνεται στην επίσημη σελίδα, με τους δικούς σας κωδικούς Taxisnet. Εδώ δεν ζητάμε κωδικούς.', en: 'You apply on the official page with your own Taxisnet codes. This site never asks for passwords.' },
+    goHint: { el: 'Βλέπετε τι θα χρειαστείτε, συμπληρώνετε τα έγγραφα εδώ και τα υποβάλλετε στην επίσημη σελίδα. Κωδικούς δεν ζητάμε.', en: 'See what you need, fill in the papers here and submit them on the official page. We never ask for passwords.' },
+    applyBtn: { el: 'Ξεκινήστε την αίτηση', en: 'Start the application' }, applyDone: { el: 'Η αίτησή μου', en: 'My application' }, applyAuto: { el: 'Τι να ελέγξετε', en: 'What to check' },
     acctLine: { el: 'Επικοινώνησε με τον λογιστή σου για το συγκεκριμένο επίδομα.', en: 'Contact your accountant about this specific benefit.' },
     starTip: { el: 'Όπου βλέπετε *, πατήστε το για μια απλή εξήγηση.', en: 'Wherever you see *, tap it for a plain explanation.' },
     apkTitle: { el: 'Εγκατάσταση σε κινητό και υπολογιστή', en: 'Install on your phone or computer' },
@@ -128,9 +126,9 @@
     nmText: { el: 'Θέλετε να σας θυμίσουμε πότε λήγουν ή ανοίγουν τα επιδόματα που σας ταιριάζουν;', en: 'Would you like a reminder when the benefits that fit you close or open?' },
     nmBtn: { el: 'Ειδοποίησέ με γι’ αυτά', en: 'Notify me about these' },
     asst: { el: 'Βοηθός', en: 'Assistant' },
-    asstSub: { el: 'Αυτόματες απαντήσεις από τον οδηγό. Μη γράφετε προσωπικά στοιχεία.', en: 'Automatic answers from this guide. Do not write personal details.' },
-    asstPh: { el: 'Γράψτε την ερώτησή σας', en: 'Type your question' },
-    send: { el: 'Ρωτήστε', en: 'Ask' }, close: { el: 'Κλείσιμο', en: 'Close' },
+    asstSub: { el: 'Αυτόματος βοηθός. Όλα μένουν στη συσκευή σας.', en: 'Automatic assistant. Everything stays on your device.' },
+    asstPh: { el: 'Γράψτε με δικά σας λόγια', en: 'Write in your own words' }, asstPhA: { el: 'Γράψτε την απάντησή σας', en: 'Type your answer' },
+    send: { el: 'Αποστολή', en: 'Send' }, close: { el: 'Κλείσιμο', en: 'Close' },
     helpLabel: { el: 'Εξήγηση', en: 'Explanation' },
     nextNone: { el: 'Με τις απαντήσεις σας δεν προέκυψε επίδομα με ανοιχτή αίτηση. Δείτε τις ενότητες παρακάτω για προθεσμίες και εναλλακτικές.', en: 'Your answers did not point to a benefit with an open application. See the sections below for deadlines and alternatives.' },
     srcLead: { el: 'Κάθε όρος προέρχεται από σελίδα δημόσιου φορέα ή από δημοσίευμα που αναφέρεται ρητά. Τα όρια και τα ποσά ελέγχθηκαν στις ', en: 'Every condition comes from a public-authority page or from a report named explicitly. Limits and amounts were checked on ' },
@@ -157,105 +155,10 @@
     unit_days: { el: 'ημέρες', en: 'days' },
   };
 
-  // ---------- Questionnaire configuration ----------
-  const STEPS = [
-    {
-      t: { el: 'Εσείς', en: 'About you' },
-      fields: [
-        { k: 'age', type: 'num', min: 16, max: 110, unit: 'years', l: { el: 'Η ηλικία σας', en: 'Your age' } },
-        { k: 'cit', type: 'radio', l: { el: 'Ιθαγένεια ή καθεστώς', en: 'Citizenship or status' }, opts: [o('gr', 'Έλληνας / Ελληνίδα', 'Greek citizen'), o('eu', 'Πολίτης ΕΕ, ΕΟΧ ή Ελβετίας', 'EU, EEA or Swiss citizen'), o('prot', 'Πρόσφυγας ή δικαιούχος διεθνούς προστασίας', 'Refugee or beneficiary of international protection'), o('homog', 'Ομογενής με ειδική ταυτότητα', 'Co-ethnic Greek with a special ID'), o('third', 'Υπήκοος τρίτης χώρας (άλλο καθεστώς)', 'Third-country national (other status)')], stack: true },
-        { k: 'res', type: 'num', min: 0, max: 90, unit: 'years', l: { el: 'Έτη νόμιμης και μόνιμης διαμονής στην Ελλάδα', en: 'Years of legal permanent residence in Greece' }, h: { el: 'Για Έλληνες πολίτες, τα έτη που ζείτε στην Ελλάδα.', en: 'For Greek citizens, the years you have lived in Greece.' } },
-        { k: 'marital', type: 'radio', l: { el: 'Οικογενειακή κατάσταση', en: 'Family status' }, opts: [o('single', 'Άγαμος/η, διαζευγμένος/η ή χήρος/α', 'Single, divorced or widowed'), o('married', 'Έγγαμος/η ή σε σύμφωνο συμβίωσης', 'Married or in a civil partnership')], stack: true },
-      ],
-    },
-    {
-      t: { el: 'Νοικοκυριό', en: 'Household' },
-      fields: [
-        { k: 'adults', type: 'num', min: 1, max: 10, def: 1, l: { el: 'Ενήλικες στο νοικοκυριό (μαζί με εσάς)', en: 'Adults in the household (including you)' } },
-        { k: 'minors', type: 'num', min: 0, max: 12, def: 0, l: { el: 'Ανήλικα παιδιά (κάτω των 18)', en: 'Children under 18' } },
-        { k: 'students', type: 'num', min: 0, max: 8, def: 0, l: { el: 'Παιδιά 18–24 ετών που σπουδάζουν', en: 'Children aged 18–24 in education' }, h: { el: 'Μετρούν και στους ενήλικες παραπάνω.', en: 'They also count in the adults above.' } },
-        { k: 'baby', type: 'radio', l: { el: 'Εγκυμοσύνη ή πρόσφατη γέννηση', en: 'Pregnancy or recent birth' }, opts: [o('none', 'Καμία', 'None'), o('pregnant', 'Έγκυος', 'Expecting'), o('b0_3', 'Γέννηση πριν από 0–3 μήνες', 'Born 0–3 months ago'), o('b3_8', 'Γέννηση πριν από 3–8 μήνες', 'Born 3–8 months ago')], h: { el: 'Αν έχει γεννηθεί, συμπεριλάβετε το νεογέννητο στα ανήλικα παιδιά.', en: 'If the baby is born, include it in the children under 18.' } },
-        { k: 'mom', type: 'radio', if: a => has(a.baby), l: { el: 'Εργασία της μητέρας', en: 'The mother’s work' }, opts: [o('employee', 'Μισθωτή', 'Employee'), o('self', 'Αυτοαπασχολούμενη', 'Self-employed'), o('other', 'Άνεργη ή δεν εργάζεται', 'Unemployed or not working')] },
-        { k: 'ins2y', type: 'num', min: 0, max: 800, unit: 'days', if: a => has(a.baby) && a.mom !== 'self' && a.mom !== 'other', l: { el: 'Ημέρες ασφάλισης (ένσημα) της μητέρας τα τελευταία 2 έτη', en: 'Mother’s insurance days over the last 2 years' } },
-        { k: 'dis', type: 'radio', l: { el: 'Πιστοποιημένη αναπηρία (ΚΕΠΑ) σε εσάς ή μέλος του νοικοκυριού', en: 'Certified disability (KEPA) in you or a household member' }, opts: [o('none', 'Όχι', 'No'), o('kepa67', 'Ναι, 67% ή πάνω', 'Yes, 67% or more'), o('kepa_lt67', 'Ναι, κάτω από 67%', 'Yes, below 67%'), o('pending', 'Δεν έχει πιστοποιηθεί ακόμη', 'Not certified yet')], stack: true },
-      ],
-    },
-    {
-      t: { el: 'Εισόδημα & περιουσία', en: 'Income & assets' },
-      fields: [
-        { k: 'tax', type: 'radio', l: { el: 'Έχουν υποβάλει φορολογική δήλωση για το 2025 όλοι οι ενήλικες;', en: 'Have all adults filed a 2025 tax return?' }, opts: ynu },
-        { k: 'income', type: 'num', min: 0, max: 5000000, unit: 'eur', l: { el: 'Συνολικό ετήσιο φορολογητέο εισόδημα του νοικοκυριού (2025)', en: 'Total annual taxable household income (2025)' }, h: { el: 'Από την εκκαθάριση της δήλωσης Ε1, για όλα τα μέλη μαζί.', en: 'From your processed E1 return, all members together.' } },
-        { k: 'income6', type: 'num', min: 0, max: 5000000, unit: 'eur', if: a => num(a.income) !== null && num(a.income) <= 12000, l: { el: 'Εισόδημα του νοικοκυριού τους τελευταίους 6 μήνες', en: 'Household income over the last 6 months' }, h: { el: 'Για το Ελάχιστο Εγγυημένο Εισόδημα. Αν το αφήσετε κενό, χρησιμοποιείται το μισό του ετήσιου.', en: 'For the Guaranteed Minimum Income. If left blank, half the annual income is used.' } },
-        { k: 'property', type: 'num', min: 0, max: 50000000, unit: 'eur', l: { el: 'Συνολική αξία ακινήτων (όπως στο ΕΝΦΙΑ)', en: 'Total property value (as on your ENFIA notice)' }, h: { el: 'Αν δεν έχετε ακίνητα, γράψτε 0.', en: 'If you own no property, enter 0.' } },
-        { k: 'deposits', type: 'num', min: 0, max: 50000000, unit: 'eur', l: { el: 'Καταθέσεις, μετοχές και ομόλογα (σύνολο)', en: 'Deposits, shares and bonds (total)' }, h: { el: 'Αν δεν έχετε, γράψτε 0.', en: 'If you have none, enter 0.' } },
-        { k: 'cars', type: 'radio', def: '0', l: { el: 'Επιβατικά αυτοκίνητα στο νοικοκυριό', en: 'Passenger cars in the household' }, opts: [o('0', '0', '0'), o('1', '1', '1'), o('2', '2', '2'), o('3', '3 ή περισσότερα', '3 or more')] },
-        { k: 'carsHigh', type: 'radio', def: 'no', if: a => num(a.income) !== null && num(a.income) <= 12000, l: { el: 'Η συνολική αντικειμενική αξία οχημάτων ξεπερνά τα 6.000 €;', en: 'Do your vehicles have a combined objective value above €6,000?' }, opts: yn },
-        { k: 'luxury', type: 'radio', def: 'no', l: { el: 'Πληρώνετε φόρο πολυτελούς διαβίωσης;', en: 'Do you pay luxury living tax?' }, opts: yn },
-      ],
-    },
-    {
-      t: { el: 'Στέγαση & ενέργεια', en: 'Housing & energy' },
-      fields: [
-        { k: 'housing', type: 'radio', l: { el: 'Η κύρια κατοικία σας', en: 'Your main home' }, opts: [o('rent', 'Νοικιάζω', 'I rent'), o('own', 'Είναι δική μου', 'I own it'), o('free', 'Μένω δωρεάν (π.χ. σε συγγενή)', 'I live there free (e.g. with family)')] },
-        { k: 'rent', type: 'num', min: 0, max: 20000, unit: 'eur', if: a => a.housing === 'rent', l: { el: 'Μηνιαίο ενοίκιο', en: 'Monthly rent' } },
-        { k: 'lease', type: 'radio', if: a => a.housing === 'rent', l: { el: 'Έχει δηλωθεί ηλεκτρονικό μισθωτήριο στην ΑΑΔΕ;', en: 'Has an electronic lease been declared to AADE?' }, opts: ynu },
-        { k: 'relLandlord', type: 'radio', def: 'no', if: a => a.housing === 'rent', l: { el: 'Ο ιδιοκτήτης είναι σύζυγος, σύντροφος ή συγγενής α΄ βαθμού;', en: 'Is the landlord a spouse, partner or first-degree relative?' }, opts: yn },
-        { k: 'elec', type: 'radio', l: { el: 'Το ρεύμα της κύριας κατοικίας είναι στο όνομα μέλους του νοικοκυριού;', en: 'Is the main home’s electricity in a household member’s name?' }, opts: ynu },
-        { k: 'heating', type: 'select', l: { el: 'Κύριο μέσο θέρμανσης', en: 'Main heating' }, opts: [o('oil', 'Πετρέλαιο θέρμανσης ή κηροζίνη', 'Heating oil or kerosene'), o('gas', 'Φυσικό αέριο', 'Natural gas'), o('lpg', 'Υγραέριο', 'LPG'), o('wood', 'Καυσόξυλα', 'Firewood'), o('pellet', 'Πέλετ', 'Pellets'), o('district', 'Τηλεθέρμανση', 'District heating'), o('electric', 'Ρεύμα (κλιματιστικό ή αντιστάσεις)', 'Electricity (air conditioning or resistance)'), o('none', 'Καμία θέρμανση', 'No heating')] },
-        { k: 'stu', type: 'radio', def: 'no', l: { el: 'Σπουδάζει κάποιος στο νοικοκυριό σε άλλη πόλη και νοικιάζει εκεί σπίτι;', en: 'Is someone in the household studying in another city and renting a home there?' }, opts: yn },
-        { k: 'stuLoc', type: 'radio', def: 'attica', if: a => a.stu === 'yes', l: { el: 'Πού βρίσκεται η σχολή;', en: 'Where is the university?' }, opts: [o('attica', 'Αττική ή Θεσσαλονίκη', 'Attica or Thessaloniki'), o('other', 'Αλλού', 'Elsewhere')] },
-        { k: 'stuShare', type: 'radio', def: 'no', if: a => a.stu === 'yes', l: { el: 'Μοιράζεται το σπίτι με άλλον φοιτητή;', en: 'Does the student share the home with another student?' }, opts: yn },
-      ],
-    },
-    {
-      t: { el: 'Εργασία & ηλικία', en: 'Work & age' },
-      fields: [
-        { k: 'emp', type: 'radio', l: { el: 'Η κατάστασή σας στην εργασία', en: 'Your work situation' }, opts: [o('employee', 'Μισθωτός/ή', 'Employee'), o('self', 'Αυτοαπασχολούμενος/η', 'Self-employed'), o('lost', 'Έχασα τη δουλειά μου τις τελευταίες 60 ημέρες', 'Lost my job in the last 60 days'), o('unemp_long', 'Άνεργος/η για περισσότερο από 60 ημέρες', 'Unemployed for more than 60 days'), o('student', 'Φοιτητής/τρια', 'Student'), o('retired', 'Συνταξιούχος', 'Retired'), o('other', 'Άλλο', 'Other')], stack: true },
-        { k: 'days14', type: 'num', min: 0, max: 450, unit: 'days', if: a => a.emp === 'lost' || a.emp === 'unemp_long', l: { el: 'Ημέρες ασφάλισης στους 14 μήνες πριν τη λήξη της εργασίας', en: 'Insurance days in the 14 months before the job ended' }, h: { el: 'Χωρίς τους 2 τελευταίους μήνες.', en: 'Excluding the last 2 months.' } },
-        { k: 'resigned', type: 'radio', if: a => a.emp === 'lost' || a.emp === 'unemp_long', l: { el: 'Παραιτηθήκατε οικειοθελώς;', en: 'Did you resign voluntarily?' }, opts: yn },
-        { k: 'pension', type: 'radio', if: a => num(a.age) !== null && num(a.age) >= 67, l: { el: 'Λαμβάνετε σύνταξη ή άλλη παροχή;', en: 'Do you receive a pension or other benefit?' }, opts: [o('none', 'Όχι', 'No'), o('small', 'Ναι, κάτω από 419 € τον μήνα', 'Yes, below €419 a month'), o('large', 'Ναι, πάνω από 419 € τον μήνα', 'Yes, above €419 a month')] },
-      ],
-    },
-  ];
-
-  // Plain-language explanations shown behind the * button.
-  const XH = {
-    cit: { el: 'Το καθεστώς σας καθορίζει πόσα χρόνια διαμονής χρειάζεστε για κάθε επίδομα. Αν δεν είστε σίγουρος/η, δείτε την ταυτότητα ή την άδεια διαμονής σας.', en: 'Your status decides how many years of residence each benefit needs. If you are not sure, check your ID or residence permit.' },
-    res: { el: 'Μετράμε μόνο τα χρόνια που ζείτε νόμιμα στην Ελλάδα. Ένας κατά προσέγγιση αριθμός αρκεί.', en: 'Count only the years you have lived legally in Greece. A rough number is enough.' },
-    marital: { el: 'Το σύμφωνο συμβίωσης είναι νομικά αναγνωρισμένη συμβίωση και μετράει όπως ο γάμος. Αν δεν έχετε ούτε γάμο ούτε σύμφωνο, διαλέξτε την πρώτη επιλογή.', en: 'A civil partnership (σύμφωνο συμβίωσης) is a legally registered relationship and counts like marriage. If you have neither, choose the first option.' },
-    adults: { el: 'Ενήλικας είναι όποιος είναι 18 ετών ή μεγαλύτερος και ζει στο ίδιο σπίτι και οικονομικά μαζί σας. Μετρήστε και τον εαυτό σας.', en: 'An adult is anyone aged 18 or over who lives in your home and shares your finances. Count yourself too.' },
-    minors: { el: 'Παιδιά κάτω των 18 που ζουν μαζί σας και είναι εξαρτώμενα. Αν υπάρχει νεογέννητο, μετρήστε το κι αυτό.', en: 'Children under 18 who live with you and depend on you. Count a newborn too.' },
-    students: { el: 'Παιδιά 18 έως 24 ετών που σπουδάζουν και εξαρτώνται από εσάς. Μετρούν και στους ενήλικες που γράψατε παραπάνω.', en: 'Children aged 18 to 24 who study and depend on you. They also count in the adults you entered above.' },
-    baby: { el: 'Τα επιδόματα γέννησης και μητρότητας έχουν προθεσμίες που ξεκινούν από την ημέρα της γέννησης. Γι’ αυτό ρωτάμε πότε έγινε.', en: 'Birth and maternity allowances have deadlines counted from the birth date. That is why we ask when it happened.' },
-    ins2y: { el: 'Ένσημα είναι οι ημέρες ασφάλισης. Φαίνονται στο myEFKA (efka.gov.gr) ή ρωτήστε τον λογιστή σας. Αν δεν ξέρετε, αφήστε το κενό.', en: 'Insurance days (“ένσημα”) are the days of social-security contributions. See myEFKA (efka.gov.gr) or ask your accountant. If you do not know, leave it blank.' },
-    dis: { el: 'Το ΚΕΠΑ είναι η επιτροπή που πιστοποιεί το ποσοστό αναπηρίας. Χωρίς πιστοποίηση δεν δίνονται τα επιδόματα αναπηρίας.', en: 'KEPA is the committee that certifies a disability percentage. Without certification, disability benefits are not paid.' },
-    tax: { el: 'Η φορολογική δήλωση (Ε1) για εισοδήματα του 2025 υποβάλλεται το 2026. Χωρίς δήλωση τα περισσότερα επιδόματα δεν μπορούν να υπολογιστούν.', en: 'The tax return (E1) for 2025 income is filed in 2026. Without it, most benefits cannot be calculated.' },
-    income: { el: 'Το ποσό από το εκκαθαριστικό της δήλωσης (συνολικό εισόδημα). Δεν είναι ο μισθός που παίρνετε στο χέρι. Προσθέστε τα ποσά όλων των ενηλίκων του σπιτιού.', en: 'The amount on the tax return’s assessment (total income). It is not your take-home pay. Add up all adults in the home.' },
-    income6: { el: 'Όσα έχει εισπράξει όλο το νοικοκυριό τους τελευταίους 6 μήνες (μισθοί, συντάξεις, επιδόματα). Αν δεν ξέρετε, αφήστε το κενό.', en: 'What the whole household received in the last 6 months (wages, pensions, benefits). If you do not know, leave it blank.' },
-    property: { el: 'Το άθροισμα της αξίας όλων των ακινήτων του νοικοκυριού, όπως αναγράφεται στο ΕΝΦΙΑ (και η κατοικία σας).', en: 'The total value of all the household’s property as shown on the ENFIA notice, including your home.' },
-    deposits: { el: 'Το σύνολο των λογαριασμών σε τράπεζες, μετοχών και ομολόγων όλων των μελών. Ένας στρογγυλός αριθμός αρκεί.', en: 'The total of all members’ bank accounts, shares and bonds. A round number is enough.' },
-    carsHigh: { el: 'Αντικειμενική αξία είναι η αξία που ορίζει το κράτος για κάθε όχημα, όχι η τιμή που το αγοράσατε. Αν δεν ξέρετε, ρωτήστε τον λογιστή σας.', en: 'Objective value is the value the state assigns to each vehicle, not what you paid. If you do not know, ask your accountant.' },
-    luxury: { el: 'Ο φόρος πολυτελούς διαβίωσης αφορά πολύ υψηλές δαπάνες. Οι περισσότεροι δεν τον πληρώνουν. Αν δεν ξέρετε, ρωτήστε τον λογιστή σας.', en: 'Luxury living tax applies to very high spending. Most people do not pay it. If you are unsure, ask your accountant.' },
-    lease: { el: 'Ηλεκτρονικό μισθωτήριο είναι το συμβόλαιο ενοικίου που ο ιδιοκτήτης δηλώνει στην ΑΑΔΕ και παίρνει αριθμό. Ρωτήστε τον ιδιοκτήτη αν το έχει δηλώσει.', en: 'An electronic lease is the rent contract the landlord declares to AADE and which gets a number. Ask your landlord if it has been declared.' },
-    relLandlord: { el: 'Συγγενείς α΄ βαθμού είναι οι γονείς και τα παιδιά σας. Ο/η σύζυγος και ο/η σύντροφος μετρούν κι αυτοί.', en: 'First-degree relatives are your parents and children. A spouse or partner counts too.' },
-    elec: { el: 'Δείτε στον λογαριασμό ρεύματος: το όνομα του πελάτη πρέπει να είναι κάποιου μέλους του νοικοκυριού, όχι του ιδιοκτήτη.', en: 'Check your electricity bill: the customer name must be a household member, not the landlord.' },
-    heating: { el: 'Διαλέξτε αυτό που χρησιμοποιείτε περισσότερο τον χειμώνα.', en: 'Choose what you use most in winter.' },
-    stu: { el: 'Το φοιτητικό στεγαστικό αφορά φοιτητές που νοικιάζουν σπίτι σε άλλη πόλη από αυτή της οικογενειακής κατοικίας.', en: 'The student housing allowance is for students who rent a home in a different city from the family home.' },
-    emp: { el: 'Για το επίδομα ανεργίας μετράει πώς τελείωσε η εργασία (απόλυση ή λήξη σύμβασης) και ότι η αίτηση γίνεται μέσα σε 60 ημέρες.', en: 'For unemployment benefit it matters how the job ended (dismissal or end of contract) and that you apply within 60 days.' },
-    days14: { el: 'Ημέρες ασφάλισης («ένσημα») σε αυτό το διάστημα. Φαίνονται στο myEFKA ή ρωτήστε τον λογιστή σας. Αν δεν ξέρετε, αφήστε το κενό.', en: 'Insurance days (“ένσημα”) in that period. See myEFKA or ask your accountant. If you do not know, leave it blank.' },
-    resigned: { el: 'Αν παραιτηθήκατε μόνοι σας, συνήθως δεν δίνεται επίδομα ανεργίας, εκτός από ειδικές περιπτώσεις.', en: 'If you resigned by choice, unemployment benefit is usually not paid, apart from special cases.' },
-    pension: { el: 'Το σύνολο της μηνιαίας σύνταξης από όλους τους φορείς μαζί.', en: 'Your total monthly pension from all funds together.' }
-  };
-  STEPS.forEach(st => st.fields.forEach(f => { if (XH[f.k]) f.x = XH[f.k]; }));
-
-  // Every choice can be declined, unless it already offers "not sure".
-  STEPS.forEach(st => st.fields.forEach(f => { if (f.type === 'radio' && !f.opts.some(x => x.v === 'unsure')) f.opts = f.opts.concat({ v: 'skip', el: UI.skip.el, en: UI.skip.en }); }));
-
-  function num(v) { if (v === '' || v == null) return null; const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; }
 
 
   // ---------- State ----------
-  const S = { lang: 'el', page: 'home', step: 0, a: {}, open: {} };
+  const S = { lang: 'el', page: 'home', step: 0, a: {}, open: {}, apply: null, astep: 0 };
   const hot = (window.claude && window.claude.hot) || null;
   try { const l = localStorage.getItem('epid_lang'); if (l === 'el' || l === 'en') S.lang = l; } catch (e) { /* no storage */ }
 
@@ -405,17 +308,36 @@
   const following = () => Engine.evaluate(S.a).results.filter(r => r.status === 'likely' || r.status === 'check' || (r.status === 'unk' && !['birth', 'maternity', 'protection', 'disability'].includes(r.id))).map(r => r.id);
 
   // ---------- Assistant ----------
-  let lastId = null;
-  const ctx = () => ({ last: lastId, current });
+  const bot = window.Assistant.create({ engine: Engine, fields: window.Questions.fields, lang: () => S.lang, current, answers: () => (started() ? S.a : null) });
+  let mid = 0;
   function say(r) {
+    const id = 'x_a' + (++mid);
     const go = (r.go || []).map(g => g.u ? `<a class="chip go" href="${esc(g.u)}" target="_blank" rel="noopener noreferrer">${esc(g.t)} ↗</a>` : `<a class="chip go" href="#${g.h}"${g.focus ? ` data-focus="${esc(g.focus)}"` : ''} data-act="asstgo">${esc(g.t)}</a>`).join('');
     const calls = (r.calls || []).map(n => `<a class="chip go" href="tel:${n}">${n}</a>`).join('');
+    const acts = (r.acts || []).map(a => `<button type="button" class="chip${a.main ? ' main' : ''}" data-act="bot" data-do="${a.act}"${a.id ? ` data-id="${a.id}"` : ''}>${esc(a.t)}</button>`).join('');
+    const chips = (r.chips || []).map(c => `<button type="button" class="chip${c.skip ? ' skip' : ''}" data-act="tap" data-k="${c.k}" data-v="${esc(c.v)}">${esc(c.t)}</button>`).join('');
     const ask = (r.ask || []).map(q => `<button type="button" class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join('');
-    const ps = (r.p || []).map(p => `<p>${esc(p)}</p>`).join(''), items = r.ul ? `<ul class="plain">${r.ul.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-    add('bot' + (r.warn ? ' warn' : ''), `${r.h ? `<h3>${esc(r.h)}</h3>` : ''}${r.ul && r.h ? items + ps : ps + items}${go || calls ? `<div class="chips">${calls}${go}</div>` : ''}${ask ? `<div class="chips">${ask}</div>` : ''}`);
+    const star = r.x ? ` <button type="button" class="ast" data-act="help" aria-expanded="false" aria-controls="${id}" aria-label="${esc(T('helpLabel'))}">*</button>` : '', xbox = r.x ? foldHTML(id, false, `<div class="xbox"><strong>* </strong>${esc(r.x)}</div>`) : '';
+    const ps = (r.p || []).map(p => `<p${r.q ? ' class="q"' : ''}>${esc(p)}${star}</p>`).join('') + xbox, ul = a => `<ul class="plain">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, items = r.ul && r.ul.length ? ul(r.ul) : '';
+    const lists = (r.lists || []).map(l => `<h4>${esc(l.t)}</h4>${ul(l.ul)}`).join(''), foot = (r.foot || []).map(f => `<p class="foot">${esc(f)}</p>`).join('');
+    const row = x => (x ? `<div class="chips">${x}</div>` : '');
+    return bubble('bot' + (r.warn ? ' warn' : ''), `${r.h ? `<h3>${esc(r.h)}</h3>` : ''}${ps}${items}${lists}${foot}${row(calls + go)}${row(chips)}${row(acts)}${row(ask)}`);
   }
-  function add(cls, html) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; const log = $('#asstlog'); log.appendChild(d); log.scrollTo({ top: cls === 'me' ? log.scrollHeight : d.offsetTop - log.offsetTop - 70, behavior: calm() ? 'auto' : 'smooth' }); }
-  function askIt(q) { q = q.trim(); if (!q) return; const r = window.Assistant.reply(q, S.lang, ctx()); if (r.last) lastId = r.last; add('me', esc(r.warn ? '•••' : q)); say(r); }
+  function bubble(cls, html) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; $('#asstlog').appendChild(d); return d; }
+  // One exchange: what the visitor said and the answers to it. Long answers are shown from their beginning.
+  function exchange(mine, rs) {
+    const log = $('#asstlog'); $$('[data-act="tap"]', log).forEach(x => x.closest('.chips') && x.closest('.chips').remove());
+    const me = mine ? bubble('me', esc(mine)) : null, nodes = rs.map(say), first = me || nodes[0]; if (!first) return;
+    const top = first.offsetTop - log.offsetTop - 12; log.scrollTo({ top: Math.min(top, log.scrollHeight), behavior: calm() ? 'auto' : 'smooth' });
+    const typed = rs.length && rs[rs.length - 1].q; $('#asstin').placeholder = T(typed ? 'asstPhA' : 'asstPh');
+  }
+  function askIt(q) { q = q.trim(); if (!q) return; const rs = bot.send(q); exchange(rs.some(r => r.warn) ? '•••' : q, rs); }
+  function botDo(t) {
+    const what = t.dataset.do;
+    if (what === 'results') { S.a = Object.assign({}, S.a, bot.results()); S.done = true; openAsst(false); nav('my-results'); return; }
+    if (what === 'follow') { picks = bot.groups().likely.map(r => r.id); savePicks(); openAsst(false); nav('alerts'); return; }
+    exchange(t.textContent, bot.act(what, t.dataset.id));
+  }
   // Keeps the panel above the phone's keyboard.
   function fitAsst() {
     const v = window.visualViewport, p = $('#asst'); if (!v || Math.abs(v.scale - 1) > .01) return;
@@ -424,7 +346,7 @@
   function openAsst(on) {
     const p = $('#asst'); if (p.classList.contains('open') === on) return;
     fitAsst(); p.classList.toggle('open', on); p.inert = !on; $('#asstbtn').setAttribute('aria-expanded', String(on));
-    if (on) { if (!$('#asstlog').children.length) say({ p: [window.Assistant.hello(S.lang)], ask: window.Assistant.start(S.lang) }); (isPhone ? $('#asstx') : $('#asstin')).focus({ preventScroll: true }); } else $('#asstbtn').focus({ preventScroll: true });
+    if (on) { if (!$('#asstlog').children.length) bot.hello().forEach(say); (isPhone ? $('#asstx') : $('#asstin')).focus({ preventScroll: true }); } else $('#asstbtn').focus({ preventScroll: true });
   }
 
   function renderApk() {
@@ -488,6 +410,7 @@
 
   function onInput(e) {
     const t = e.target;
+    if (S.page === 'apply' && t.closest('#view-apply')) { if (e.type === 'input') apply.onInput(e); else apply.onChange(e); return; }
     if (!t.name || t.name.indexOf('f_') !== 0) return;
     const k = t.name.slice(2);
     S.a[k] = t.value;
@@ -513,7 +436,7 @@
   // ---------- Pages ----------
   // Each page has its own #name, so the browser's and the phone's back buttons work too.
   const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PAGES = ['home', 'benefits', 'search', 'results', 'alerts', 'about', 'legal'];
+  const PAGES = ['home', 'benefits', 'search', 'results', 'apply', 'alerts', 'about', 'legal'];
   const TITLE = { benefits: 'navBen', search: 'navSearch', results: 'resTitle', alerts: 'alertsTitle', about: 'navAbout', legal: 'legalTitle' };
   let trail = [], replacing = false;
   const stepHash = i => (i ? 'search-' + (i + 1) : 'search');
@@ -525,7 +448,9 @@
     const m = /^search-([2-5])$/.exec(h);
     if (m) return { h, page: 'search', step: +m[1] - 1 };
     if (h === 'my-results') return { h, page: 'results', step: 0 };
-    return PAGES.includes(h) && h !== 'results' ? { h, page: h, step: 0 } : { h: 'home', page: 'home', step: 0 };
+    const p = /^apply-([a-z0-9]+?)(?:-([2-4]))?$/.exec(h);
+    if (p && window.Apply.PLAN[p[1]] && bene(p[1])) return { h, page: 'apply', id: p[1], step: p[2] && !window.Apply.PLAN[p[1]].auto ? +p[2] - 1 : 0 };
+    return PAGES.includes(h) && h !== 'results' && h !== 'apply' ? { h, page: h, step: 0 } : { h: 'home', page: 'home', step: 0 };
   }
   function nav(h) { if (trail.length > 1 && trail[trail.length - 2].h === h) history.back(); else if (location.hash.slice(1) === h) route(); else location.hash = h; }
   function swap(h) { replacing = true; location.replace('#' + h); }
@@ -533,26 +458,26 @@
 
   function route() {
     const r = parse();
-    if ((r.page === 'results' || r.step > 1) && !started()) { swap('search'); return; }
+    if ((r.page === 'results' || (r.page === 'search' && r.step > 1)) && !started()) { swap('search'); return; }
     const was = trail[trail.length - 1], prev = trail[trail.length - 2];
     let y = 0, dir = 'f';
     if (replacing) { trail.pop(); trail.push({ h: r.h, y: 0 }); }
     else if (prev && prev.h === r.h) { trail.pop(); y = prev.y; dir = 'b'; }
     else if (!was || was.h !== r.h) trail.push({ h: r.h, y: 0 });
     replacing = false;
-    const samePage = was && S.page === r.page && r.page === 'search';
-    if (samePage && r.step < S.step) dir = 'b';
-    S.page = r.page; S.step = r.step;
+    const samePage = was && S.page === r.page && (r.page === 'search' || (r.page === 'apply' && S.apply === r.id && !window.Apply.PLAN[r.id].auto));
+    if (samePage && r.step < (r.page === 'apply' ? S.astep : S.step)) dir = 'b';
+    S.page = r.page; if (r.page === 'apply') { S.apply = r.id; S.astep = r.step; } else S.step = r.step;
     document.body.dataset.page = r.page;
     setFold($('#menu'), false); $('#menubtn').setAttribute('aria-expanded', 'false'); fixMenu();
     PAGES.forEach(n => { $('#view-' + n).hidden = n !== r.page; });
-    $$('.nav a').forEach(a => { if (a.dataset.p === (r.page === 'results' ? 'search' : r.page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $$('.nav a').forEach(a => { if (a.dataset.p === ({ results: 'search', apply: 'benefits' }[r.page] || r.page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (r.page === 'alerts') $('#bell').setAttribute('aria-current', 'page'); else $('#bell').removeAttribute('aria-current');
     render();
     const play = (el, cls) => { el.classList.remove('enter', 'slide-f', 'slide-b'); void el.offsetWidth; el.classList.add(cls); };
-    if (was) { if (samePage) play($('#stepbox'), dir === 'b' ? 'slide-b' : 'slide-f'); else play($('#view-' + r.page), 'enter'); }
+    if (was) { if (samePage) play($(r.page === 'apply' ? '#abox' : '#stepbox'), dir === 'b' ? 'slide-b' : 'slide-f'); else play($('#view-' + r.page), 'enter'); }
     window.scrollTo(0, y);
-    if (was) $(samePage ? '#steptitle' : '#view-' + r.page + ' h1').focus({ preventScroll: true });
+    if (was) $(samePage ? (r.page === 'apply' ? '#astep' : '#steptitle') : '#view-' + r.page + ' h1').focus({ preventScroll: true });
     if (S.focus && r.page === 'benefits') {
       const row = $(`[data-key="h_${S.focus}"]`); S.focus = null;
       if (row) { const b = $('.row-head', row); if (b.getAttribute('aria-expanded') !== 'true') b.click(); setTimeout(() => row.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }), 120); }
@@ -560,7 +485,7 @@
     if (S.focus === 'install' && r.page === 'home') { S.focus = null; setTimeout(() => $('#apkcard').scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }), 120); }
     save();
   }
-  function setTitle() { document.title = (TITLE[S.page] ? T(TITLE[S.page]) + ' – ' : '') + T('brand'); }
+  function setTitle() { document.title = (S.page === 'apply' ? $('#applytitle').textContent + ' – ' : TITLE[S.page] ? T(TITLE[S.page]) + ' – ' : '') + T('brand'); }
   // On wide screens the menu is always visible, so it must stay reachable.
   const wide = window.matchMedia('(min-width: 1140px)');
   function fixMenu() { if (wide.matches) $('#menu').inert = false; else $('#menu').inert = !$('#menu').classList.contains('open'); }
@@ -570,6 +495,7 @@
     if (S.page === 'benefits') renderBenefits();
     if (S.page === 'search') { applyDefaults(); renderWizard(); }
     if (S.page === 'results') renderResults();
+    if (S.page === 'apply') apply.render(S.astep);
     if (S.page === 'alerts') renderAlerts();
     if (S.page === 'about') renderAbout();
     if (S.page === 'legal') renderLegal();
@@ -590,8 +516,8 @@
   // ---------- Official page ----------
   function actionsHTML(b) {
     const links = (window.DATA.go && window.DATA.go[b.id]) || [];
-    const btns = links.map((l, i) => `<a class="btn sm${i ? ' ghost' : ''}" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(X(l.t))} ↗</a>`).join('');
-    return `<section class="gobox"><h4>${esc(T('goTitle'))}</h4>${btns ? `<div class="gobtns">${btns}</div>` : ''}${btns && !['rent', 'pension', 'public'].includes(b.id) ? `<p class="gohint">${esc(T('goHint'))}</p>` : ''}<p class="acctline">${esc(T('acctLine'))}</p><div class="gobtns"><button type="button" class="btn sm ghost" data-act="pick" data-id="${b.id}" aria-pressed="${picks.includes(b.id)}">${esc(T(picks.includes(b.id) ? 'pickOff' : 'pickOn'))}</button></div></section>`;
+    const btns = links.map(l => `<a class="btn sm ghost" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(X(l.t))} ↗</a>`).join(''), auto = (window.Apply.PLAN[b.id] || {}).auto, done = apply.doneOn(b.id);
+    return `<section class="gobox"><h4>${esc(T('goTitle'))}</h4><div class="gobtns"><a class="btn" href="#apply-${b.id}">${esc(T(auto ? 'applyAuto' : done ? 'applyDone' : 'applyBtn'))}</a>${btns}</div>${auto ? '' : `<p class="gohint">${esc(T('goHint'))}</p>`}<p class="acctline">${esc(T('acctLine'))}</p><div class="gobtns"><button type="button" class="btn sm ghost" data-act="pick" data-id="${b.id}" aria-pressed="${picks.includes(b.id)}">${esc(T(picks.includes(b.id) ? 'pickOff' : 'pickOn'))}</button></div></section>`;
   }
 
   function rowHTML(b, r, key, home) {
@@ -661,6 +587,10 @@
   }
   const bene = id => window.DATA.benefits.find(b => b.id === id);
 
+  // ---------- Applications ----------
+  const ver = (/\?v=\w+/.exec((document.currentScript || {}).src || '') || [''])[0];
+  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, apk: window.DATA.apk.url, onDone: () => { S.done1 = true; } });
+
   function summaryText() {
     const { results } = Engine.evaluate(S.a);
     const lines = [`${T('brand')} – ${window.DATA.verified[S.lang]}`, ''];
@@ -716,12 +646,15 @@
     if (t.classList.contains('row-head')) {
       const key = t.closest('.row').dataset.key; S.open[key] = toggle(t); return;
     }
+    if (S.page === 'apply' && t.closest('#view-apply') && apply.onClick(t)) return;
     if (t.dataset.focus) S.focus = t.dataset.focus;
     if (t.dataset.ask) { askIt(t.dataset.ask); return; }
     if (t.dataset.act === 'asstgo') openAsst(false);
+    if (t.dataset.act === 'bot') { botDo(t); return; }
+    if (t.dataset.act === 'tap') { exchange(t.textContent, bot.tap(t.dataset.k, t.dataset.v)); return; }
     if (t.dataset.act === 'pick') { const on = !picks.includes(t.dataset.id); setPick(t.dataset.id, on); $$(`[data-act="pick"][data-id="${t.dataset.id}"]`).forEach(b => { b.setAttribute('aria-pressed', String(on)); b.textContent = T(on ? 'pickOff' : 'pickOn'); }); return; }
     if (t.matches('a[href^="#"]') && t.getAttribute('href') === (location.hash || '#home')) { e.preventDefault(); trail.length && (trail[trail.length - 1].y = 0); route(); return; }
-    if (t.dataset.lang) { S.lang = t.dataset.lang; try { localStorage.setItem('epid_lang', S.lang); } catch (x) { /* ignore */ } $('#asstlog').innerHTML = ''; syncBridge(); if (pushState && pushState.on) savePicks(); rerender(); return; }
+    if (t.dataset.lang) { S.lang = t.dataset.lang; try { localStorage.setItem('epid_lang', S.lang); } catch (x) { /* ignore */ } $('#asstlog').innerHTML = ''; bot.stop(); syncBridge(); if (pushState && pushState.on) savePicks(); rerender(); return; }
     if (t.dataset.go !== undefined) { nav(stepHash(parseInt(t.dataset.go, 10))); return; }
     if (t.dataset.act === 'back') { back(); return; }
     if (t.dataset.act === 'help') { toggle(t); return; }
@@ -732,7 +665,7 @@
       case 'btnBack': nav(stepHash(S.step - 1)); break;
       case 'btnNext': if (validateStep()) { if (S.step === STEPS.length - 1 || S.step > 0) S.done = true; nav(S.step < STEPS.length - 1 ? stepHash(S.step + 1) : 'my-results'); } break;
       case 'btnEdit': nav('search'); break;
-      case 'btnRestart': S.a = {}; S.open = {}; S.done = false; picks = []; savePicks(); syncBridge(true); nav('search'); break;
+      case 'btnRestart': bot.clear(); S.a = {}; S.open = {}; S.done = false; picks = []; savePicks(); syncBridge(true); nav('search'); break;
       case 'btnCopy': copySummary(); break;
       case 'btnFollow': picks = following(); savePicks(); nav('alerts'); break;
       case 'btnClear': picks = []; savePicks(); renderAlerts(); break;
