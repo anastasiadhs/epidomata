@@ -25,11 +25,20 @@
     });
     return out.sort((a, b) => (a.kind === 'deadline') - (b.kind === 'deadline') || a.n - b.n);
   }
+  // The visitor's own applications. kind: check (has a decision come out?) or renew (apply again). Mirrors Rules.follow in the Android app.
+  // check: on the day and every 30 days, four times; renew: once in the two weeks before, once from the day itself.
+  function follow(list, today) {
+    return (list || []).map(f => {
+      const n = days(today, f.day); let step = null;
+      if (f.kind === 'check') { const k = Math.floor(-n / 30); if (n <= 0 && k < 4) step = String(k); } else if (n <= 14 && n >= -14) step = n > 0 ? 'early' : 'now';
+      return step === null ? null : { id: f.id, kind: f.kind, n, date: f.day, urgent: true, mark: f.kind + '|' + step + '|' + f.id + '|' + f.day };
+    }).filter(Boolean);
+  }
   const TX = {
-    el: { added: 'Νέο επίδομα. Δείτε αν το δικαιούστε.', open: 'Άνοιξε. Μπορείτε να κάνετε αίτηση.', openX: 'Πρέπει να άνοιξε. Ελέγξτε την επίσημη σελίδα.', d0: 'Τελευταία μέρα. Κάντε αίτηση σήμερα.', d1: 'Απομένει 1 ημέρα.', dn: 'Απομένουν {n} ημέρες.' },
-    en: { added: 'New benefit. See if you qualify.', open: 'Now open. You can apply.', openX: 'It should be open now. Check the official page.', d0: 'Last day. Apply today.', d1: '1 day left.', dn: '{n} days left.' },
+    el: { check: 'Βγήκε απόφαση για την αίτησή σας; Δείτε την επίσημη σελίδα.', renew: 'Πλησιάζει η ώρα για νέα αίτηση.', added: 'Νέο επίδομα. Δείτε αν το δικαιούστε.', open: 'Άνοιξε. Μπορείτε να κάνετε αίτηση.', openX: 'Πρέπει να άνοιξε. Ελέγξτε την επίσημη σελίδα.', d0: 'Τελευταία μέρα. Κάντε αίτηση σήμερα.', d1: 'Απομένει 1 ημέρα.', dn: 'Απομένουν {n} ημέρες.' },
+    en: { check: 'Is there a decision on your application? Check the official page.', renew: 'It is nearly time to apply again.', added: 'New benefit. See if you qualify.', open: 'Now open. You can apply.', openX: 'It should be open now. Check the official page.', d0: 'Last day. Apply today.', d1: '1 day left.', dn: '{n} days left.' },
   };
-  const text = (it, lang) => { const t = TX[lang]; return it.kind === 'added' ? t.added : it.kind === 'open' ? (it.expected ? t.openX : t.open) : it.n === 0 ? t.d0 : it.n === 1 ? t.d1 : t.dn.replace('{n}', it.n); };
+  const text = (it, lang) => { const t = TX[lang]; return t[it.kind] && (it.kind === 'check' || it.kind === 'renew') ? t[it.kind] : it.kind === 'added' ? t.added : it.kind === 'open' ? (it.expected ? t.openX : t.open) : it.n === 0 ? t.d0 : it.n === 1 ? t.d1 : t.dn.replace('{n}', it.n); };
 
   async function read() { const c = await caches.open(BOX), r = await c.match(KEY); return r ? r.json() : {}; }
   async function write(p) { const c = await caches.open(BOX); await c.put(KEY, new Response(JSON.stringify(p), { headers: { 'content-type': 'application/json' } })); }
@@ -39,12 +48,13 @@
     const p = await read(); if (!p.on) return 0;
     const feed = await (await fetch('feed.json', { cache: 'no-cache' })).json();
     const lang = p.lang === 'en' ? 'en' : 'el', seen = p.seen || [];
-    const due = board(feed, p.picks, iso(new Date()), 5).filter(x => !seen.includes(x.mark));
+    const today = iso(new Date()), mine = follow(p.follow, today).map(x => Object.assign(x, { title: (feed.benefits.find(b => b.id === x.id) || {}).name })).filter(x => x.title);
+    const due = mine.concat(board(feed, p.picks, today, 5)).filter(x => !seen.includes(x.mark));
     for (const x of due) await reg.showNotification(x.title[lang], { body: text(x, lang), tag: x.mark, icon: 'icon-192.png', lang });
     if (due.length) { const q = await read(); await write(Object.assign(q, { seen: seen.concat(due.map(x => x.mark)).slice(-200) })); }
     return due.length;
   }
-  const api = { board, text, read, write, run, iso, BOX };
+  const api = { board, follow, text, read, write, run, iso, BOX };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Notify = api;
 })(typeof self !== 'undefined' ? self : globalThis);

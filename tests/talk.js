@@ -1,6 +1,6 @@
 // Conversations with the assistant: does it understand a situation, ask what matters and reach the same result as the questions?
 global.window = globalThis;
-const R = '../web/', Engine = require(R + 'engine.js'); ['data', 'legal', 'questions'].forEach(f => require(R + f + '.js'));
+const R = '../web/', Engine = require(R + 'engine.js'); ['data', 'legal', 'questions', 'apply'].forEach(f => require(R + f + '.js'));
 const A = require(R + 'assistant.js'), D = window.DATA; let bad = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('✗ ' + m); } };
 // Fixed windows, so the tests do not depend on today's date.
@@ -56,6 +56,9 @@ T('έχω 2 παιδιά, νοικιάζω με 400 ευρώ και παίρνω
 T('είμαι άνεργος', /Πότε χάσατε τη δουλειά/); T('έχασα τον πατέρα μου', /Λυπάμαι[\s\S]*κηδεία/); T('πέθανε ο άντρας μου', /Λυπάμαι/); T('δεν έχω να φάω', /197/); T('δεν μπορώ να πληρώσω το ρεύμα', /Έκπτωση στον λογαριασμό/);
 T('τι δικαιούμαι;', /Είστε παντρεμένοι/, 'κανένα'); T('τι δικαιούμαι;', /από 0 έως/, '99'); T('τι δικαιούμαι;', /Πόσα παιδιά κάτω/, 'πόσα είναι το επίδομα στέγασης;'); T('τι δικαιούμαι;', /70%/, 'πόσα είναι το επίδομα στέγασης;');
 T('τι δικαιούμαι;', /νοικιάζετε, ενοίκιο 350/, 'νοικιάζω με 350 τον μήνα και είμαι 30 χρονών'); T('ναι', /Θέλετε κάτι άλλο/); T('ευχαριστώ', /Θέλετε κάτι άλλο|Παρακαλώ|Γεια/); T('what can I get?', /How many children/);
+// After an application: rejected, or waiting for the decision.
+T('απορρίφθηκε η αίτησή μου', /ένσταση[\s\S]*Για ποιο επίδομα/); T('απορρίφθηκε το επίδομα στέγασης', /Επίδομα στέγασης[\s\S]*ένσταση/); T('πώς κάνω ένσταση για το επίδομα ανεργίας;', /Επίδομα ανεργίας[\s\S]*ένσταση/); T('εγκρίθηκε η αίτησή μου;', /Μόνο η υπηρεσία ξέρει/); T('my application was rejected', /objection/); T('what is the status of my application?', /Only the agency knows/); T('απορρίφθηκε η αίτησή μου', /Επίδομα στέγασης[\s\S]*ένσταση/, 'Απορρίφθηκε: Επίδομα στέγασης');
+{ const b = talk(), g = b.send('απορρίφθηκε το επίδομα στέγασης')[0].go; ok(g[0].h === 'apply-housing-5', 'leads to the objection'); }
 // Danger always comes first, also in the middle of the questions; private numbers are never repeated.
 T('θέλω να πεθάνω', /1018|δεν είστε μόν|βοήθεια/i); T('τι δικαιούμαι;', /1018|μόν|βοήθεια/i, 'δεν θέλω να ζω'); { const b = talk(); b.send('τι δικαιούμαι;'); const rs = b.send('το αφμ μου είναι 123456789'); ok(rs[0].warn && !text(rs).includes('123456789'), 'private numbers'); }
 // Answers from the questions page are reused.

@@ -3,3 +3,9 @@ build/
 app/build/
 local.properties
 web/cal/
+app/src/main/assets/
+__pycache__/
+web/epidoma/
+web/en/
+web/sitemap.xml
+web/robots.txt

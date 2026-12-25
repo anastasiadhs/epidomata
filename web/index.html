@@ -5,6 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Οδηγός επιδομάτων</title>
+<!--public-->
+<meta name="description" content="Δείτε δωρεάν ποια επιδόματα δικαιούστε, πόσα χρήματα είναι και τι χαρτιά χρειάζεστε, και ετοιμάστε την αίτηση μόνοι σας. Ανώνυμα, χωρίς εγγραφή.">
+<link rel="canonical" href="{{SITE}}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Οδηγός επιδομάτων"><meta property="og:locale" content="el_GR"><meta property="og:title" content="Ποια επιδόματα δικαιούστε;"><meta property="og:description" content="Απαντήστε σε λίγες απλές ερωτήσεις, δείτε τι σας ταιριάζει και ετοιμάστε την αίτηση μόνοι σας. Δωρεάν και ανώνυμα."><meta property="og:url" content="{{SITE}}"><meta property="og:image" content="{{SITE}}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<!--/public-->
 <meta name="claude:search" content="A bilingual Greek and English questionnaire that checks which Greek state benefits (επιδόματα) a household may qualify for, such as child benefit, housing allowance, heating allowance and unemployment benefit. You answer five short sections and get a ledger of likely, to-check and unlikely benefits with amounts, conditions, how to apply and official sources. Looks like a clean government-style form with a blue and white palette.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#164f9c">
@@ -33,26 +38,37 @@
         <button type="button" class="langbtn" data-lang="el" aria-pressed="true">EL</button>
         <button type="button" class="langbtn" data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button type="button" class="sizebtn" id="sizebtn"><span aria-hidden="true">Α<b>Α</b></span><span class="szl" data-i="size">Μέγεθος γραμμάτων</span></button>
     </div></div>
   </div>
 </header>
 
 <main id="main">
+  <noscript><p class="wrap body">Για τις ερωτήσεις και τις αιτήσεις χρειάζεται JavaScript. Δείτε τον <a href="epidoma/">κατάλογο με όλα τα επιδόματα</a>.</p></noscript>
   <section class="view" id="view-home">
     <div class="wrap hero">
-      <h1 tabindex="-1" data-i="heroTitle">Ποια επιδόματα δικαιούστε;</h1>
-      <p class="lead" id="lead"></p>
-      <div class="cta">
-        <a class="btn" href="#search" data-i="start">Βρείτε τι δικαιούστε</a>
-        <a class="btn teal" href="#benefits" data-i="seeAll">Δείτε όλα τα επιδόματα</a>
+      <div>
+        <h1 tabindex="-1" data-i="heroTitle">Ποια επιδόματα δικαιούστε;</h1>
+        <p class="lead" id="lead"></p>
+        <div class="cta">
+          <a class="btn" href="#search" data-i="start">Βρείτε τι δικαιούστε</a>
+          <a class="btn teal" href="#benefits" data-i="seeAll">Δείτε όλα τα επιδόματα</a>
+        </div>
       </div>
+      <form class="tell" id="tell">
+        <label for="tellin" data-i="tellT">Ή πείτε το με δικά σας λόγια</label>
+        <p id="tellp" data-i="tellP"></p>
+        <textarea class="num area" id="tellin" rows="4" maxlength="300" aria-describedby="tellp"></textarea>
+        <button type="submit" class="btn teal" data-i="tellB">Δείτε τι σας ταιριάζει</button>
+      </form>
     </div>
     <div class="frieze" id="frieze">
       <div class="band"></div><div class="band"></div><div class="band"></div>
       <button type="button" class="stopbtn" id="stopbtn" aria-pressed="false"><svg class="stop" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.500v12H2zM8.500 1H12v12H8.500z"/></svg><svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
     </div>
     <div class="wrap body">
-      <section class="soonest" id="soonest"></section>
+      <div id="mine"></div>
+      <div class="two"><section class="soonest" id="soonest"></section><section id="changes"></section></div>
       <section class="now apk" id="apkcard" hidden></section>
     </div>
   </section>
@@ -62,7 +78,10 @@
       <button type="button" class="backbtn" data-act="back" data-i="back">Πίσω</button>
       <h1 tabindex="-1" data-i="navBen"></h1><p data-i="listLead"></p>
     </div></div>
-    <div class="wrap body" id="homelist"></div>
+    <div class="wrap body">
+      <div class="finder"><label for="find" class="vh" data-i="findL">Αναζήτηση επιδόματος</label><input class="num" id="find" type="search" autocomplete="off" enterkeyhint="search"><div class="chips" id="cats" role="group"></div></div>
+      <div id="homelist" aria-live="polite"></div>
+    </div>
   </section>
 
   <section class="view" id="view-search" hidden>
@@ -100,14 +119,15 @@
     <div class="wrap body">
       <div class="rtools">
         <button type="button" class="btn ghost sm" id="btnEdit" data-i="edit">Αλλαγή απαντήσεων</button>
+        <button type="button" class="btn ghost sm" id="btnPrint" data-i="printRes">Εκτύπωση</button>
         <button type="button" class="btn ghost sm" id="btnCopy" data-i="copy">Αντιγραφή σύνοψης</button>
         <button type="button" class="btn ghost sm" id="btnRestart" data-i="restart">Νέος έλεγχος</button>
       </div>
       <div class="fold" id="copybox" inert><div class="in"><div class="copybox"><p id="copymsg" role="status"></p><textarea id="copytext" readonly aria-label="Summary"></textarea></div></div></div>
-      <div class="sumrow" id="sumcards"></div>
+      <div class="total" id="total"></div>
       <div class="next" id="nextsteps"></div>
-      <div class="notifyme" id="notifyme"></div>
       <div id="groups"></div>
+      <div class="notifyme" id="notifyme"></div>
     </div>
   </section>
 
@@ -148,7 +168,7 @@
   <div class="wrap">
     <p><span data-i="footer"></span><span id="verified"></span></p>
     <p data-i="help"></p>
-    <p><a href="#about" data-i="navAbout"></a> &nbsp; <a href="#legal" data-i="legalTitle"></a></p>
+    <p><a href="#about" data-i="navAbout"></a> &nbsp; <a href="#legal" data-i="legalTitle"></a><!--public--> &nbsp; <a href="epidoma/" id="listlink" data-i="listLink">Κατάλογος επιδομάτων</a><!--/public--></p>
   </div>
 </footer>
 

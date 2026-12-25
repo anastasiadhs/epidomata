@@ -8,3 +8,7 @@ assert.deepStrictEqual(m('2027-01-14', ['b']), ['open|b|2027-01-09', 'added|new'
 assert.ok(!m('2027-01-16', ['a']).some(x => x.includes('|a|')));                   // passed
 assert.ok(m('2026-12-25', ['a'], 45).includes('dl|a|2027-01-15'));
 console.log('Notification tests passed.');
+// The visitor's own applications: ask about the decision, remind about the renewal.
+{ const N = require('../web/notify.js'), f = (kind, day, today) => (N.follow([{ id: 'housing', kind, day }], today)[0] || {}).mark || null, eq = (a, b) => { if (a !== b) { console.log('✗ follow', a, b); process.exitCode = 1; } };
+  eq(f('check', '2027-01-25', '2027-01-24'), null); eq(f('check', '2027-01-25', '2027-01-25'), 'check|0|housing|2027-01-25'); eq(f('check', '2027-01-25', '2027-02-20'), 'check|0|housing|2027-01-25'); eq(f('check', '2027-01-25', '2027-02-24'), 'check|1|housing|2027-01-25'); eq(f('check', '2027-01-25', '2027-06-25'), null);
+  eq(f('renew', '2027-06-25', '2027-06-10'), null); eq(f('renew', '2027-06-25', '2027-06-12'), 'renew|early|housing|2027-06-25'); eq(f('renew', '2027-06-25', '2027-06-26'), 'renew|now|housing|2027-06-25'); eq(f('renew', '2027-06-25', '2027-07-20'), null); }

@@ -12,7 +12,7 @@
       .replace(/ευ/g, 'ev').replace(/αυ/g, 'av').replace(/αι/g, 'e').replace(/ει|οι|υι/g, 'i').replace(/ου/g, 'u').replace(/μπ/g, 'v').replace(/ντ/g, 'd').replace(/γγ|γκ/g, 'g')
       .replace(/[α-ως]/g, c => GREEK[c] === undefined ? c : GREEK[c])
       .replace(/([a-z])8/g, '$1th').replace(/8([a-z])/g, 'th$1').replace(/w/g, 'o').replace(/th/g, '\u0001').replace(/ch/g, 'x').replace(/(^|[^a-z\u0001])h/g, '$1')
-      .replace(/([ea])[uf]/g, '$1v').replace(/ou|oy/g, 'u').replace(/ai/g, 'e').replace(/ei|oi/g, 'i').replace(/nt/g, 'd').replace(/mp|b/g, 'v').replace(/gk|gg/g, 'g')
+      .replace(/([ea])(?:[uf]|y(?=[bcdfgjklmnpqrstvxz\u0001]))/g, '$1v').replace(/ou|oy/g, 'u').replace(/ai/g, 'e').replace(/ei|oi/g, 'i').replace(/nt/g, 'd').replace(/mp|b/g, 'v').replace(/gk|gg/g, 'g')
       .replace(/c/g, 'k').replace(/h/g, 'i').replace(/x/g, '').replace(/y/g, 'i').replace(/\u0001/g, 'th').replace(/([a-z])\1+/g, (m, ch) => (m.length > 2 ? m : ch));
   }
   const tokens = s => canon(s).split(/[^a-z0-9]+/).filter(Boolean);
@@ -344,10 +344,13 @@
 
   const NAMED = /επιδ|epid|βοηθημ|boithim|voithim|ενισχυσ|enisx|allowance|benefit|voucher|refund|επιστροφ|epistrof|youth pass|τιμολογ|(^| )(κοτ|kot|εεε|eee|α21|a21)( |$)/;
   const LOSS = /(εχασα|χασαμε|πεθανε|εφυγε απο τη ζωη|exasa|xasame|pethane|died|passed away|lost my (father|mother|dad|mum|mom|husband|wife|brother|sister|grand|son|daughter|child|baby)).*(πατερα|μητερα|μανα|μαμα|μπαμπα|αντρα|γυναικα|συζυγ|παππου|γιαγια|αδερφ|αδελφ|παιδι|γιο|κορη|μωρο|patera|mitera|mana|mpampa|antra|gynaika|syzyg|papou|giagia|adelf|aderf|paidi)|(πατερα|μητερα|μανα|μαμα|μπαμπα|αντρα|αντρας|γυναικα|συζυγ|παππου|γιαγια|αδερφ|αδελφ|father|mother|husband|wife|dad|mum|mom)\S*( μου| mas| μας| mou)? (πεθανε|εφυγε απο τη ζωη|pethane|died|passed away)|lost my (father|mother|dad|mum|mom|husband|wife|brother|sister|grand|son|daughter|child|baby)/;
+  const REJECTED = /απορριφ|απορριψ|απερριψ|δεν (την |μου )?ενεκριναν|δεν εγκριθηκε|ενστασ|aporrif|aporrips|den egkrithike|enstas|rejected|refused|denied|turned down|appeal|objection/;
+  const DECISION = /(εγκριθηκε|εγκρισ|αποφαση|πορεια|εξελιξη|τι εγινε|που βρισκεται)\S*( \S+){0,4} αιτησ|αιτησ\S*( \S+){0,5} (εγκρι|αποφαση|πορεια)|(egkri|apofasi|poreia)\S*( \S+){0,4} aitis|(status|decision|approved)\S*( \S+){0,4} application|application( \S+){0,4} (approved|status|decision)/;
   const POOR = /δεν εχ\S+ (να φα|φαγητο|τιποτα να φα|λεφτα|χρηματα|που να μειν)|πειναω|πειναμε|αστεγ|δεν τα βγαζ|den exo (na fao|lefta|xrimata|fagito)|den exw (na faw|lefta|xrimata|fagito)|peinao|asteg|homeless|(no|any) money|nothing to eat|hungry|cannot afford food|can't afford food/;
 
   const CX = {
     el: {
+      rejected: 'Δείτε στην απόφαση τον λόγο και μέχρι πότε μπορείτε να κάνετε ένσταση. Αν έλειπε κάποιο χαρτί, διορθώστε το και κάντε νέα αίτηση. Αν διαφωνείτε, ετοιμάζετε εδώ την ένσταση, έτοιμη για υπογραφή.', decision: 'Μόνο η υπηρεσία ξέρει αν εγκρίθηκε η αίτησή σας. Συνδεθείτε στην επίσημη σελίδα για να δείτε την απόφαση. Εδώ σημειώνετε πότε την υποβάλατε και σας θυμίζουμε να το ελέγξετε.', whichOne: 'Για ποιο επίδομα είναι;', objection: 'Ετοιμάστε ένσταση', noteIt: 'Σημειώστε την αίτησή σας', rejAsk: 'Απορρίφθηκε: {b}', decAsk: 'Εγκρίθηκε η αίτηση; {b}',
       poor: 'Για άμεση βοήθεια με φαγητό ή στέγη, καλέστε το 197, τη γραμμή κοινωνικής βοήθειας, όλο το 24ωρο. Ζητήστε και από τον δήμο σας το Κέντρο Κοινότητας. Για σταθερή βοήθεια κάθε μήνα υπάρχει το Ελάχιστο Εγγυημένο Εισόδημα.', canEee: 'Το δικαιούμαι;',
       again2: 'Θέλετε κάτι άλλο; Πείτε μου την κατάστασή σας ή ρωτήστε με για ένα επίδομα.', hello: 'Γεια σας! Πείτε μου την κατάστασή σας με δικά σας λόγια ή ρωτήστε με για ένα επίδομα.',
       begin: 'Θα σας κάνω λίγες σύντομες ερωτήσεις. Πατήστε μια απάντηση ή γράψτε την. Ό,τι δεν θέλετε να πείτε, το προσπερνάτε.',
@@ -361,6 +364,7 @@
         housing: { rent: 'νοικιάζετε', own: 'δικό σας σπίτι', free: 'φιλοξενείστε' }, marital: { married: 'έγγαμοι', single: 'χωρίς σύζυγο ή σύμφωνο' }, emp: { employee: 'μισθωτός/ή', self: 'ελεύθερος επαγγελματίας', lost: 'χάσατε πρόσφατα τη δουλειά σας', unemp_long: 'άνεργος/η πάνω από 60 ημέρες', retired: 'συνταξιούχος', student: 'φοιτητής/τρια' }, baby: { pregnant: 'περιμένετε παιδί', b0_3: 'γέννηση πριν από έως 3 μήνες', b3_8: 'γέννηση πριν από 3 έως 8 μήνες' }, dis: { kepa67: 'αναπηρία 67% ή πάνω', kepa_lt67: 'αναπηρία κάτω από 67%', none: 'χωρίς αναπηρία' }, resigned: { yes: 'παραιτηθήκατε', no: '' }, pension: { none: 'χωρίς σύνταξη' }, lease: { yes: 'δηλωμένο μισθωτήριο', no: 'χωρίς δηλωμένο μισθωτήριο' }, stu: { yes: 'κάποιος σπουδάζει σε άλλη πόλη' }, cit: { gr: 'Έλληνας/Ελληνίδα', third: 'υπήκοος τρίτης χώρας', prot: 'πρόσφυγας' }, heating: { oil: 'θέρμανση με πετρέλαιο', gas: 'θέρμανση με φυσικό αέριο', lpg: 'θέρμανση με υγραέριο', wood: 'θέρμανση με ξύλα', pellet: 'θέρμανση με πέλετ', electric: 'θέρμανση με ρεύμα' } },
     },
     en: {
+      rejected: 'Find in the decision the reason and the last day for an objection. If a document was missing, correct it and apply again. If you disagree, you can prepare the objection here, ready to sign.', decision: 'Only the agency knows whether your application was approved. Log in on the official page to see the decision. Here you can note when you submitted it, and we remind you to check.', whichOne: 'Which benefit is it?', objection: 'Prepare an objection', noteIt: 'Note your application', rejAsk: 'Rejected: {b}', decAsk: 'Was my application approved? {b}',
       poor: 'For urgent help with food or shelter, call 197, the social help line, day or night. Also ask your municipality for its Community Centre. For steady help every month there is the Guaranteed Minimum Income.', canEee: 'Do I qualify?',
       again2: 'Anything else? Tell me your situation, or ask me about a benefit.', hello: 'Hello! Tell me your situation in your own words, or ask me about a benefit.',
       begin: 'I will ask you a few short questions. Tap an answer or type it. Skip anything you would rather not say.',
@@ -500,6 +504,11 @@
       // "Do I qualify for X?"
       if (/^(ναι|οχι|ok|οκ|nai|oxi|ohi|yes|no|καλα|ωραια|ευχαριστω|thanks?|thank you|efxaristo|euxaristo)[ .!]*$/.test(t0)) return [Object.assign(hello()[0], { p: [c().again2] })];
       if (poor && !isQ) return [{ p: [c().poor], calls: ['197', '1555'], acts: [{ act: 'check', id: 'eee', t: c().canEee }], go: [{ t: c().guide, h: 'apply-eee' }], last: st.last = 'eee' }];
+      if (!keys.length && (REJECTED.test(p0) || DECISION.test(p0))) {
+        const no = REJECTED.test(p0), id = (ids.length === 1 && NAMED.test(t0) ? ids[0] : null) || st.last, b = id && root.Apply && root.Apply.PLAN[id] && !root.Apply.PLAN[id].auto ? D.benefits.find(x => x.id === id) : null, site = b && (D.go[id] || [])[0];
+        if (b) st.last = id;
+        return [{ h: b ? X(b.name) : undefined, p: [no ? c().rejected : c().decision].concat(b ? [] : [c().whichOne]), go: b ? (no ? [{ t: c().objection, h: 'apply-' + id + '-5' }] : (site ? [{ t: X(site.t), u: site.u }] : []).concat({ t: c().noteIt, h: 'apply-' + id + '-4' })) : [{ t: TX[L()].goAll, h: 'benefits' }], ask: b ? undefined : ['a21', 'housing', 'unemployment', 'eee'].map(x => (no ? c().rejAsk : c().decAsk).replace('{b}', X(D.benefits.find(y => y.id === x).name))) }];
+      }
       const many = keys.length > 1;
       if (ids.length === 1 && ((canI && (NAMED.test(t0) || !keys.length) && (!asks || many)) || (many && isQ && asks && E.ORDER.includes(ids[0])))) {
         const id = ids[0]; st.last = id; const got = merge(f), pre = got.length || f.note.unemp ? describe(got, f.note) : [];

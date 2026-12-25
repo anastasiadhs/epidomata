@@ -278,23 +278,24 @@ window.DATA = {
 // Official pages where the person can apply or check (opened in the browser; no passwords pass through this site).
 window.DATA.go = {
   a21: [{ t: { el: 'Αίτηση Α21 (ΗΔΙΚΑ)', en: 'A21 application (IDIKA)' }, u: 'https://www.idika.gr/epidomapaidiou/' }, { t: { el: 'ΟΠΕΚΑ – ηλεκτρονικές υπηρεσίες', en: 'OPEKA – e-services' }, u: 'https://opeka.gov.gr/oikogeneia/epidoma-paidiou-a21/ilektronikes-ypiresies/' }],
-  birth: [{ t: { el: 'Επίδομα γέννησης (oikogeneia.gov.gr)', en: 'Birth allowance (oikogeneia.gov.gr)' }, u: 'https://oikogeneia.gov.gr/programs/epidoma-gennisis/' }],
-  maternity: [{ t: { el: 'e-ΕΦΚΑ – ηλεκτρονικές υπηρεσίες', en: 'e-EFKA – e-services' }, u: 'https://www.efka.gov.gr/el/elektronikes-yperesies' }],
-  protection: [{ t: { el: 'ΔΥΠΑ', en: 'DYPA' }, u: 'https://www.dypa.gov.gr/' }],
+  birth: [{ t: { el: 'Επίδομα γέννησης στο gov.gr', en: 'Birth allowance on gov.gr' }, u: 'https://www.gov.gr/org/opeka/gennese/epidoma-genneses' }, { t: { el: 'Επίδομα γέννησης (oikogeneia.gov.gr)', en: 'Birth allowance (oikogeneia.gov.gr)' }, u: 'https://oikogeneia.gov.gr/programs/epidoma-gennisis/' }],
+  maternity: [{ t: { el: 'Επίδομα μητρότητας στο gov.gr', en: 'Maternity allowance on gov.gr' }, u: 'https://www.gov.gr/org/efka/gennese/epidoma-metrotetas' }, { t: { el: 'e-ΕΦΚΑ – ηλεκτρονικές υπηρεσίες', en: 'e-EFKA – e-services' }, u: 'https://www.efka.gov.gr/el/elektronikes-yperesies' }],
+  protection: [{ t: { el: 'Ειδική άδεια μητρότητας στο gov.gr', en: 'Special maternity leave on gov.gr' }, u: 'https://www.gov.gr/org/dypa/apozemioseis-kai-parokhes/eidike-adeia-prostasias-metrotetas' }, { t: { el: 'ΔΥΠΑ', en: 'DYPA' }, u: 'https://www.dypa.gov.gr/' }],
   housing: [{ t: { el: 'Επίδομα στέγασης στο gov.gr', en: 'Housing allowance on gov.gr' }, u: 'https://www.gov.gr/org/opeka/epidomata/epidoma-stegases' }],
   rent: [{ t: { el: 'myAADE (έλεγχος πληρωμής)', en: 'myAADE (check your payment)' }, u: 'https://www.aade.gr/' }],
   heating: [{ t: { el: 'ΑΑΔΕ – myΘέρμανση', en: 'AADE – myHeating' }, u: 'https://www.aade.gr/epidoma-thermansis-mythermansi' }],
-  eee: [{ t: { el: 'ΟΠΕΚΑ – Ελάχιστο Εγγυημένο Εισόδημα', en: 'OPEKA – Guaranteed Minimum Income' }, u: 'https://opeka.gov.gr/elachisto-engyimeno-eisodima/' }],
+  eee: [{ t: { el: 'Ελάχιστο Εγγυημένο Εισόδημα στο gov.gr', en: 'Guaranteed Minimum Income on gov.gr' }, u: 'https://www.gov.gr/org/opeka/epidomata/elakhisto-egguemeno-eisodema' }, { t: { el: 'ΟΠΕΚΑ – Ελάχιστο Εγγυημένο Εισόδημα', en: 'OPEKA – Guaranteed Minimum Income' }, u: 'https://opeka.gov.gr/elachisto-engyimeno-eisodima/' }],
   unemployment: [{ t: { el: 'ΔΥΠΑ – επίδομα ανεργίας', en: 'DYPA – unemployment benefit' }, u: 'https://www.dypa.gov.gr/anergia-kai-paroxes-asfalishs-misthwtwn' }],
   kot: [{ t: { el: 'ΗΔΙΚΑ – ΚΟΤ', en: 'IDIKA – Social Home Tariff' }, u: 'https://www.idika.gr/kot/' }],
   elderly: [{ t: { el: 'ΟΠΕΚΑ', en: 'OPEKA' }, u: 'https://opeka.gov.gr/' }],
   disability: [{ t: { el: 'Εθνική Πύλη Αναπηρίας', en: 'National Disability Portal' }, u: 'https://epan.gov.gr/' }, { t: { el: 'ΟΠΕΚΑ', en: 'OPEKA' }, u: 'https://opeka.gov.gr/' }],
-  student: [{ t: { el: 'Φοιτητικό στεγαστικό (mitos.gov.gr)', en: 'Student housing (mitos.gov.gr)' }, u: 'https://mitos.gov.gr/index.php/ΔΔ:Στεγαστικό_επίδομα_σε_φοιτητές' }]
+  student: [{ t: { el: 'Πλατφόρμα φοιτητικού στεγαστικού', en: 'Student housing platform' }, u: 'https://stegastiko.minedu.gov.gr/' }, { t: { el: 'Φοιτητικό στεγαστικό (mitos.gov.gr)', en: 'Student housing (mitos.gov.gr)' }, u: 'https://mitos.gov.gr/index.php/ΔΔ:Στεγαστικό_επίδομα_σε_φοιτητές' }]
 };
 
 // Address of the Android installer. Set after the first build, e.g.
 // https://github.com/YOUR-NAME/YOUR-REPO/releases/latest/download/epidomata.apk
-window.DATA.apk = { url: 'https://github.com/anastasiadhs/epidomata/releases/latest/download/epidomata.apk' };
+// v = the app's versionCode (app/build.gradle.kts); older apps are told to update.
+window.DATA.apk = { url: 'https://github.com/anastasiadhs/epidomata/releases/latest/download/epidomata.apk', v: 2 };
 
 // Benefits shown in the list only (not part of the questionnaire).
 window.DATA.benefits.push(
@@ -480,7 +481,7 @@ Object.assign(window.DATA.status, {
 });
 Object.assign(window.DATA.go, {
   ltu: [{ t: { el: 'Αίτηση στο gov.gr', en: 'Apply on gov.gr' }, u: 'https://www.gov.gr/org/dypa/anergia/epidoma-makrokhronion-anergon' }],
-  selfaid: [{ t: { el: 'Όροι και αίτηση (ΜΙΤΟΣ)', en: 'Terms and application (MITOS)' }, u: 'https://mitos.gov.gr/index.php/%CE%94%CE%94:%CE%92%CE%BF%CE%AE%CE%B8%CE%B7%CE%BC%CE%B1_%CE%B1%CE%BD%CE%B5%CF%81%CE%B3%CE%AF%CE%B1%CF%82_%CE%B1%CF%85%CF%84%CE%BF%CF%84%CE%B5%CE%BB%CF%8E%CF%82_%CE%BA%CE%B1%CE%B9_%CE%B1%CE%BD%CE%B5%CE%BE%CE%B1%CF%81%CF%84%CE%AE%CF%84%CF%89%CF%82_%CE%B1%CF%80%CE%B1%CF%83%CF%87%CE%BF%CE%BB%CE%BF%CF%8D%CE%BC%CE%B5%CE%BD%CF%89%CE%BD' }],
+  selfaid: [{ t: { el: 'Βοήθημα ανεργίας επαγγελματιών στο gov.gr', en: 'Unemployment aid for the self-employed on gov.gr' }, u: 'https://www.gov.gr/org/dypa/anergia/boethema-anergias-autotelos-kai-anexartetos-apaskholoumenon' }, { t: { el: 'Όροι και αίτηση (ΜΙΤΟΣ)', en: 'Terms and application (MITOS)' }, u: 'https://mitos.gov.gr/index.php/%CE%94%CE%94:%CE%92%CE%BF%CE%AE%CE%B8%CE%B7%CE%BC%CE%B1_%CE%B1%CE%BD%CE%B5%CF%81%CE%B3%CE%AF%CE%B1%CF%82_%CE%B1%CF%85%CF%84%CE%BF%CF%84%CE%B5%CE%BB%CF%8E%CF%82_%CE%BA%CE%B1%CE%B9_%CE%B1%CE%BD%CE%B5%CE%BE%CE%B1%CF%81%CF%84%CE%AE%CF%84%CF%89%CF%82_%CE%B1%CF%80%CE%B1%CF%83%CF%87%CE%BF%CE%BB%CE%BF%CF%8D%CE%BC%CE%B5%CE%BD%CF%89%CE%BD' }],
   parental: [{ t: { el: 'Αίτηση στο gov.gr', en: 'Apply on gov.gr' }, u: 'https://www.gov.gr/org/dypa/apozemioseis-kai-parokhes/epidoma-gonikes-adeias' }],
   sickness: [{ t: { el: 'Αίτηση στο gov.gr', en: 'Apply on gov.gr' }, u: 'https://www.gov.gr/org/efka/apozemioseis-kai-parokhes/epidoma-astheneias-eephka' }],
   funeral: [{ t: { el: 'Αίτηση στο gov.gr', en: 'Apply on gov.gr' }, u: 'https://www.gov.gr/org/efka/apoleia/plerome-exodon-kedeias' }],

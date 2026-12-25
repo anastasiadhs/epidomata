@@ -1,9 +1,9 @@
 /* Public site only: works offline, and an open page stays current. */
 try{if("serviceWorker" in navigator&&!window.AndroidBridge&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
-// Keep an open page current: when a newer version is online, or the day changes, reload (never during the questions, on the results or while filling in an application).
+// Keep an open page current: when a newer version is online, or the day changes, reload (never during the questions, on the results or while someone's details for an application are on the page).
 (function () {
   var tag = document.querySelector('script[src*="app.js?v="]'), day = new Date().toDateString(), last = 0;
-  function idle() { return !/search|results|apply/.test(document.body.dataset.page) && !document.querySelector('.asst.open'); }
+  function idle() { return !/search|results|apply/.test(document.body.dataset.page) && !document.querySelector('.asst.open') && !(window.epidBusy && window.epidBusy()); }
   // Inside the Android app, go through the first address: the app opens any other one in the browser.
   function fresh() { if (window.AndroidBridge && !/github\.io$/.test(location.host)) location.href = 'https://anastasiadhs.github.io/epidomata/?r=' + Date.now(); else location.reload(); }
   function check() {
