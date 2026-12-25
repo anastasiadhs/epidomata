@@ -16,6 +16,7 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
+      - run: for f in web/*.js; do node --check "$f"; done
       - run: for t in engine blanks assistant talk notify apply; do node tests/$t.js > /tmp/t.txt || { cat /tmp/t.txt; exit 1; }; done
       - run: node tools/calendar.js && node tools/pages.js
       # Tie the page to its own scripts, so a browser never mixes a new page with old cached code.
