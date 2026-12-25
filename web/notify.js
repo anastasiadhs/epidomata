@@ -40,6 +40,9 @@
   };
   const text = (it, lang) => { const t = TX[lang]; return t[it.kind] && (it.kind === 'check' || it.kind === 'renew') ? t[it.kind] : it.kind === 'added' ? t.added : it.kind === 'open' ? (it.expected ? t.openX : t.open) : it.n === 0 ? t.d0 : it.n === 1 ? t.d1 : t.dn.replace('{n}', it.n); };
 
+  // Where a tap on a reminder leads. Same as in FeedWorker.java.
+  const place = it => (it.kind === 'check' ? `apply-${it.id}-4` : (it.kind === 'added' ? 'benefit-' : 'apply-') + it.id);
+
   async function read() { const c = await caches.open(BOX), r = await c.match(KEY); return r ? r.json() : {}; }
   async function write(p) { const c = await caches.open(BOX); await c.put(KEY, new Response(JSON.stringify(p), { headers: { 'content-type': 'application/json' } })); }
 
@@ -50,11 +53,11 @@
     const lang = p.lang === 'en' ? 'en' : 'el', seen = p.seen || [];
     const today = iso(new Date()), mine = follow(p.follow, today).map(x => Object.assign(x, { title: (feed.benefits.find(b => b.id === x.id) || {}).name })).filter(x => x.title);
     const due = mine.concat(board(feed, p.picks, today, 5)).filter(x => !seen.includes(x.mark));
-    for (const x of due) await reg.showNotification(x.title[lang], { body: text(x, lang), tag: x.mark, icon: 'icon-192.png', lang });
+    for (const x of due) await reg.showNotification(x.title[lang], { body: text(x, lang), tag: x.mark, icon: 'icon-192.png', lang, data: '#' + place(x) });
     if (due.length) { const q = await read(); await write(Object.assign(q, { seen: seen.concat(due.map(x => x.mark)).slice(-200) })); }
     return due.length;
   }
-  const api = { board, follow, text, read, write, run, iso, BOX };
+  const api = { board, follow, text, place, read, write, run, iso, BOX };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Notify = api;
 })(typeof self !== 'undefined' ? self : globalThis);

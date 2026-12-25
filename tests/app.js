@@ -36,7 +36,5 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   const kept = adb(`shell "run-as ${PKG} sh -c 'cat shared_prefs/*.xml; ls -R cache files app_webview 2>/dev/null'"`); ok(!/05035401230|012345670|Παπαδοπούλου/.test(kept), 'nothing personal in the app’s storage');
   // The noted application reaches the app, which will remind about the renewal.
   await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-act="adone"]'); await p.click('[data-act="adone"]'); await wait(800); const state = adb(`shell "run-as ${PKG} cat shared_prefs/notif.xml"`); ok(/follow/.test(state) && /check/.test(state) && /housing/.test(state), 'the app knows when to ask about the decision');
-  // The reminder itself: move the phone 40 days ahead and let the daily check run.
-  adb('shell cmd appops set ' + PKG + ' SCHEDULE_EXACT_ALARM allow || true');
   await d.close(); console.log(bad ? bad + ' FAILED' : 'app ok'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message); try { execSync('adb exec-out screencap -p > out/failure.png'); } catch (x) { /* no picture */ } process.exit(1); });

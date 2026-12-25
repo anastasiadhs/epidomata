@@ -30,7 +30,15 @@ public class MainActivity extends Activity {
     private static final String LIVE_HOST = "anastasiadhs.github.io";
     private static final String LIVE = "https://" + LIVE_HOST + "/epidomata/";
     private static final String BUNDLED = "https://" + HOST + "/assets/index.html";
+    /** Extra of a reminder: the part of the page to open, for example "apply-rent". */
+    static final String GO = "go";
     private WebView web;
+
+    /** "#apply-rent", or nothing. Only letters, digits and dashes are accepted: other apps can start this screen too. */
+    private static String place(Intent i) {
+        String g = i == null ? null : i.getStringExtra(GO);
+        return g != null && g.matches("[a-z0-9-]{1,40}") ? "#" + g : "";
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,7 +83,7 @@ public class MainActivity extends Activity {
             }
 
             private void fallback(WebView view, WebResourceRequest request) {
-                if (request.isForMainFrame() && !HOST.equals(request.getUrl().getHost())) view.loadUrl(BUNDLED);
+                if (request.isForMainFrame() && !HOST.equals(request.getUrl().getHost())) view.loadUrl(BUNDLED + place(getIntent()));
             }
 
             @Override
@@ -96,7 +104,7 @@ public class MainActivity extends Activity {
             web.restoreState(savedInstanceState);
         } else {
             // Test builds can open the pages inside the app file, to try changes that are not online yet.
-            web.loadUrl(BuildConfig.DEBUG && getIntent().getBooleanExtra("bundled", false) ? BUNDLED : LIVE);
+            web.loadUrl((BuildConfig.DEBUG && getIntent().getBooleanExtra("bundled", false) ? BUNDLED : LIVE) + place(getIntent()));
         }
     }
 
@@ -109,6 +117,10 @@ public class MainActivity extends Activity {
 
     /** Called from the page (app.js) so reminders cover only the benefits that fit this person. */
     private class Bridge {
+        /** Lets the page say when a newer version is out (DATA.apk.v in web/data.js). */
+        @JavascriptInterface
+        public int version() { return BuildConfig.VERSION_CODE; }
+
         /** Opens an official page inside the app, with buttons that copy the visitor's details. */
         @JavascriptInterface
         public void official(final String url, final String json) {
@@ -135,6 +147,15 @@ public class MainActivity extends Activity {
                 sp.edit().putString("state", st.toString()).apply();
             } catch (Exception ignored) { }
         }
+    }
+
+    /** A reminder was tapped while the app is open: only the part after # changes, so nothing typed is lost. */
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        String p = place(i);
+        if (!p.isEmpty()) web.evaluateJavascript("location.hash='" + p.substring(1) + "'", null);
     }
 
     @Override

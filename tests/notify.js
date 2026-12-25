@@ -12,3 +12,8 @@ console.log('Notification tests passed.');
 { const N = require('../web/notify.js'), f = (kind, day, today) => (N.follow([{ id: 'housing', kind, day }], today)[0] || {}).mark || null, eq = (a, b) => { if (a !== b) { console.log('✗ follow', a, b); process.exitCode = 1; } };
   eq(f('check', '2027-01-25', '2027-01-24'), null); eq(f('check', '2027-01-25', '2027-01-25'), 'check|0|housing|2027-01-25'); eq(f('check', '2027-01-25', '2027-02-20'), 'check|0|housing|2027-01-25'); eq(f('check', '2027-01-25', '2027-02-24'), 'check|1|housing|2027-01-25'); eq(f('check', '2027-01-25', '2027-06-25'), null);
   eq(f('renew', '2027-06-25', '2027-06-10'), null); eq(f('renew', '2027-06-25', '2027-06-12'), 'renew|early|housing|2027-06-25'); eq(f('renew', '2027-06-25', '2027-06-26'), 'renew|now|housing|2027-06-25'); eq(f('renew', '2027-06-25', '2027-07-20'), null); }
+// A tap on a reminder leads to the benefit it is about; the app uses the same addresses.
+{ const N = require('../web/notify.js'), src = require('fs').readFileSync(require('path').join(__dirname, '../app/src/main/java/gr/epidomata/guide/FeedWorker.java'), 'utf8'), id = 'rent';
+  const want = { deadline: 'apply-rent', open: 'apply-rent', renew: 'apply-rent', check: 'apply-rent-4', added: 'benefit-rent' };
+  for (const [kind, to] of Object.entries(want)) if (N.place({ kind, id }) !== to) { console.log('✗ place', kind, N.place({ kind, id })); process.exitCode = 1; }
+  for (const x of ['new Notice("benefit-" + id, key, en ? "New benefit: "', '("closed".equals(n.kind) ? "benefit-" : "apply-") + e.benefit', 'new Notice("apply-" + id + "-4", key, ', 'new Notice("apply-" + id, key, ']) if (!src.includes(x)) { console.log('✗ the app opens another place:', x); process.exitCode = 1; } }

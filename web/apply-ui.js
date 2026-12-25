@@ -54,7 +54,7 @@
     noT: { el: 'Η αίτηση απορρίφθηκε', en: 'The application was rejected' }, noL: { el: ['Βρείτε στην απόφαση τον λόγο και μέχρι πότε μπορείτε να κάνετε ένσταση.', 'Αν έλειπε κάποιο χαρτί ή έγινε λάθος, διορθώστε το και κάντε νέα αίτηση.', 'Αν διαφωνείτε, ετοιμάστε ένσταση και καταθέστε την πριν λήξει η προθεσμία.'], en: ['Find in the decision the reason and the last day for an objection.', 'If a document was missing or there was a mistake, correct it and apply again.', 'If you disagree, prepare an objection and file it before the deadline.'] }, noH: { el: 'Για δύσκολες περιπτώσεις ρωτήστε το Κέντρο Κοινότητας, ένα ΚΕΠ ή δικηγόρο.', en: 'For difficult cases ask the Community Centre, a KEP or a lawyer.' },
     objBtn: { el: 'Ετοιμάστε ένσταση', en: 'Prepare an objection' }, newBtn: { el: 'Νέα αίτηση', en: 'Apply again' }, objT: { el: 'Ένσταση', en: 'Objection' }, objLead: { el: 'Γράψτε τα στοιχεία της απόφασης και γιατί διαφωνείτε. Το έγγραφο βγαίνει έτοιμο για υπογραφή. Καταθέστε το στην υπηρεσία που έβγαλε την απόφαση, με τον τρόπο που γράφει η απόφαση, και κρατήστε αριθμό πρωτοκόλλου.', en: 'Write the details of the decision and why you disagree. The paper comes out ready to sign. File it with the office that made the decision, in the way the decision says, and keep the reference number.' }, objDec: { el: 'Η απόφαση', en: 'The decision' }, objWhy: { el: 'Γιατί διαφωνείτε', en: 'Why you disagree' }, objWhyP: { el: 'Γράψτε στα ελληνικά, απλά και σύντομα. Πείτε τι λέει η απόφαση, τι ισχύει στην πραγματικότητα και με ποιο χαρτί φαίνεται.', en: 'Write in Greek, simply and briefly. Say what the decision states, what is actually true and which paper shows it.' }, objDocs: { el: 'Χαρτιά που επισυνάπτετε, ένα σε κάθε γραμμή', en: 'Papers you attach, one on each line' },
     oldPdf: { el: 'Αυτή η έκδοση της εφαρμογής δεν αποθηκεύει έγγραφα. Ανοίξτε τον οδηγό στον browser του κινητού σας.', en: 'This version of the app cannot save papers. Open the guide in your phone’s browser.' },
-    oldApp: { el: 'Για να ανοίγουν οι αιτήσεις και τα έγγραφα μέσα στην εφαρμογή, χρειάζεστε τη νέα έκδοση. Απεγκαταστήστε την παλιά και κατεβάστε τη νέα.', en: 'To open applications and papers inside the app you need the new version. Uninstall the old one and download the new one.' }, oldBtn: { el: 'Κατεβάστε τη νέα έκδοση', en: 'Download the new version' },
+    oldApp: { el: 'Για να ανοίγουν οι αιτήσεις και τα έγγραφα μέσα στην εφαρμογή, χρειάζεστε τη νέα έκδοση. Κατεβάστε την, απεγκαταστήστε την παλιά και μετά ανοίξτε το αρχείο που κατέβηκε.', en: 'To open applications and papers inside the app you need the new version. Download it, uninstall the old app, then open the downloaded file.' }, newT: { el: 'Νέα έκδοση της εφαρμογής', en: 'New version of the app' }, newApp: { el: 'Κατεβάστε την και ανοίξτε το αρχείο. Δεν χρειάζεται να απεγκαταστήσετε την παλιά.', en: 'Download it and open the file. You don’t need to uninstall the old one.' }, oldBtn: { el: 'Κατεβάστε τη νέα έκδοση', en: 'Download the new version' },
     acct: { el: 'Επικοινώνησε με τον λογιστή σου για το συγκεκριμένο επίδομα.', en: 'Contact your accountant about this specific benefit.' }, acctPre: { el: 'Αν κάπου κολλήσετε:', en: 'If you get stuck:' },
     yes: { el: 'Ναι', en: 'Yes' }, no: { el: 'Όχι', en: 'No' }, quizH: { el: 'Θα σας ρωτήσουν και αυτά', en: 'They will also ask you this' },
     mine: { el: 'Οι αιτήσεις μου', en: 'My applications' },
@@ -101,8 +101,11 @@
         ${by('auto').length ? `<h3 class="sec">${esc(t('auto'))}</h3><p class="hint wide">${esc(t('autoLead'))}</p><ul class="checks">${by('auto').map(y => `<li class="c-true"><span class="ic" aria-hidden="true">✓</span><span>${esc(X(y.x.l))}</span></li>`).join('')}</ul>` : ''}
         <p class="gohint">${esc(t('more'))} ${p.src ? `<a href="${esc(p.src)}" target="_blank" rel="noopener noreferrer">${esc(t(p.full ? 'srcFull' : 'srcPart'))}</a>.` : ''}</p>`;
     }
-    // Shown only once the new app file is out (DATA.apk.v is its version code).
-    function old() { return native() && !can('official') && root.DATA.apk.v >= 3 ? `<div class="warnbox"><p>${esc(t('oldApp'))}</p><div class="gobtns"><a class="btn sm" href="${esc(h.apk)}">${esc(t('oldBtn'))}</a></div></div>` : ''; }
+    // Version code of the installed app. 1.3 and later say it themselves, 1.2 is the first that opens official pages, older ones have another signature.
+    const appV = () => (!native() ? 0 : can('version') ? Number(native().version()) : can('official') ? 3 : 2), newBtn = () => `<div class="gobtns"><a class="btn sm" href="${esc(h.apk)}">${esc(t('oldBtn'))}</a></div>`;
+    // Shown only once the newer file is out (DATA.apk.v is its version code): old() where the old app falls short, update() on the home page.
+    function old() { return appV() === 2 && root.DATA.apk.v > 2 ? `<div class="warnbox"><p>${esc(t('oldApp'))}</p>${newBtn()}</div>` : ''; }
+    function update() { const v = appV(); return v && v < root.DATA.apk.v ? `<h2>${esc(t('newT'))}</h2><p>${esc(t(v === 2 ? 'oldApp' : 'newApp'))}</p>${newBtn()}` : ''; }
     function auto(p, be) {
       const links = (root.DATA.go[S.apply] || []).map(l => `<button type="button" class="btn" data-official="${esc(l.u)}">${esc(X(l.t))} ↗</button>`).join('');
       return `<div class="card"><h2>${esc(t('autoTitle'))}</h2><p>${esc(t('autoP'))}</p><ul class="needs">${p.need.map((x, i) => needItem(x, i, ticks().includes(i))).join('')}</ul><p>${esc(X(be.timing))}</p>${links ? `<div class="gobtns">${links}</div>` : ''}</div>`;
@@ -288,7 +291,7 @@
     function clear() { const keep = {}; if (S.page === 'apply' && plan() && plan().ask) A.groups(S.apply, ctx()).filter(g => g.rows).forEach(g => { keep[g.key] = [{}]; }); V = Object.assign({ rep: {}, host: {}, obj: {} }, keep); quiz = []; ydText = {}; $('#printroot').innerHTML = ''; }
     const hash = i => 'apply-' + S.apply + (i ? '-' + (i + 1) : '');
     window.addEventListener('afterprint', () => { document.body.classList.remove('printing'); $('#printroot').innerHTML = ''; });
-    return { render, onInput, onChange, onClick, official, hash, mine, follow, doneOn, busy: filled, t, copyText, out };
+    return { render, onInput, onChange, onClick, official, hash, mine, follow, update, doneOn, busy: filled, t, copyText, out };
   }
   root.ApplyUI = { create, U };
 })(window);

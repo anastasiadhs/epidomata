@@ -7,8 +7,8 @@ android {
         applicationId = "gr.epidomata.guide"
         minSdk = 26
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
     // The key lives outside the repository, see .github/workflows/publish.yml.
     val store = System.getenv("APP_KEYSTORE")
