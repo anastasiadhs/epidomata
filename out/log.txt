@@ -1,0 +1,15 @@
+chrome versionName=124.0.6367.219 | webview versionName=124.0.6367.219
+ok   the page sees the new app
+address https://appassets.androidplatform.net/assets/index.html
+ok   PDF saved: Στοιχεία αίτησης - Επίδομα στέγασης.pdf
+ok   print screen
+ok   send screen
+ok   official page in a browser tab: topResumedActivity=ActivityRecord{f70dc8a u0 com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity t8}
+ok   inside the app’s own task
+ok   the copy button answers after 371 ms
+ok   back leads to the app
+ok   the copy button copied the right value: 05035401230
+ok   nothing personal in the app’s storage
+ok   the app knows when to ask about the decision
+ok   the copy button answers every time, ms: 233, 107, 128, 62, 60, 100
+app ok
