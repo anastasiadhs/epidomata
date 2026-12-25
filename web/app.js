@@ -11,6 +11,7 @@
     navBen: { el: 'Επιδόματα', en: 'Benefits' },
     navSearch: { el: 'Αναζήτηση επιδομάτων', en: 'Find benefits' },
     navAbout: { el: 'Σχετικά με εμάς', en: 'About us' },
+    navInst: { el: 'Κατεβάστε την εφαρμογή', en: 'Get the app' }, instLead: { el: 'Δωρεάν. Διαλέξτε τη συσκευή σας και ακολουθήστε τα βήματα.', en: 'Free. Choose your device and follow the steps.' },
     searchTitle: { el: 'Βρείτε τα επιδόματα που σας ταιριάζουν', en: 'Find the benefits that fit you' },
     heroTitle: { el: 'Ποια επιδόματα δικαιούστε;', en: 'Which benefits are you entitled to?' },
     heroLead: { el: 'Απαντήστε σε λίγες απλές ερωτήσεις και δείτε σε περίπου 4 λεπτά ποια από τα {n} επιδόματα που είναι ανοιχτά σήμερα σας ταιριάζουν. Μετά ετοιμάζετε την αίτηση εδώ, μόνοι σας. Η αναζήτηση είναι ανώνυμη και δεν κρατάμε τις απαντήσεις σας.', en: 'Answer a few simple questions and see in about 4 minutes which of the {n} benefits open today fit you. Then you prepare the application here, by yourself. The search is anonymous and we do not keep your answers.' },
@@ -20,8 +21,9 @@
     tellP: { el: 'Γράψτε ό,τι θέλετε: παιδιά, ενοίκιο, εισόδημα, δουλειά. Ο βοηθός ρωτά μόνο όσα λείπουν.', en: 'Write anything you like: children, rent, income, work. The assistant asks only for what is missing.' },
     tellB: { el: 'Δείτε τι σας ταιριάζει', en: 'See what fits you' },
     changesT: { el: 'Τελευταίες αλλαγές', en: 'Latest changes' }, lastCheck: { el: 'Τελευταίος έλεγχος των στοιχείων:', en: 'Information last checked:' },
-    otherDev: { el: 'Για άλλη συσκευή', en: 'For another device' }, size: { el: 'Μέγεθος γραμμάτων', en: 'Text size' },
+    size: { el: 'Μέγεθος γραμμάτων', en: 'Text size' },
     findL: { el: 'Αναζήτηση επιδόματος', en: 'Search for a benefit' }, findPh: { el: 'Ψάξτε, π.χ. ενοίκιο, παιδί, ρεύμα', en: 'Search, for example rent, child, electricity' }, catAll: { el: 'Όλα', en: 'All' },
+    qOpen: { el: 'Αναζήτηση', en: 'Search' }, qPh: { el: 'Π.χ. ενοίκιο, παιδί, ρεύμα', en: 'e.g. rent, child, electricity' }, qAll: { el: 'Δείτε όλα τα αποτελέσματα', en: 'See all results' },
     findNo: { el: 'Δεν βρέθηκε επίδομα με αυτή τη λέξη.', en: 'No benefit matches that word.' }, findAsk: { el: 'Ρωτήστε τον βοηθό', en: 'Ask the assistant' }, findClear: { el: 'Δείτε όλα', en: 'Show all' },
     details: { el: 'Λεπτομέρειες και κριτήρια', en: 'Details and criteria' }, printRes: { el: 'Εκτύπωση', en: 'Print' }, myList: { el: 'Τα επιδόματά μου', en: 'My benefits' }, toCheck: { el: 'Χρειάζονται έλεγχο', en: 'Need checking' }, needH: { el: 'Θα χρειαστείτε:', en: 'You will need:' },
     res0: { el: 'Δεν βρέθηκε ανοιχτό επίδομα που να σας ταιριάζει σίγουρα', en: 'No open benefit surely fits you' }, res1: { el: 'Σας ταιριάζει 1 επίδομα', en: '1 benefit fits you' }, resN: { el: 'Σας ταιριάζουν {n} επιδόματα', en: '{n} benefits fit you' },
@@ -97,22 +99,6 @@
     applyBtn: { el: 'Ξεκινήστε την αίτηση', en: 'Start the application' }, applyDone: { el: 'Η αίτησή μου', en: 'My application' }, applyAuto: { el: 'Τι να ελέγξετε', en: 'What to check' },
     acctLine: { el: 'Επικοινώνησε με τον λογιστή σου για το συγκεκριμένο επίδομα.', en: 'Contact your accountant about this specific benefit.' },
     starTip: { el: 'Όπου βλέπετε *, πατήστε το για μια απλή εξήγηση.', en: 'Wherever you see *, tap it for a plain explanation.' },
-    apkTitle: { el: 'Εγκατάσταση σε κινητό και υπολογιστή', en: 'Install on your phone or computer' },
-    apkLead: { el: 'Δωρεάν. Μετά ορίστε από το καμπανάκι για ποια επιδόματα θέλετε ειδοποίηση.', en: 'Free. Then use the bell to choose which benefits you want to hear about.' },
-    apkBtn: { el: 'Κατεβάστε το APK', en: 'Download the APK' },
-    andTitle: { el: 'Android', en: 'Android' },
-    apkSteps: { el: ['Πατήστε «Κατεβάστε το APK» από το κινητό σας.', 'Ανοίξτε το αρχείο όταν κατέβει.', 'Αν το Android ρωτήσει, επιτρέψτε την εγκατάσταση από αυτή την πηγή και ύστερα πατήστε «Εγκατάσταση».'], en: ['Tap “Download the APK” on your phone.', 'Open the file when it has downloaded.', 'If Android asks, allow installing from this source, then tap “Install”.'] },
-    apkOld: { el: 'Στην εφαρμογή η επίσημη αίτηση ανοίγει μέσα της, με κουμπιά που αντιγράφουν τα στοιχεία σας. Αν την είχατε εγκαταστήσει έως 25/12/2026, απεγκαταστήστε πρώτα την παλιά.', en: 'In the app, the official application opens inside it, with buttons that copy your details. If you installed it by 25 Dec 2026, uninstall the old one first.' },
-    iosTitle: { el: 'iPhone και iPad', en: 'iPhone and iPad' },
-    iosSteps: { el: ['Ανοίξτε αυτή τη σελίδα στο Safari.', 'Πατήστε το κουμπί Κοινοποίηση (το τετράγωνο με το βέλος).', 'Διαλέξτε «Προσθήκη στην αρχική οθόνη».'], en: ['Open this page in Safari.', 'Tap the Share button (the square with an arrow).', 'Choose “Add to Home Screen”.'] },
-    iosNote: { el: 'Δεν είναι εφαρμογή του App Store. Για υπενθυμίσεις στο iPhone, πατήστε το καμπανάκι και βάλτε το ημερολόγιο.', en: 'It is not an App Store app. For reminders on iPhone, tap the bell and add the calendar.' },
-    winTitle: { el: 'Windows', en: 'Windows' },
-    winSteps: { el: ['Ανοίξτε αυτή τη σελίδα στον υπολογιστή, με Microsoft Edge ή Google Chrome.', 'Πατήστε το εικονίδιο εγκατάστασης δεξιά στη γραμμή διευθύνσεων. Αν δεν το βλέπετε, ανοίξτε το μενού του browser και βρείτε την «Εγκατάσταση» της σελίδας ως εφαρμογής.', 'Πατήστε «Εγκατάσταση». Ο οδηγός μπαίνει στο μενού Έναρξη σαν κανονικό πρόγραμμα.'], en: ['Open this page on your computer with Microsoft Edge or Google Chrome.', 'Click the install icon at the right of the address bar. If you do not see it, open the browser menu and look for “Install” this page as an app.', 'Click “Install”. The guide appears in the Start menu like any other program.'] },
-    winBtn: { el: 'Εγκατάσταση στα Windows', en: 'Install on Windows' },
-    winAsk: { el: 'Στο παράθυρο που ανοίγει πατήστε «Εγκατάσταση».', en: 'In the window that opens, press “Install”.' },
-    pcBtn: { el: 'Εγκατάσταση σε αυτή τη συσκευή', en: 'Install on this device' },
-    winNote: { el: 'Ενημερώνεται αυτόματα κάθε μέρα.', en: 'It updates itself every day.' },
-    winDone: { el: 'Ο οδηγός είναι εγκατεστημένος σε αυτή τη συσκευή.', en: 'The guide is installed on this device.' },
     alertsTitle: { el: 'Ειδοποιήσεις', en: 'Notifications' },
     alertsLead: { el: 'Δείτε τι λήγει και τι ανοίγει, και βάλτε υπενθύμιση στη συσκευή σας.', en: 'See what is closing and what is opening, and set a reminder on your device.' },
     bellNone: { el: 'Ειδοποιήσεις', en: 'Notifications' },
@@ -198,7 +184,7 @@
     $$('[data-i]').forEach(n => { n.textContent = T(n.getAttribute('data-i')); });
     $('#verified').textContent = window.DATA.verified[S.lang];
     $('#stopbtn').setAttribute('aria-label', T('stopMove'));
-    $('#sizebtn').setAttribute('aria-label', T('size')); $('#find').placeholder = T('findPh'); $('#asstx').setAttribute('aria-label', T('close')); $('#asstin').placeholder = T('asstPh'); $('#asstin').setAttribute('aria-label', T('asstPh'));
+    $('#sizebtn').setAttribute('aria-label', T('size')); $('#find').placeholder = T('findPh'); $('#qin').placeholder = T('qPh'); $('#qin').setAttribute('aria-label', T('findL')); $('#findbtn').setAttribute('aria-label', T('qOpen')); $('#qx').setAttribute('aria-label', T('close')); $('#asstx').setAttribute('aria-label', T('close')); $('#asstin').placeholder = T('asstPh'); $('#asstin').setAttribute('aria-label', T('asstPh'));
     renderBell(); if ($('#listlink')) $('#listlink').href = (S.lang === 'en' ? 'en/' : '') + 'epidoma/';
     $$('.langbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
   }
@@ -227,7 +213,53 @@
   // Finds a benefit from Greek, Greeklish or English words, with or without accents.
   const canon = window.Assistant.canon, hay = {};
   const words = b => hay[b.id] || (hay[b.id] = canon([b.name.el, b.name.en, b.sum.el, b.sum.en, b.body, (window.DATA.words[b.id] || []).join(' ').replace(/\./g, ' ')].map(x => (typeof x === 'string' ? x : x.el)).join(' ')).split(' '));
-  function matches(b) { const q = canon(S.find).split(' ').filter(Boolean); return (!S.cat || b.cat === S.cat) && q.every(w => words(b).some(x => x.startsWith(w) || (w.length > 4 && w.startsWith(x) && x.length > 4))); }
+  const terms = q => canon(q).split(' ').filter(Boolean);
+  const found = (list, q) => q.every(w => list.some(x => x.startsWith(w) || (w.length > 4 && w.startsWith(x) && x.length > 4)));
+  function matches(b) { return (!S.cat || b.cat === S.cat) && found(words(b), terms(S.find)); }
+
+  // ---------- Search from the top bar ----------
+  // A magnifying glass that opens into a box, on every page. Names that match come first, then open ones.
+  function searchOpen(on, refocus) {
+    const bar = $('#qbar'), btn = $('#findbtn');
+    if (on === bar.classList.contains('open')) return;
+    if (on) {
+      setFold($('#menu'), false); $('#menubtn').setAttribute('aria-expanded', 'false'); fixMenu();
+      // Place the box over the icon, so that it grows out of it. On wide screens it ends where the icon ends.
+      const box = $('.top .wrap').getBoundingClientRect(), b = btn.getBoundingClientRect();
+      bar.style.top = (b.top - box.top) + 'px';
+      bar.style.right = window.innerWidth >= 700 ? (box.right - b.right) + 'px' : '';
+      bar.style.setProperty('--from', Math.max(0, bar.getBoundingClientRect().right - b.right) + 'px');
+      void bar.offsetWidth;
+    }
+    bar.classList.toggle('open', on); bar.inert = !on; btn.setAttribute('aria-expanded', String(on));
+    const i = $('#qin');
+    if (on) { i.value = ''; renderSearch(); i.focus({ preventScroll: true }); }
+    else { $('#qres').hidden = true; if (refocus) btn.focus({ preventScroll: true }); }
+  }
+  function searchHits(text) {
+    const q = terms(text);
+    if (!q.length) return [];
+    const rank = x => (found(canon(x.b.name.el + ' ' + x.b.name.en).split(' '), q) ? 0 : 2) + (x.st.g === 'open' ? 0 : 1);
+    return current().filter(x => found(words(x.b), q)).map((x, n) => [rank(x), n, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(a => a[2]);
+  }
+  function renderSearch() {
+    const out = $('#qres'), text = $('#qin').value, hits = searchHits(text), bar = $('#qbar');
+    out.hidden = !terms(text).length;
+    if (out.hidden) { out.innerHTML = ''; return; }
+    out.style.top = (bar.offsetTop + bar.offsetHeight + 8) + 'px'; out.style.right = bar.style.right;
+    out.innerHTML = hits.length
+      ? `<ul>${hits.slice(0, 7).map(x => `<li><a href="#benefit-${x.b.id}" data-hit="${x.b.id}"><strong>${esc(X(x.b.name))}</strong><span class="${x.st.g === 'open' ? 'on' : 'later'}">${esc(x.st[S.lang])}</span></a></li>`).join('')}</ul>${hits.length > 7 ? `<button type="button" class="btn sm ghost" data-act="qall">${esc(T('qAll'))} (${hits.length})</button>` : ''}`
+      : `<p>${esc(T('findNo'))}</p><button type="button" class="btn sm" data-act="qask">${esc(T('findAsk'))}</button> <a class="btn sm ghost" href="#benefits" data-act="qnone">${esc(T('seeAll'))}</a>`;
+  }
+  function searchClick(e) {
+    if (!$('#qbar').classList.contains('open') || e.target.closest('#findbtn, #qbar')) return;
+    const t = e.target.closest('[data-hit], [data-act="qall"], [data-act="qask"], [data-act="qnone"]'), text = $('#qin').value.trim();
+    if (!t) { if (!e.target.closest('#qres')) searchOpen(false); return; }
+    e.preventDefault(); searchOpen(false);
+    if (t.dataset.hit) nav('benefit-' + t.dataset.hit);
+    else if (t.dataset.act === 'qask') { openAsst(true); askIt(text); }
+    else { S.find = t.dataset.act === 'qall' ? text : ''; S.cat = ''; nav('benefits'); }
+  }
   function renderBenefits() {
     const items = current().filter(x => matches(x.b));
     const group = (g, title) => {
@@ -245,10 +277,10 @@
   const isIos = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), isPhone = isAndroid || isIos;
   const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let install = null; // the browser's own install offer (Chrome, Edge)
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; if (S.page === 'home') renderApk(); });
-  window.addEventListener('appinstalled', () => { install = null; if (S.page === 'home') renderApk(); });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; if (S.page === 'install') renderInstall(); });
+  window.addEventListener('appinstalled', () => { install = null; if (S.page === 'install') renderInstall(); });
   // The page moves into its own window once it is installed.
-  { const own = window.matchMedia('(display-mode: standalone)'); if (own.addEventListener) own.addEventListener('change', () => { if (S.page === 'home') renderApk(); }); }
+  { const own = window.matchMedia('(display-mode: standalone)'); if (own.addEventListener) own.addEventListener('change', () => { if (S.page === 'install') renderInstall(); }); }
   const N = window.Notify, ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* kept for this visit only */ } } };
   let picks = ls.get('epid_picks') || [], read = ls.get('epid_read') || [], feed = null, pushState = null;
   // Until feed.json has loaded, the dates in data.js are used.
@@ -311,7 +343,7 @@
   function waysHTML() {
     if (window.AndroidBridge) return way(T('wApp'), [T('wAppText')], '', true);
     let h = '';
-    if (isAndroid) h += way(T('wAnd'), [T('wAndText')], `<a class="btn sm" href="${esc(window.DATA.apk.url)}" rel="noopener noreferrer">${esc(T('apkBtn'))} ↓</a>`);
+    if (isAndroid) h += way(T('wAnd'), [T('wAndText')], `<a class="btn sm" href="#install">${esc(T('navInst'))}</a>`);
     if (pushState) h += way(T('wPush'), [pushState.on ? T(pushState.bg ? 'wPushBg' : 'wPushFg') : T('wPushText'), ...(pushState.blocked ? [T('wPushNo')] : [])], `<button type="button" class="btn sm${pushState.on ? ' ghost' : ''}" id="btnPush">${esc(T(pushState.on ? 'wOff' : 'wOn'))}</button>`, pushState.on);
     if (!isAndroid) h += way(T('wCal'), [T(isIos ? 'wCalIos' : 'wCalPc')], calLinks());
     return h;
@@ -383,17 +415,15 @@
     if (on) { if (!$('#asstlog').children.length) bot.hello().forEach(say); (isPhone ? $('#asstx') : $('#asstin')).focus({ preventScroll: true }); } else $('#asstbtn').focus({ preventScroll: true });
   }
 
+  // The button on the home page and the page it opens. See install.js.
+  const foreign = isIos ? !/Version\/\S+ .*Safari\//.test(UA) : isAndroid && /; wv\)|FBAN|FBAV|Instagram|Line\//.test(UA); // inside another app, or another browser on an iPhone
+  if (window.AndroidBridge) document.body.classList.add('inapp');
+  const inst = window.Install.create({ S, esc, $, fold: foldHTML, device: isIos ? 'ios' : isAndroid ? 'android' : 'pc', win: isWin, inApp: foreign, offer: () => !!install, installed: standalone, native: () => !!window.AndroidBridge, update: () => apply.update(), apk: window.DATA.apk.url, site: window.DATA.site, copy: x => apply.copyText(x) });
   function renderApk() {
-    const box = $('#apkcard'); if (!box) return;
-    if (window.AndroidBridge) { box.innerHTML = apply.update(); box.hidden = !box.innerHTML; return; }
-    const url = window.DATA.apk && window.DATA.apk.url;
-    const android = url ? `<div class="platform"><h3>${esc(T('andTitle'))}</h3><ol class="plain">${UI.apkSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="gobtns"><a class="btn" href="${esc(url)}" rel="noopener noreferrer">${esc(T('apkBtn'))} ↓</a></div><p class="gohint">${esc(T('apkOld'))}</p></div>` : '';
-    const ios = `<div class="platform"><h3>${esc(T('iosTitle'))}</h3><ol class="plain">${UI.iosSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="gohint">${esc(T('iosNote'))}</p></div>`;
-    const win = `<div class="platform"><h3>${esc(T('winTitle'))}</h3>${standalone() ? `<p>${esc(T('winDone'))}</p>` : install ? `<div class="gobtns"><button type="button" class="btn" id="btnInstall">${esc(T(isWin ? 'winBtn' : 'pcBtn'))}</button></div><p>${esc(T('winAsk'))}</p>` : `<ol class="plain">${UI.winSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`}<p class="gohint">${esc(T('winNote'))}</p></div>`;
-    box.hidden = false;
-    const mine = isAndroid ? android : isIos ? ios : win, rest = [win, android, ios].filter(x => x !== mine).join(''), open = !!S.open.others;
-    box.innerHTML = `<h2>${esc(T('apkTitle'))}</h2><p>${esc(T('apkLead'))}</p>${mine}<div class="others"><button type="button" class="grp-head" data-act="fold" aria-expanded="${open}" aria-controls="fold_others"><h3>${esc(T('otherDev'))}</h3><span class="chev" aria-hidden="true"></span></button>${foldHTML('fold_others', open, `<div class="platforms">${rest}</div>`)}</div>`;
+    // Inside the Android app there is nothing to get, only a newer version from time to time.
+    const box = $('#apkcard'), inApp = !!window.AndroidBridge; box.innerHTML = inApp ? apply.update() : inst.card(); box.hidden = !box.innerHTML; box.classList.toggle('get', !inApp);
   }
+  function renderInstall() { inst.render($('#installbody')); }
 
   // ---------- Wizard ----------
   function unitLabel(u) { return u === 'eur' ? '€' : u === 'years' ? T('unit_years') : u === 'days' ? T('unit_days') : ''; }
@@ -448,6 +478,7 @@
   function onInput(e) {
     const t = e.target;
     if (S.page === 'apply' && t.closest('#view-apply')) { if (e.type === 'input') apply.onInput(e); else apply.onChange(e); return; }
+    if (t.name === 'dev') { if (e.type === 'change') inst.choose(t.value); return; }
     if (t.id === 'find') { if (e.type === 'input') { S.find = t.value; renderBenefits(); } return; }
     if (t.id === 'mc_m' || t.id === 'mc_k') { const m = parseFloat($('#mc_m').value); if (m >= 0) { S.a.income = String(Math.round(m * +$('#mc_k').value)); $('#f_income').value = S.a.income; $('#f_income_e').hidden = true; save(); } return; }
     if (!t.name || t.name.indexOf('f_') !== 0) return;
@@ -475,8 +506,8 @@
   // ---------- Pages ----------
   // Each page has its own #name, so the browser's and the phone's back buttons work too.
   const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PAGES = ['home', 'benefits', 'search', 'results', 'apply', 'alerts', 'about', 'legal'];
-  const TITLE = { benefits: 'navBen', search: 'navSearch', results: 'resTitle', alerts: 'alertsTitle', about: 'navAbout', legal: 'legalTitle' };
+  const PAGES = ['home', 'benefits', 'search', 'results', 'apply', 'alerts', 'about', 'legal', 'install'];
+  const TITLE = { benefits: 'navBen', search: 'navSearch', results: 'resTitle', alerts: 'alertsTitle', about: 'navAbout', legal: 'legalTitle', install: 'navInst' };
   let trail = [], replacing = false;
   const stepHash = i => (i ? 'search-' + (i + 1) : 'search');
 
@@ -509,9 +540,11 @@
     replacing = false;
     const samePage = was && S.page === r.page && (r.page === 'search' || (r.page === 'apply' && S.apply === r.id && !window.Apply.PLAN[r.id].auto));
     if (samePage && r.step < (r.page === 'apply' ? S.astep : S.step)) dir = 'b';
+    if (r.page === 'install' && S.page !== 'install') inst.reset();
     S.page = r.page; if (r.page === 'apply') { S.apply = r.id; S.astep = r.step; } else S.step = r.step;
     document.body.dataset.page = r.page;
     setFold($('#menu'), false); $('#menubtn').setAttribute('aria-expanded', 'false'); fixMenu();
+    searchOpen(false);
     PAGES.forEach(n => { $('#view-' + n).hidden = n !== r.page; });
     $$('.nav a').forEach(a => { if (a.dataset.p === ({ results: 'search', apply: 'benefits' }[r.page] || r.page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (r.page === 'alerts') $('#bell').setAttribute('aria-current', 'page'); else $('#bell').removeAttribute('aria-current');
@@ -526,7 +559,6 @@
       if (row) { const b = $('.row-head', row); if (b.getAttribute('aria-expanded') !== 'true') b.click(); setTimeout(() => row.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }), 120); }
     }
     if (S.field && r.page === 'search') { const w = $(`[data-k="${S.field}"]`); S.field = null; if (w) setTimeout(() => { const c = $('input,select', w); w.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); if (c) c.focus({ preventScroll: true }); }, 80); }
-    if (S.focus === 'install' && r.page === 'home') { S.focus = null; setTimeout(() => $('#apkcard').scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }), 120); }
     save();
   }
   function setTitle() { document.title = (S.page === 'apply' ? $('#applytitle').textContent + ' – ' : TITLE[S.page] ? T(TITLE[S.page]) + ' – ' : '') + T('brand'); }
@@ -543,6 +575,7 @@
     if (S.page === 'alerts') renderAlerts();
     if (S.page === 'about') renderAbout();
     if (S.page === 'legal') renderLegal();
+    if (S.page === 'install') renderInstall();
     setTitle();
   }
 
@@ -720,6 +753,7 @@
     if (t.dataset.act === 'findask') { openAsst(true); askIt(S.find); return; }
     if (t.dataset.act === 'findclear') { S.find = ''; S.cat = ''; renderBenefits(); return; }
     if (t.dataset.cat !== undefined) { S.cat = t.dataset.cat; renderBenefits(); $(`[data-cat="${S.cat}"]`).focus({ preventScroll: true }); return; }
+    if (t.dataset.act === 'icopy') { inst.onClick(e); return; }
     if (t.dataset.act === 'share') { shareIt(t); return; }
     if (t.dataset.act === 'fold') { S.open[t.getAttribute('aria-controls').slice(5)] = toggle(t); return; }
     switch (t.id) {
@@ -735,7 +769,7 @@
       case 'btnFollow': picks = following(); savePicks(); nav('alerts'); break;
       case 'btnClear': picks = []; savePicks(); renderAlerts(); break;
       case 'btnPush': turnPush(!pushState.on).catch(() => {}); break;
-      case 'btnInstall': { const p = install; install = null; p.prompt(); p.userChoice.then(() => renderApk(), () => renderApk()); break; }
+      case 'btnInstall': { const p = install; install = null; p.prompt(); p.userChoice.then(renderInstall, renderInstall); break; }
       case 'asstbtn': openAsst(true); break;
       case 'asstx': openAsst(false); break;
       default: break;
@@ -760,7 +794,12 @@
     document.addEventListener('input', onInput);
     document.addEventListener('change', onInput);
     document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.pick) { setPick(t.dataset.pick, t.checked); refreshAlerts(); } });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') openAsst(false); });
+    document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#qbar').classList.contains('open')) { e.preventDefault(); searchOpen(false, true); } else openAsst(false); });
+    document.addEventListener('click', searchClick);
+    $('#findbtn').addEventListener('click', () => searchOpen(true));
+    $('#qx').addEventListener('click', () => searchOpen(false, true));
+    $('#qin').addEventListener('input', renderSearch);
+    $('#qbar').addEventListener('submit', e => { e.preventDefault(); const a = $('#qres [data-hit]'); if (a) a.click(); });
     // On the home page the box and the floating button do the same thing: show one at a time.
     if ('IntersectionObserver' in window) new IntersectionObserver(e => document.body.classList.toggle('telling', e[e.length - 1].isIntersecting), { threshold: .15 }).observe($('#tell'));
     $('#tell').addEventListener('submit', e => { e.preventDefault(); const i = $('#tellin'), q = i.value.trim(); openAsst(true); if (q) { i.value = ''; askIt(q); } });

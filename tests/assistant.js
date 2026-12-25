@@ -14,6 +14,6 @@ A.start('en').forEach(q => assert.ok(!/did not understand/.test(ask(q, null, 'en
 // Greeklish and everyday phrasing
 [['epidoma paidiou kritiria','a21'],['ti xartia thelei to epidoma stegashs','housing'],['epidoma gennhshs','birth'],['foititiko stegastiko','student'],['posa lefta einai to epidoma thermansis','heating'],['eimai anergos ti pairno','unemployment'],['epistrofi enoikiou','rent'],['pension november','pension'],['έκτακτο συνταξιούχων','pension'],['ανάπηρος κεπα','disability'],['δώρο δημοσίων υπαλλήλων','public']].forEach(([q,w])=>id(q,w));
 assert.ok(ask('nea epidomata').ul); assert.ok(/ημέρ|έως/.test(ask('pote lhgei to epidoma paidiou').p.join(' '))); assert.ok(ask('ποια είναι τα κριτήρια για επίδομα στέγασης').ul.length > 2);
-assert.ok(ask('πώς το κατεβάζω στα windows').go[0].focus === 'install'); assert.ok(ask('δεν αντέχω άλλο').calls); assert.ok(!ask('δεν αντέχω άλλο με τα χαρτιά για το επίδομα στέγασης').calls);
+assert.ok(ask('πώς το κατεβάζω στα windows').go[0].h === 'install'); assert.ok(ask('δεν αντέχω άλλο').calls); assert.ok(!ask('δεν αντέχω άλλο με τα χαρτιά για το επίδομα στέγασης').calls);
 id('έχασα τη δουλειά μου', 'unemployment');
 console.log('Assistant tests passed.');

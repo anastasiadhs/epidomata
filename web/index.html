@@ -24,6 +24,9 @@
   <div class="tri" aria-hidden="true"></div>
   <div class="wrap">
     <a class="brand" href="#home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square"><path d="M3 20V4h18v12H9v-5h6"/></svg></span><b data-i="brand">Οδηγός επιδομάτων</b></a>
+    <button type="button" class="findbtn" id="findbtn" aria-expanded="false" aria-controls="qbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <form class="qbar" id="qbar" role="search" novalidate inert><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="qin" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80"><button type="button" class="qx" id="qx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+    <div class="qres" id="qres" aria-live="polite" hidden></div>
     <a class="bell" id="bell" href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l2 2.500H4zM10 21.500h4"/></svg><span class="badge" id="badge" hidden></span></a>
     <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="mlabel" data-i="menu">Μενού</span></button>
     <div class="menu fold" id="menu"><div class="in">
@@ -33,6 +36,7 @@
         <a href="#search" data-p="search" data-i="navSearch">Αναζήτηση επιδομάτων</a>
         <a href="#about" data-p="about" data-i="navAbout">Σχετικά με εμάς</a>
         <a href="#legal" data-p="legal" data-i="legalTitle">Όροι χρήσης και απόρρητο</a>
+        <a class="getapp" href="#install" data-p="install" data-i="navInst">Κατεβάστε την εφαρμογή</a>
       </nav>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" class="langbtn" data-lang="el" aria-pressed="true">EL</button>
@@ -69,7 +73,7 @@
     <div class="wrap body">
       <div id="mine"></div>
       <div class="two"><section class="soonest" id="soonest"></section><section id="changes"></section></div>
-      <section class="now apk" id="apkcard" hidden></section>
+      <section class="now" id="apkcard" hidden></section>
     </div>
   </section>
 
@@ -162,13 +166,21 @@
     </div></div>
     <div class="wrap body"><div class="method" id="legalbody"></div></div>
   </section>
+
+  <section class="view" id="view-install" hidden>
+    <div class="pagebar p-install"><div class="wrap">
+      <button type="button" class="backbtn" data-act="back" data-i="back">Πίσω</button>
+      <h1 tabindex="-1" data-i="navInst"></h1><p data-i="instLead"></p>
+    </div></div>
+    <div class="wrap body" id="installbody"></div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p><span data-i="footer"></span><span id="verified"></span></p>
     <p data-i="help"></p>
-    <p><a href="#about" data-i="navAbout"></a> &nbsp; <a href="#legal" data-i="legalTitle"></a><!--public--> &nbsp; <a href="epidoma/" id="listlink" data-i="listLink">Κατάλογος επιδομάτων</a><!--/public--></p>
+    <p><a href="#about" data-i="navAbout"></a> &nbsp; <a href="#legal" data-i="legalTitle"></a> &nbsp; <a class="getapp" href="#install" data-i="navInst"></a><!--public--> &nbsp; <a href="epidoma/" id="listlink" data-i="listLink">Κατάλογος επιδομάτων</a><!--/public--></p>
   </div>
 </footer>
 
@@ -189,6 +201,7 @@
 <script src="notify.js"></script>
 <script src="assistant.js"></script>
 <script src="apply-ui.js"></script>
+<script src="install.js"></script>
 <script src="app.js"></script>
 <script src="live.js"></script>
 </body>

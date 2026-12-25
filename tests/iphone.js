@@ -7,7 +7,7 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=
 let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) bad++; };
 // Notes everything that goes wrong inside the page, also what its own security policy blocks.
 const WATCH = `window.__bad=[];addEventListener('error',e=>__bad.push('error '+(e.message||(e.target&&(e.target.src||e.target.href)))),true);addEventListener('unhandledrejection',e=>__bad.push('promise '+e.reason));document.addEventListener('securitypolicyviolation',e=>__bad.push('policy '+e.violatedDirective+' '+e.blockedURI));`;
-const PAGES = ['home', 'benefits', 'benefit-housing', 'search', 'search-2', 'my-results', 'alerts', 'about', 'legal', 'apply-housing', 'apply-housing-2', 'apply-housing-3', 'apply-housing-4', 'apply-housing-5', 'apply-elderly-2', 'apply-elderly-3', 'apply-rent'];
+const PAGES = ['home', 'benefits', 'benefit-housing', 'search', 'search-2', 'my-results', 'alerts', 'about', 'legal', 'install', 'apply-housing', 'apply-housing-2', 'apply-housing-3', 'apply-housing-4', 'apply-housing-5', 'apply-elderly-2', 'apply-elderly-3', 'apply-rent'];
 const VALS = { last: 'Παπαδοπούλου', first: 'Μαρία', afm: '012345670', amka: '05035401230', iban: 'GR1601101250000000012300695', mobile: '6912345678', supply: '123456789' };
 const WIDE = "Math.max(0,document.documentElement.scrollWidth-innerWidth)";
 

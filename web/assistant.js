@@ -64,7 +64,7 @@
       who: 'Είμαι ένας αυτόματος βοηθός. Απαντώ μόνο από τις πληροφορίες αυτού του οδηγού και δουλεύω στη συσκευή σας. Δεν είμαι άνθρωπος ούτε δημόσια υπηρεσία και μπορεί να κάνω λάθος.',
       fill: 'Ναι, τα έγγραφα τα συμπληρώνετε εδώ: βλέπετε τι θα χρειαστείτε, γράφετε τα στοιχεία σας και βγαίνει έτοιμο PDF. Μένουν μόνο στη συσκευή σας. Η υποβολή γίνεται στη σελίδα ή στο γραφείο του φορέα. Διαλέξτε ένα επίδομα και πατήστε «Ξεκινήστε την αίτηση».', goFill: 'Συμπλήρωση εγγράφων',
       privacy: 'Η αναζήτηση είναι ανώνυμη. Οι απαντήσεις σας και όσα γράφετε εδώ μένουν στη συσκευή σας και δεν τα κρατάμε.',
-      install: 'Ο οδηγός εγκαθίσταται δωρεάν σε Windows, Android και iPhone. Τα βήματα είναι στην αρχική σελίδα.',
+      install: 'Ο οδηγός εγκαθίσταται δωρεάν σε Windows, Android και iPhone. Διαλέγετε τη συσκευή σας και βλέπετε τα βήματα.',
       phone: 'Για επιδόματα του ΟΠΕΚΑ καλέστε στο 1555. Βοήθεια δίνουν και τα Κέντρα Κοινότητας του δήμου σας.',
       contact: 'Για λάθη ή προτάσεις, στείλτε email. Μη στέλνετε προσωπικά δεδομένα.',
       notify: 'Στη σελίδα «Ειδοποιήσεις» διαλέγετε τα επιδόματα που σας ενδιαφέρουν και βλέπετε πότε λήγουν ή ανοίγουν. Από εκεί βάζετε και υπενθύμιση στο κινητό σας.',
@@ -85,7 +85,7 @@
       who: 'I am an automatic assistant. I answer only from the information in this guide and work on your device. I am not a person or a public service, and I can make mistakes.',
       fill: 'Yes, you fill in the papers here: see what you need, write your details and get a finished PDF. They stay only on your device. You submit on the agency’s page or at its office. Choose a benefit and press “Start the application”.', goFill: 'Fill in the papers',
       privacy: 'The search is anonymous. Your answers and what you write here stay on your device, and we do not keep them.',
-      install: 'You can install the guide free on Windows, Android and iPhone. The steps are on the home page.',
+      install: 'You can install the guide free on Windows, Android and iPhone. Choose your device and follow the steps.',
       phone: 'For OPEKA benefits, call 1555. Community Centres in your municipality also help.',
       contact: 'For mistakes or suggestions, send an email. Do not send personal data.',
       notify: 'On the “Notifications” page you choose the benefits you care about and see when they close or open. From there you can also add a reminder to your phone.',
@@ -121,7 +121,7 @@
     const want = ['amount', 'docs', 'crit', 'when', 'apply'].find(has);
     if (!ids.length) {
       if (has('who')) return { p: [t.who], ask: t.start };
-      if (has('install')) return { p: [t.install], go: [{ t: t.goInstall, h: 'home', focus: 'install' }] };
+      if (has('install')) return { p: [t.install], go: [{ t: t.goInstall, h: 'install' }] };
       if (has('notify')) return { p: [t.notify], go: [{ t: t.goAlerts, h: 'alerts' }] };
       if (has('fill')) return { p: [t.fill], go: [all] };
       if (has('privacy')) return { p: [t.privacy], go: [{ t: t.goLegal, h: 'legal' }] };
