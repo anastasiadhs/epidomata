@@ -25,6 +25,12 @@ final class Rules {
         }
     }
 
+    /** For an application that must be repeated on `day`: "early" in the two weeks before, "now" from the day itself, null otherwise. */
+    static String renewal(LocalDate day, LocalDate today) {
+        long until = ChronoUnit.DAYS.between(today, day);
+        return until > 14 || until < -14 ? null : until > 0 ? "early" : "now";
+    }
+
     /** eligible == null means "no answers yet": remind about everything. */
     static List<Note> due(List<Event> events, Set<String> eligible, Set<String> seen, LocalDate today) {
         List<Note> out = new ArrayList<>();

@@ -560,7 +560,7 @@
   function syncBridge(clear) {
     try {
       if (!window.AndroidBridge) return;
-      const m = { lang: S.lang };
+      const m = { lang: S.lang, renew: apply.mine().reduce((o, x) => (x.next ? Object.assign(o, { [x.id]: x.next }) : o), {}) };
       if (picks.length) m.eligible = picks;
       else if (S.page === 'results') m.eligible = following();
       else if (clear || S.page === 'alerts') m.eligible = null; // no choice: tell them about everything
@@ -595,7 +595,7 @@
 
   // ---------- Applications ----------
   const ver = (/\?v=\w+/.exec((document.currentScript || {}).src || '') || [''])[0];
-  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, apk: window.DATA.apk.url, onDone: () => {} });
+  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, apk: window.DATA.apk.url, onDone: () => syncBridge() });
 
   function summaryText() {
     const { results } = Engine.evaluate(S.a);

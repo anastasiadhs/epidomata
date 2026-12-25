@@ -1,0 +1,38 @@
+// The Android app on an emulator: official pages inside the app, copy buttons, saving, printing and sending papers. See .github/workflows/app-check.yml
+const { _android } = require('playwright'), { execSync } = require('child_process');
+const PKG = 'gr.epidomata.guide', adb = c => execSync('adb ' + c).toString().trim(), wait = ms => new Promise(r => setTimeout(r, ms));
+let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) bad++; };
+(async () => {
+  adb('install -r app/build/outputs/apk/debug/app-debug.apk');
+  adb(`shell "echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"`); adb('shell am set-debug-app --persistent com.android.chrome');
+  adb(`shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
+  console.log('chrome', adb('shell dumpsys package com.android.chrome | grep versionName | head -1'), '| webview', adb('shell dumpsys package com.google.android.webview | grep versionName | head -1'));
+  const [d] = await _android.devices(); d.setDefaultTimeout(60000);
+  const shot = async n => { await d.screenshot({ path: `out/${n}.png` }); };
+  adb(`shell am start -W ${PKG}/.MainActivity`); const wv = await d.webView({ pkg: PKG }), p = await wv.page();
+  await p.waitForSelector('#applybody', { state: 'attached' }); await wait(2500); await shot('1-home');
+  ok(await p.evaluate(() => typeof AndroidBridge.official === 'function' && typeof AndroidBridge.paper === 'function'), 'the page sees the new app');
+  console.log('address', await p.evaluate(() => location.href));
+  await p.evaluate(() => { location.hash = 'apply-housing-2'; }); await p.waitForSelector('[data-v="afm"]');
+  const vals = { last: 'Παπαδοπούλου', first: 'Μαρία', afm: '012345670', amka: '05035401230', iban: 'GR1601101250000000012300695', mobile: '6912345678', supply: '123456789' };
+  for (const [k, v] of Object.entries(vals)) await p.fill(`[data-v="${k}"]`, v);
+  await shot('2-details');
+  await p.evaluate(() => { location.hash = 'apply-housing-3'; }); await p.waitForSelector('.paper'); await wait(800);
+  await p.click('[data-act="apdf"]'); await wait(2500); await shot('3-saved'); ok(/\.pdf/.test(adb('shell ls /sdcard/Download')), 'PDF saved: ' + adb('shell ls /sdcard/Download'));
+  await p.click('[data-act="aprint"]'); await wait(6000); await shot('4-print'); ok(/PrintActivity|printspooler/i.test(adb('shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -2')), 'print screen'); await d.input.press('Back'); await wait(1500);
+  await p.click('[data-act="ashare"]'); await wait(3500); await shot('5-share'); ok(/Chooser|Resolver|intentresolver/i.test(adb('shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -2')), 'send screen'); await d.input.press('Back'); await wait(1500);
+  await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-official]'); await wait(600); await shot('6-submit');
+  await p.click('[data-official]'); await wait(12000); await shot('7-official');
+  const top = adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1'); ok(/chrome/i.test(top), 'official page in a browser tab: ' + top.trim()); ok(new RegExp(PKG).test(adb('shell dumpsys activity activities | grep -A3 "Task{" | head -8')), 'inside the app’s own task');
+  await d.tap({ text: 'ΑΜΚΑ' }).catch(async () => { await d.tap({ res: PKG + ':id/c1' }); }); await wait(900); await shot('8-copied');
+  await d.input.press('Back'); await wait(2500); await shot('9-back');
+  ok(new RegExp(PKG + '/.MainActivity').test(adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1')), 'back leads to the app');
+  // What the button copied: paste it into a field of the page.
+  await p.evaluate(() => { location.hash = 'apply-birth-2'; }); await p.waitForSelector('[data-v="email"]'); await p.fill('[data-v="email"]', ''); await p.tap('[data-v="email"]').catch(() => p.click('[data-v="email"]')); await wait(500); adb('shell input keyevent 279'); await wait(800);
+  const pasted = await p.inputValue('[data-v="email"]'); ok(pasted === vals.amka, 'the copy button copied the right value: ' + pasted);
+  // Nothing personal is kept by the app.
+  const kept = adb(`shell "run-as ${PKG} sh -c 'cat shared_prefs/*.xml; ls -R cache files app_webview 2>/dev/null'"`); ok(!/05035401230|012345670|Παπαδοπούλου/.test(kept), 'nothing personal in the app’s storage');
+  // The noted application reaches the app, which will remind about the renewal.
+  await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-act="adone"]'); await p.click('[data-act="adone"]'); await wait(800); console.log('state', adb(`shell "run-as ${PKG} cat shared_prefs/notif.xml"`).slice(0, 700));
+  await d.close(); console.log(bad ? bad + ' FAILED' : 'app ok'); process.exit(bad ? 1 : 0);
+})().catch(e => { console.log('FAIL', e.message); try { execSync('adb exec-out screencap -p > out/failure.png'); } catch (x) { /* no picture */ } process.exit(1); });

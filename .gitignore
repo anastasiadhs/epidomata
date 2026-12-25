@@ -3,3 +3,5 @@ build/
 app/build/
 local.properties
 web/cal/
+app/src/main/assets/
+__pycache__/

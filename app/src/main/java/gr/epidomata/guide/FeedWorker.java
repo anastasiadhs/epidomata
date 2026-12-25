@@ -86,10 +86,12 @@ public class FeedWorker extends Worker {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String lang = "el";
         Set<String> eligible = null;
+        JSONObject renew = null;
         String state = sp.getString("state", null);
         if (state != null) {
             JSONObject st = new JSONObject(state);
             lang = "en".equals(st.optString("lang")) ? "en" : "el";
+            renew = st.optJSONObject("renew");
             JSONArray el = st.optJSONArray("eligible");
             if (el != null) {
                 eligible = new HashSet<>();
@@ -104,9 +106,11 @@ public class FeedWorker extends Worker {
         // Benefits that are new to this device
         JSONArray bs = feed.getJSONArray("benefits");
         Set<String> core = new HashSet<>();
+        java.util.Map<String, String> names = new java.util.HashMap<>();
         for (int i = 0; i < bs.length(); i++) {
             JSONObject b = bs.getJSONObject(i);
             String id = b.getString("id");
+            names.put(id, b.getJSONObject("name").getString(lang));
             if (b.optBoolean("core")) core.add(id);
             String key = "added|" + id;
             if (seen.contains(key)) continue;
@@ -150,12 +154,24 @@ public class FeedWorker extends Worker {
             notices.add(new Notice(n.mark[0], title, text, n.mark));
         }
 
+        // Applications the visitor noted as submitted and that must be repeated: two weeks ahead, and on the day.
+        if (renew != null) for (java.util.Iterator<String> it = renew.keys(); it.hasNext(); ) {
+            String id = it.next(), day = renew.getString(id);
+            String step = Rules.renewal(LocalDate.parse(day), LocalDate.now());
+            String key = "renew|" + step + "|" + id + "|" + day;
+            if (step == null || !names.containsKey(id) || seen.contains(key)) continue;
+            notices.add(new Notice(key, (en ? "Apply again: " : "Νέα αίτηση: ") + names.get(id),
+                    en ? "The approval ends around " + nice(day) + ". Open the app to apply again." : "Η έγκριση τελειώνει περίπου στις " + nice(day) + ". Ανοίξτε την εφαρμογή για να κάνετε νέα αίτηση."));
+        }
+
         for (Notice n : notices) {
             show(c, n);
             for (String m : n.mark) seen.add(m);
         }
         sp.edit().putStringSet("seen", seen).putBoolean("init", true).apply();
     }
+
+    private static String nice(String iso) { return iso.substring(8) + "/" + iso.substring(5, 7) + "/" + iso.substring(0, 4); }
 
     private static final class Notice {
         final String title, text;
