@@ -1,0 +1,152 @@
+{
+ "updated": "2026-12-25",
+ "benefits": [
+  {
+   "id": "a21",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα παιδιού (Α21)",
+    "en": "Child benefit (A21)"
+   }
+  },
+  {
+   "id": "birth",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα γέννησης",
+    "en": "Birth allowance"
+   }
+  },
+  {
+   "id": "maternity",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα μητρότητας",
+    "en": "Maternity allowance"
+   }
+  },
+  {
+   "id": "protection",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Ειδική παροχή προστασίας μητρότητας",
+    "en": "Special maternity protection benefit"
+   }
+  },
+  {
+   "id": "housing",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα στέγασης",
+    "en": "Housing allowance"
+   }
+  },
+  {
+   "id": "rent",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επιστροφή ενοικίου",
+    "en": "Rent refund"
+   }
+  },
+  {
+   "id": "heating",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα θέρμανσης 2026–27",
+    "en": "Heating allowance 2026–27"
+   }
+  },
+  {
+   "id": "eee",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Ελάχιστο Εγγυημένο Εισόδημα (ΕΕΕ)",
+    "en": "Guaranteed Minimum Income (EEE)"
+   }
+  },
+  {
+   "id": "unemployment",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα ανεργίας",
+    "en": "Unemployment benefit"
+   }
+  },
+  {
+   "id": "kot",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Κοινωνικό Οικιακό Τιμολόγιο (ΚΟΤ)",
+    "en": "Social Home Tariff (KOT)"
+   }
+  },
+  {
+   "id": "elderly",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επίδομα ανασφάλιστων υπερηλίκων",
+    "en": "Uninsured elderly allowance"
+   }
+  },
+  {
+   "id": "disability",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Επιδόματα αναπηρίας ΟΠΕΚΑ",
+    "en": "OPEKA disability benefits"
+   }
+  },
+  {
+   "id": "student",
+   "core": true,
+   "added": "2026-12-25",
+   "name": {
+    "el": "Φοιτητικό στεγαστικό επίδομα",
+    "en": "Student housing allowance"
+   }
+  }
+ ],
+ "events": [
+  {
+   "benefit": "a21",
+   "type": "deadline",
+   "date": "2027-01-15",
+   "title": {
+    "el": "Επίδομα παιδιού Α21: η πλατφόρμα κλείνει 15/1/2027",
+    "en": "A21 child benefit: applications close on 15 Jan 2027"
+   }
+  },
+  {
+   "benefit": "heating",
+   "type": "deadline",
+   "date": "2027-04-29",
+   "title": {
+    "el": "Επίδομα θέρμανσης: τελευταία μέρα για τιμολόγια καυσίμου",
+    "en": "Heating allowance: last day to enter fuel invoices"
+   }
+  },
+  {
+   "benefit": "student",
+   "type": "opens",
+   "date": "2027-06-01",
+   "expected": true,
+   "title": {
+    "el": "Φοιτητικό στεγαστικό επίδομα: ανοίγουν οι αιτήσεις",
+    "en": "Student housing allowance: applications open"
+   }
+  }
+ ]
+}

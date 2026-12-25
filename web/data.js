@@ -1,0 +1,295 @@
+/* Benefit descriptions (Greek and English) with official sources.
+ * Facts checked against OPEKA, AADE, DYPA, e-EFKA, gov.gr pages and press reports on 21–25 Dec 2026.
+ * kind: 'official' = a public-authority page, 'press' = news report of a decision or law.
+ */
+window.DATA = {
+  verified: { el: '25 Δεκεμβρίου 2026', en: '25 December 2026' },
+  cats: {
+    family: { el: 'Οικογένεια', en: 'Family' },
+    housing: { el: 'Στέγαση & ενέργεια', en: 'Housing & energy' },
+    income: { el: 'Εισόδημα & εργασία', en: 'Income & work' },
+    care: { el: 'Υγεία & ηλικία', en: 'Health & age' },
+    study: { el: 'Φοιτητές', en: 'Students' },
+  },
+  benefits: [
+    {
+      id: 'a21', cat: 'family', body: 'ΟΠΕΚΑ',
+      name: { el: 'Επίδομα παιδιού (Α21)', en: 'Child benefit (A21)' },
+      sum: { el: 'Μηνιαία ενίσχυση για κάθε εξαρτώμενο τέκνο, ανάλογα με το ισοδύναμο εισόδημα της οικογένειας.', en: 'Monthly support for each dependent child, scaled to the family’s equivalised income.' },
+      amount: { el: '1ο και 2ο παιδί: 70 / 42 / 28 € τον μήνα. Από το 3ο παιδί: 140 / 84 / 56 € (κατηγορία εισοδήματος Α / Β / Γ). Πληρωμή κάθε δύο μήνες.', en: '1st and 2nd child: €70 / €42 / €28 a month. From the 3rd child: €140 / €84 / €56 (income band A / B / C). Paid every two months.' },
+      crit: {
+        el: [
+          'Νόμιμη μόνιμη διαμονή στην Ελλάδα: 5 έτη (Έλληνες, πολίτες ΕΕ/ΕΟΧ, πρόσφυγες και δικαιούχοι επικουρικής ή ανθρωπιστικής προστασίας) ή 12 έτη (λοιποί υπήκοοι τρίτων χωρών).',
+          'Εξαρτώμενα άγαμα τέκνα: έως 18 ετών, έως 24 αν σπουδάζουν, έως 24 αν έχουν αναπηρία από 67%.',
+          'Φοίτηση στην υποχρεωτική εκπαίδευση με επαρκή παρακολούθηση.',
+          'Ισοδύναμο εισόδημα έως 15.000 €: κατηγορία Α έως 6.000 €, Β 6.001–10.000 €, Γ 10.001–15.000 €.',
+          'Κλίμακα ισοδυναμίας: 1ος γονέας 1, 2ος γονέας 0,5, κάθε παιδί 0,25. Στη μονογονεϊκή οικογένεια το πρώτο παιδί μετράει 0,5.',
+          'Το εισόδημα είναι του φορολογικού έτους 2025 για τις πληρωμές του 2026.',
+        ],
+        en: [
+          'Legal permanent residence in Greece: 5 years (Greek, EU/EEA citizens, refugees and holders of subsidiary or humanitarian protection) or 12 years (other third-country nationals).',
+          'Unmarried dependent children: up to 18, up to 24 if studying, up to 24 with a disability of 67% or more.',
+          'Children attend compulsory education with adequate attendance.',
+          'Equivalised income up to €15,000: band A up to €6,000, B €6,001–10,000, C €10,001–15,000.',
+          'Equivalence scale: first parent 1, second parent 0.5, each child 0.25. In a single-parent family the first child counts 0.5.',
+          'Income is for tax year 2025 for payments made in 2026.',
+        ],
+      },
+      apply: {
+        el: ['Υποβάλετε φορολογική δήλωση (Ε1) και βεβαιωθείτε ότι έχει εκκαθαριστεί.', 'Μπείτε στην πλατφόρμα Α21 με κωδικούς Taxisnet και συμπληρώστε τα στοιχεία των παιδιών και των γονέων.', 'Πατήστε οριστική υποβολή. Η προσωρινή αποθήκευση δεν ισχύει ως αίτηση.', 'Για βοήθεια: Κέντρα Κοινότητας ή τηλεφωνική γραμμή 1555.'],
+        en: ['File your tax return (E1) and make sure it has been processed.', 'Sign in to the A21 platform with your Taxisnet codes and enter the children and parents.', 'Press final submission. A saved draft does not count as an application.', 'For help: Community Centres or the 1555 helpline.'],
+      },
+      docs: { el: 'Κωδικοί Taxisnet, ΑΜΚΑ και ΑΦΜ των παιδιών, IBAN, στοιχεία σχολείου.', en: 'Taxisnet codes, children’s AMKA and tax numbers, IBAN, school details.' },
+      timing: { el: 'Η πλατφόρμα άνοιξε ξανά στις 22/12/2026 και δέχεται νέες αιτήσεις και τροποποιήσεις του 2026 έως 15/1/2027 (23:59). Συμπληρωματική πληρωμή στις 29/1/2027. Ο κύκλος του 2027 δεν έχει ανακοινωθεί.', en: 'The platform reopened on 22 Dec 2026 and takes new 2026 applications and changes until 15 Jan 2027 (23:59). Supplementary payment on 29 Jan 2027. The 2027 cycle has not been announced.' },
+      src: [
+        { kind: 'official', t: { el: 'ΟΠΕΚΑ – Επίδομα παιδιού Α21', en: 'OPEKA – A21 child benefit' }, u: 'https://opeka.gov.gr/oikogeneia/epidoma-paidiou-a21/' },
+        { kind: 'official', t: { el: 'ΟΠΕΚΑ – Συχνές ερωτήσεις Α21', en: 'OPEKA – A21 FAQ' }, u: 'https://opeka.gov.gr/oikogeneia/epidoma-paidiou-a21/synches-erotiseis/' },
+        { kind: 'official', t: { el: 'Υπουργείο Κοινωνικής Συνοχής – Επίδομα παιδιού', en: 'Ministry of Social Cohesion – Child benefit' }, u: 'https://oikogeneia.gov.gr/programs/epidoma-paidiou/' },
+        { kind: 'press', t: { el: 'newmoney.gr – Επαναλειτουργία πλατφόρμας Α21', en: 'newmoney.gr – A21 platform reopening' }, u: 'https://www.newmoney.gr/roh/palmos-oikonomias/ellada/epidoma-pediou-a21-pote-anigi-i-platforma-i-prothesmies-ke-i-simpliromatiki-pliromi/amp/' },
+      ],
+    },
+    {
+      id: 'birth', cat: 'family', body: 'ΟΠΕΚΑ',
+      name: { el: 'Επίδομα γέννησης', en: 'Birth allowance' },
+      sum: { el: 'Εφάπαξ ενίσχυση για κάθε γέννηση, σε δύο δόσεις, με ποσό που αυξάνεται ανάλογα με τον αριθμό των παιδιών.', en: 'A one-off payment for each birth, in two instalments, rising with the number of children.' },
+      amount: { el: '1ο παιδί 2.400 €, 2ο 2.700 €, 3ο 3.000 €, 4ο 4.500 €, και +1.000 € για κάθε επόμενο (ν. 5355/2026, γεννήσεις από 1/1/2026). Τα αναδρομικά της αύξησης πληρώνονται έως 31/12/2026.', en: '1st child €2,400, 2nd €2,700, 3rd €3,000, 4th €4,500, then +€1,000 for each further child (Law 5355/2026, births from 1 Jan 2026). Back pay for the increase is due by 31 Dec 2026.' },
+      crit: {
+        el: ['Παιδί που γεννήθηκε ζωντανό στην Ελλάδα.', 'Η μητέρα ή ο κηδεμόνας ζει νόμιμα και μόνιμα στην Ελλάδα: Έλληνες, ομογενείς, πολίτες ΕΕ/ΕΟΧ· υπήκοοι τρίτων χωρών με 12 έτη διαμονής.', 'Ισοδύναμο οικογενειακό εισόδημα έως 40.000 €.', 'Αίτηση εντός 3 μηνών από τη γέννηση.'],
+        en: ['A child born alive in Greece.', 'The mother or custodian lives legally and permanently in Greece: Greek, co-ethnic and EU/EEA citizens; third-country nationals with 12 years of residence.', 'Equivalised family income up to €40,000.', 'Apply within 3 months of the birth.'],
+      },
+      apply: {
+        el: ['Συνήθως η αίτηση ξεκινά στο μαιευτήριο με τη δήλωση γέννησης.', 'Διαφορετικά, υποβάλετε αίτηση στην πλατφόρμα του ΟΠΕΚΑ με κωδικούς Taxisnet ή μέσω Κέντρου Κοινότητας.', 'Δηλώστε IBAN στο όνομα του αιτούντος.'],
+        en: ['The application usually starts at the maternity hospital with the birth declaration.', 'Otherwise apply on the OPEKA platform with Taxisnet codes, or through a Community Centre.', 'Give an IBAN in the applicant’s name.'],
+      },
+      docs: { el: 'Κωδικοί Taxisnet, ΑΜΚΑ, ταυτότητα ή διαβατήριο, IBAN, ληξιαρχική πράξη γέννησης.', en: 'Taxisnet codes, AMKA, ID or passport, IBAN, birth record.' },
+      timing: { el: 'Δύο ισόποσες δόσεις: η πρώτη τον μήνα μετά την έγκριση και η δεύτερη 5 μήνες αργότερα.', en: 'Two equal instalments: the first the month after approval, the second five months later.' },
+      note: { el: 'Οι επίσημες σελίδες ενδέχεται να δείχνουν ακόμη τα παλιότερα ποσά. Τα ποσά εδώ ακολουθούν το νομικό κείμενο του ν. 5355/2026 όπως το δημοσίευσε ο Οδηγός του Πολίτη· επιβεβαιώστε με τον ΟΠΕΚΑ.', en: 'Official pages may still show the older amounts. The figures here follow the text of Law 5355/2026 as published by Odigos tou Politi. Confirm with OPEKA.' },
+      src: [
+        { kind: 'official', t: { el: 'Υπουργείο Κοινωνικής Συνοχής – Επίδομα γέννησης', en: 'Ministry of Social Cohesion – Birth allowance' }, u: 'https://oikogeneia.gov.gr/programs/epidoma-gennisis/' },
+        { kind: 'press', t: { el: 'Οδηγός του Πολίτη – Αύξηση επιδόματος γέννησης (ν. 5355/2026)', en: 'Odigos tou Politi – Birth allowance increase (Law 5355/2026)' }, u: 'https://www.odigostoupoliti.eu/afksanetai-to-epidoma-gennisis-kai-ta-anadromika-pou-prokyptoun-plironontai-eos-31-dekemvriou-2026/amp/' },
+        { kind: 'press', t: { el: 'Taxheaven – Ν. 5355/2026', en: 'Taxheaven – Law 5355/2026' }, u: 'https://www.taxheaven.gr/law/5355/2026' },
+      ],
+    },
+    {
+      id: 'maternity', cat: 'family', body: 'e-ΕΦΚΑ',
+      name: { el: 'Επίδομα μητρότητας', en: 'Maternity allowance' },
+      sum: { el: 'Αποζημίωση για την άδεια μητρότητας των ασφαλισμένων μισθωτών.', en: 'Pay during maternity leave for insured employees.' },
+      amount: { el: '119 ημέρες άδειας: 56 πριν και 63 μετά τον τοκετό. Το ποσό υπολογίζεται από τον e-ΕΦΚΑ και δεν αναγράφεται στη σελίδα της διαδικασίας.', en: '119 days of leave: 56 before and 63 after the birth. e-EFKA calculates the amount; the official procedure page does not state it.' },
+      crit: {
+        el: ['Ασφαλισμένη μισθωτή (πρώην ΙΚΑ).', '200 ημέρες ασφάλισης στα 2 έτη πριν τον τοκετό, ή 120 ημέρες στους τελευταίους 15 μήνες για όσες ασφαλίζονται σε περισσότερα ταμεία.', 'Αποχή από την εργασία κατά την άδεια.'],
+        en: ['Insured employee (former IKA).', '200 insurance days in the 2 years before the birth, or 120 days in the last 15 months for those insured with several funds.', 'Absence from work during the leave.'],
+      },
+      apply: {
+        el: ['Ο γιατρός εκδίδει ηλεκτρονική γνωμάτευση με την πιθανή ημερομηνία τοκετού.', 'Υποβάλετε αίτηση στον e-ΕΦΚΑ ηλεκτρονικά.', 'Ο εργοδότης δηλώνει την απουσία σας.'],
+        en: ['Your doctor issues an electronic certificate with the expected due date.', 'Apply online at e-EFKA.', 'Your employer declares your absence.'],
+      },
+      docs: { el: 'Ιατρική γνωμάτευση, ΑΜΚΑ, IBAN, βεβαίωση εργοδότη.', en: 'Medical certificate, AMKA, IBAN, employer confirmation.' },
+      timing: { el: 'Αίτηση έως 8 μήνες από τον τοκετό.', en: 'Apply within 8 months of the birth.' },
+      src: [
+        { kind: 'official', t: { el: 'ΜΙΤΟΣ – Επίδομα μητρότητας', en: 'MITOS – Maternity allowance' }, u: 'https://mitos.gov.gr/index.php/%CE%94%CE%94:%CE%95%CF%80%CE%AF%CE%B4%CE%BF%CE%BC%CE%B1_%CE%BC%CE%B7%CF%84%CF%81%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82' },
+      ],
+    },
+    {
+      id: 'protection', cat: 'family', body: 'ΔΥΠΑ',
+      name: { el: 'Ειδική παροχή προστασίας μητρότητας', en: 'Special maternity protection benefit' },
+      sum: { el: 'Μηνιαία παροχή για έως 9 μήνες μετά την άδεια μητρότητας, για εργαζόμενες μητέρες.', en: 'A monthly benefit for up to 9 months after maternity leave, for working mothers.' },
+      amount: { el: 'Ίση με τον μηνιαίο κατώτατο μισθό (920 € μικτά, 960 € από 1/4/2027) συν αναλογία δώρων. Μισή για μερική απασχόληση έως 4 ώρες την ημέρα.', en: 'Equal to the monthly minimum wage (€920 gross, €960 from 1 Apr 2027) plus a share of the holiday bonuses. Half for part-time of up to 4 hours a day.' },
+      crit: {
+        el: ['Εργαζόμενη μισθωτή στον ιδιωτικό τομέα με ενεργή σχέση στην έναρξη της ειδικής άδειας.', 'Η ΔΥΠΑ διευκρίνισε το 2025 ότι καλύπτονται και αυτοαπασχολούμενες με υποχρεωτική ασφάλιση στον e-ΕΦΚΑ ως μη μισθωτές.', 'Έως 7 μήνες μπορούν να μεταφερθούν στον πατέρα, αν είναι μισθωτός.'],
+        en: ['A private-sector employee with an active job when the special leave starts.', 'DYPA clarified in 2025 that self-employed mothers with mandatory e-EFKA insurance as non-employed are also covered.', 'Up to 7 months can be transferred to the father if he is an employee.'],
+      },
+      apply: { el: ['Αίτηση στις ηλεκτρονικές υπηρεσίες της ΔΥΠΑ.', 'Ο εργοδότης ή ο ασφαλιστικός φορέας επιβεβαιώνει την ειδική άδεια.'], en: ['Apply through DYPA’s online services.', 'The employer or insurer confirms the special leave.'] },
+      docs: { el: 'Κωδικοί Taxisnet, IBAN, στοιχεία εργοδότη και άδειας.', en: 'Taxisnet codes, IBAN, employer and leave details.' },
+      timing: { el: 'Αίτηση έως 60 ημέρες από την έναρξη της ειδικής άδειας, που ξεκινά μετά τις 119 ημέρες μητρότητας.', en: 'Apply within 60 days of the start of the special leave, which begins after the 119 days of maternity leave.' },
+      note: { el: 'Το ποσό του κατώτατου μισθού προέρχεται από δημοσιεύματα· ελέγξτε το ποσό στη ΔΥΠΑ.', en: 'The minimum wage figure comes from press reports. Check the amount with DYPA.' },
+      src: [
+        { kind: 'official', t: { el: 'ΜΙΤΟΣ – Ειδική παροχή προστασίας μητρότητας', en: 'MITOS – Special maternity protection benefit' }, u: 'https://mitos.gov.gr/index.php/%CE%94%CE%94:%CE%95%CE%B9%CE%B4%CE%B9%CE%BA%CE%AE_%CE%A0%CE%B1%CF%81%CE%BF%CF%87%CE%AE_%CE%A0%CF%81%CE%BF%CF%83%CF%84%CE%B1%CF%83%CE%AF%CE%B1%CF%82_%CE%9C%CE%B7%CF%84%CF%81%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82' },
+        { kind: 'press', t: { el: 'Alfavita – ΔΥΠΑ: τι πρέπει να ξέρετε για την ειδική παροχή', en: 'Alfavita – DYPA: what to know about the special benefit' }, u: 'https://www.alfavita.gr/koinonia/498154_dypa-ti-prepei-na-xerete-gia-ti-horigisi-tis-eidikis-parohis-prostasias-mitrotitas' },
+      ],
+    },
+    {
+      id: 'housing', cat: 'housing', body: 'ΟΠΕΚΑ',
+      name: { el: 'Επίδομα στέγασης', en: 'Housing allowance' },
+      sum: { el: 'Μηνιαία ενίσχυση για όσους νοικιάζουν την κύρια κατοικία τους και έχουν χαμηλό εισόδημα.', en: 'Monthly help for low-income people who rent their main home.' },
+      amount: { el: 'Το 70% του ενοικίου, έως 70 € για 1 μέλος, 105 € για 2, 140 € για 3, 175 € για 4 και 210 € για 5 ή περισσότερα.', en: '70% of the rent, up to €70 for 1 member, €105 for 2, €140 for 3, €175 for 4 and €210 for 5 or more.' },
+      crit: {
+        el: ['Ενοικίαση κύριας κατοικίας με δηλωμένο ηλεκτρονικό μισθωτήριο.', 'Διαμονή 5 έτη (Έλληνες, ΕΕ, ομογενείς) ή 12 έτη (λοιποί).', 'Εισόδημα έως 7.000 € για ένα άτομο, +3.500 € για κάθε επιπλέον μέλος, έως 21.000 €.', 'Ακίνητα έως 120.000 € συν 15.000 € ανά επιπλέον μέλος, έως 180.000 €.', 'Καταθέσεις έως το ίδιο όριο με το εισόδημα.', 'Ρεύμα στο όνομα μέλους του νοικοκυριού· όχι ενοικίαση από σύζυγο ή συγγενή α΄ βαθμού.', 'Όλοι οι ενήλικες έχουν υποβάλει φορολογική δήλωση.'],
+        en: ['Renting your main home with a declared electronic lease.', 'Residence of 5 years (Greek, EU, co-ethnic) or 12 years (others).', 'Income up to €7,000 for one person, +€3,500 for each extra member, up to €21,000.', 'Property up to €120,000 plus €15,000 per extra member, up to €180,000.', 'Deposits up to the same limit as income.', 'Electricity in a household member’s name; no renting from a spouse or first-degree relative.', 'All adults have filed a tax return.'],
+      },
+      apply: { el: ['Μπείτε στο epidomastegasis.gr με κωδικούς Taxisnet.', 'Ελέγξτε τα προσυμπληρωμένα στοιχεία ενοικίου και νοικοκυριού.', 'Υποβάλετε την αίτηση. Η έγκριση ισχύει για 6 μήνες και μετά επαναλαμβάνεται.'], en: ['Sign in at epidomastegasis.gr with Taxisnet codes.', 'Check the pre-filled rent and household details.', 'Submit. Approval lasts 6 months, then you reapply.'] },
+      docs: { el: 'Κωδικοί Taxisnet, αριθμός μισθωτηρίου, λογαριασμός ρεύματος, IBAN.', en: 'Taxisnet codes, lease number, electricity bill, IBAN.' },
+      timing: { el: 'Αιτήσεις όλο το χρόνο· πληρωμή στο τέλος του μήνα.', en: 'Apply all year; paid at the end of the month.' },
+      note: { el: 'Η σύνθεση νοικοκυριού για μονογονεϊκές οικογένειες υπολογίζεται εδώ κατά προσέγγιση.', en: 'The household tier for single-parent families is approximated here.' },
+      src: [
+        { kind: 'official', t: { el: 'Υπουργείο Κοινωνικής Συνοχής – Επίδομα στέγασης', en: 'Ministry of Social Cohesion – Housing allowance' }, u: 'https://stegasi.gov.gr/programs/epidoma-stegasis/' },
+        { kind: 'official', t: { el: 'ΟΠΕΚΑ – Επίδομα στέγασης', en: 'OPEKA – Housing allowance' }, u: 'https://opeka.gov.gr/stegasi/epidoma-stegasis/' },
+      ],
+    },
+    {
+      id: 'rent', cat: 'housing', body: 'ΑΑΔΕ',
+      name: { el: 'Επιστροφή ενοικίου', en: 'Rent refund' },
+      sum: { el: 'Ετήσια επιστροφή ενός ενοικίου στους ενοικιαστές κύριας κατοικίας, χωρίς αίτηση.', en: 'An annual refund of one month’s rent to tenants of a main home, without an application.' },
+      amount: { el: 'Ένα μηνιαίο ενοίκιο (1/12 του ετήσιου), έως 800 € και +50 € ανά εξαρτώμενο παιδί.', en: 'One month’s rent (1/12 of the year’s rent), up to €800, plus €50 per dependent child.' },
+      crit: {
+        el: ['Εισόδημα έως 25.000 € (άγαμος), 35.000 € + 5.000 € ανά παιδί (έγγαμοι), 39.000 € + 5.000 € ανά επιπλέον παιδί (μονογονεϊκή).', 'Ακίνητη περιουσία έως 120.000 €, αυξάνεται κατά 20.000 € για τον/την σύζυγο και κάθε επιπλέον εξαρτώμενο παιδί.', 'Δηλωμένο μισθωτήριο και δήλωση ενοικίου στη φορολογική δήλωση.'],
+        en: ['Income up to €25,000 (single), €35,000 + €5,000 per child (married), €39,000 + €5,000 per extra child (single parent).', 'Property up to €120,000, rising by €20,000 for the spouse and each extra dependent child.', 'A declared lease and the rent shown in your tax return.'],
+      },
+      apply: { el: ['Δεν υπάρχει αίτηση. Ο ιδιοκτήτης δηλώνει το μισθωτήριο και εσείς δηλώνετε το ενοίκιο στο Ε1.', 'Η ΑΑΔΕ ελέγχει τα κριτήρια και πιστώνει το ποσό αυτόματα.'], en: ['There is no application. The landlord declares the lease and you declare the rent in your E1.', 'AADE checks the criteria and pays automatically.'] },
+      docs: { el: 'Δεν απαιτούνται· ελέγξτε ότι το μισθωτήριο είναι δηλωμένο.', en: 'None required. Check that the lease is declared.' },
+      timing: { el: 'Πληρωμή τον Νοέμβριο για ενοίκια του προηγούμενου έτους. Ο Νοέμβριος 2027 αφορά ενοίκια του 2026.', en: 'Paid in November for the previous year’s rent. November 2027 covers rent paid in 2026.' },
+      note: { el: 'Τα όρια περιουσίας στις οδηγίες της ΑΑΔΕ έχουν διατύπωση που επιδέχεται δύο αναγνώσεις· ο έλεγχος εδώ δείχνει «έλεγχος» όταν είστε ανάμεσά τους.', en: 'The AADE property-limit wording can be read two ways. The check here says “to check” when you fall between them.' },
+      src: [{ kind: 'official', t: { el: 'ΑΑΔΕ – Συχνές ερωτήσεις επιστροφής ενοικίου (Νοέμβριος 2026)', en: 'AADE – Rent refund FAQ (November 2026)' }, u: 'https://www.aade.gr/sites/default/files/2026-11/FAQs_epistrofi_enoikiou_v2.pdf' }],
+    },
+    {
+      id: 'heating', cat: 'housing', body: 'ΑΑΔΕ',
+      name: { el: 'Επίδομα θέρμανσης 2026–27', en: 'Heating allowance 2026–27' },
+      sum: { el: 'Ενίσχυση για την αγορά καυσίμου θέρμανσης, με προκαταβολή και εξόφληση το επόμενο έτος.', en: 'Help with heating fuel, paid as an advance and a balance the next year.' },
+      amount: { el: 'Ποσό καυσίμου × κλιματικός συντελεστής οικισμού, +30% φέτος και +20% ανά παιδί. Ελάχιστο 100 €. Ανώτατο 1.040 € στη γενική κατηγορία.', en: 'Fuel reference amount × the settlement’s climate factor, +30% this year and +20% per child. Minimum €100. Maximum €1,040 in the general category.' },
+      crit: {
+        el: ['Εισόδημα έως 16.000 € (άγαμος), 24.000 € (έγγαμος), 29.000 € (μονογονεϊκή), +5.000 € ανά παιδί.', 'Ακίνητα έως 200.000 € (άγαμος) ή 260.000 € (έγγαμος και μονογονεϊκή), +40.000 € ανά παιδί.', 'Έως δύο επιβατικά αυτοκίνητα και όχι φόρος πολυτελούς διαβίωσης.', 'Αγορές καυσίμου από 1/10/2026 έως 31/3/2027 (πετρέλαιο από 15/10/2026).'],
+        en: ['Income up to €16,000 (single), €24,000 (married), €29,000 (single parent), +€5,000 per child.', 'Property up to €200,000 (single) or €260,000 (married and single parents), +€40,000 per child.', 'No more than two passenger cars and no luxury living tax.', 'Fuel bought between 1 Oct 2026 and 31 Mar 2027 (heating oil from 15 Oct 2026).'],
+      },
+      apply: { el: ['Η αίτηση γίνεται στην εφαρμογή της ΑΑΔΕ (ΥΠΟΒΟΛΗ ΑΙΤΗΣΗΣ) με κωδικούς Taxisnet.', 'Μετά την αγορά καυσίμου, τα τιμολόγια καταχωρίζονται στην πλατφόρμα έως τις προθεσμίες.'], en: ['Apply in the AADE application with Taxisnet codes.', 'After buying fuel, invoices are entered on the platform by the deadlines.'] },
+      docs: { el: 'Κωδικοί Taxisnet, IBAN, τιμολόγια αγοράς καυσίμου.', en: 'Taxisnet codes, IBAN, fuel purchase invoices.' },
+      timing: { el: 'Οι αιτήσεις έκλεισαν στις 4/12/2026. Η προκαταβολή πιστώθηκε έως 23/12/2026. Εξόφληση έως 28/5/2027 (παραστατικά έως 29/4/2027), και έως 30/7/2027 για φυσικό αέριο, τηλεθέρμανση και ρεύμα.', en: 'Applications closed on 4 Dec 2026. The advance was paid by 23 Dec 2026. Balance by 28 May 2027 (invoices by 29 Apr 2027), and by 30 Jul 2027 for natural gas, district heating and electricity.' },
+      note: { el: 'Η ημερομηνία κλεισίματος των αιτήσεων προέρχεται από την απόφαση Α.1230/2026 και την ανακοίνωση της ΑΑΔΕ· δεν επανελέγχθηκε για παράταση.', en: 'The closing date comes from decision Α.1230/2026 and the AADE notice. It was not re-checked for an extension.' },
+      src: [
+        { kind: 'official', t: { el: 'Taxheaven – Απόφαση Α.1230/2026', en: 'Taxheaven – Decision Α.1230/2026' }, u: 'https://www.taxheaven.gr/circulars/55750/a-1230-2026' },
+        { kind: 'official', t: { el: 'ΑΑΔΕ – Συχνές ερωτήσεις (27/11/2026)', en: 'AADE – FAQ (27 Nov 2026)' }, u: 'https://www.taxheaven.gr/circulars/55908/syxnes-erwthseis-apanthseis-enhmerwmeno' },
+        { kind: 'press', t: { el: 'Skai – Προκαταβολή έως 23 Δεκεμβρίου', en: 'Skai – Advance by 23 December' }, u: 'https://www.skai.gr/news/greece/epidoma-thermansis-mexri-23-dekemvriou-i-ayksimeni-prokatavoli-ola-ta-kritiria' },
+      ],
+    },
+    {
+      id: 'eee', cat: 'income', body: 'ΟΠΕΚΑ',
+      name: { el: 'Ελάχιστο Εγγυημένο Εισόδημα (ΕΕΕ)', en: 'Guaranteed Minimum Income (EEE)' },
+      sum: { el: 'Μηνιαία συμπλήρωση του εισοδήματος των νοικοκυριών που βρίσκονται κάτω από το όριο φτώχειας.', en: 'A monthly top-up for households whose income is below the poverty line.' },
+      amount: { el: 'Εγγυημένο ποσό 216 € για τον πρώτο ενήλικα, +108 € για κάθε επιπλέον ενήλικα, +54 € για κάθε ανήλικο, μείον το 1/6 του εισοδήματος 6 μηνών.', en: 'A guaranteed amount of €216 for the first adult, +€108 for each extra adult, +€54 per minor, minus one sixth of six-month income.' },
+      crit: {
+        el: ['Εισόδημα 6 μηνών έως 6 φορές το εγγυημένο ποσό (έως 5.832 €).', 'Ακίνητα έως 90.000 € συν 15.000 € ανά επιπλέον μέλος, έως 150.000 €.', 'Καταθέσεις έως 4.800 € (1 ενήλικας), +2.400 € ανά ενήλικα, +1.200 € ανά ανήλικο.', 'Οχήματα συνολικής αντικειμενικής αξίας έως 6.000 €.', 'Νόμιμη μόνιμη διαμονή στην Ελλάδα και, για παιδιά, φοίτηση στο σχολείο.'],
+        en: ['Six-month income up to six times the guaranteed amount (up to €5,832).', 'Property up to €90,000 plus €15,000 per extra member, up to €150,000.', 'Deposits up to €4,800 (1 adult), +€2,400 per adult, +€1,200 per minor.', 'Vehicles with a combined objective value up to €6,000.', 'Legal permanent residence in Greece and, for children, school attendance.'],
+      },
+      apply: { el: ['Υποβάλετε αίτηση ηλεκτρονικά στο gov.gr με κωδικούς Taxisnet, ή με τη βοήθεια του Κέντρου Κοινότητας του δήμου σας.', 'Για βοήθεια καλέστε το 1555.'], en: ['Apply online at gov.gr with Taxisnet codes, or with help at your municipality’s Community Centre.', 'For help call 1555.'] },
+      docs: { el: 'Κωδικοί Taxisnet, IBAN, ΑΜΚΑ μελών, στοιχεία κατοικίας.', en: 'Taxisnet codes, IBAN, members’ AMKA, housing details.' },
+      timing: { el: 'Αιτήσεις όλο το χρόνο· πληρωμή μηνιαία.', en: 'Apply all year; paid monthly.' },
+      note: { el: 'Στη μονογονεϊκή οικογένεια το μεγαλύτερο παιδί υπολογίζεται εδώ ως ενήλικας, σύμφωνα με τον πίνακα του ΟΠΕΚΑ.', en: 'For single-parent families the oldest minor is counted here as an adult, following the OPEKA table.' },
+      src: [
+        { kind: 'official', t: { el: 'ΟΠΕΚΑ – Ελάχιστο Εγγυημένο Εισόδημα', en: 'OPEKA – Guaranteed Minimum Income' }, u: 'https://opeka.gov.gr/elachisto-engyimeno-eisodima/' },
+        { kind: 'official', t: { el: 'Υπουργείο Κοινωνικής Συνοχής – ΕΕΕ', en: 'Ministry of Social Cohesion – EEE' }, u: 'https://oikogeneia.gov.gr/programs/elachisto-engyimeno-eisodima/' },
+        { kind: 'press', t: { el: 'Taxrevenue – Κριτήρια ΕΕΕ', en: 'Taxrevenue – EEE criteria' }, u: 'https://taxrevenue.gr/elachisto-eggyimeno-eisodima-kea-kritiria/' },
+      ],
+    },
+    {
+      id: 'unemployment', cat: 'income', body: 'ΔΥΠΑ',
+      name: { el: 'Επίδομα ανεργίας', en: 'Unemployment benefit' },
+      sum: { el: 'Τακτική επιδότηση για μισθωτούς που έχασαν την εργασία τους χωρίς δική τους υπαιτιότητα.', en: 'Regular benefit for employees who lost their job through no fault of their own.' },
+      amount: { el: 'Διάρκεια 5 έως 12 μήνες ανάλογα με τις ημέρες εργασίας· προσαύξηση 10% για προστατευόμενα μέλη. Το ποσό δεν αναγράφεται στις πηγές που ελέγχθηκαν.', en: 'Lasts 5 to 12 months depending on days worked; +10% for protected family members. The amount is not stated in the sources checked.' },
+      crit: {
+        el: ['Λήξη σύμβασης ή απόλυση, όχι οικειοθελής παραίτηση.', '125 ημέρες εργασίας (100 στις οικοδομές) στους 14 μήνες πριν τη λήξη, χωρίς τους 2 τελευταίους, και 80 ημέρες σε καθένα από τα δύο προηγούμενα έτη.', 'Εναλλακτικά 200 ημέρες (180 στις οικοδομές) στα 2 έτη πριν τη λήξη.', 'Εγγραφή στη ΔΥΠΑ και διαθεσιμότητα για εργασία.'],
+        en: ['The job ended by expiry or dismissal, not voluntary resignation.', '125 working days (100 in construction) in the 14 months before the job ended, excluding the last 2, and 80 days in each of the two earlier years.', 'Alternatively 200 days (180 in construction) in the 2 years before the end.', 'Registered with DYPA and available for work.'],
+      },
+      apply: { el: ['Εγγραφείτε στο μητρώο ανέργων της ΔΥΠΑ.', 'Υποβάλετε αίτηση επιδότησης στην πλατφόρμα της ΔΥΠΑ με κωδικούς Taxisnet και IBAN.'], en: ['Register as unemployed with DYPA.', 'Submit the benefit claim on the DYPA platform with Taxisnet codes and an IBAN.'] },
+      docs: { el: 'Κωδικοί Taxisnet, IBAN, ΑΜΚΑ, αποδεικτικό λήξης εργασίας.', en: 'Taxisnet codes, IBAN, AMKA, proof the job ended.' },
+      timing: { el: 'Αίτηση έως 60 ημέρες από τη λήξη της σύμβασης.', en: 'Apply within 60 days of the contract ending.' },
+      note: { el: 'Δημοσιεύματα του 2026 περιγράφουν νέο σύστημα με ανώτατο ποσό έως 1.295 € και διάρκεια έως 24 μήνες. Τον Απρίλιο 2026 έγραψαν ότι παραμένει πιλοτικό και δεν έχει αποφασιστεί γενική εφαρμογή. Δείτε την ισχύουσα κατάσταση στη ΔΥΠΑ.', en: '2026 press reports describe a new scheme with a cap of €1,295 and up to 24 months. In April 2026 they said it was still a pilot with no decision on general rollout. Check the current position with DYPA.' },
+      src: [
+        { kind: 'official', t: { el: 'ΜΙΤΟΣ – Τακτική επιδότηση ανεργίας', en: 'MITOS – Regular unemployment benefit' }, u: 'https://mitos.gov.gr/index.php/ΔΔ:Τακτική_Επιδότηση_Ανεργίας' },
+        { kind: 'official', t: { el: 'ΔΥΠΑ – Ανεργία και παροχές ασφάλισης', en: 'DYPA – Unemployment and insurance benefits' }, u: 'https://www2.dypa.gov.gr/anergia-kai-paroxes-asfalishs-misthwtwn' },
+        { kind: 'press', t: { el: 'Alfavita – Πόσα ένσημα χρειάζονται', en: 'Alfavita – How many insurance days are needed' }, u: 'https://www.alfavita.gr/koinonia/493589_epidoma-anergias-dypa-posa-ensima-hreiazontai' },
+        { kind: 'press', t: { el: 'Τα Νέα – Νέο επίδομα ανεργίας από 1/4/2026', en: 'Ta Nea – New unemployment benefit from 1 Apr 2026' }, u: 'https://www.tanea.gr/2026/03/13/economy/neo-epidoma-anergias-eos-1-295-eyro-apo-tin-1i-apriliou-2026-poioi-to-dikaiountai-kai-pos-ypologizetai/' },
+        { kind: 'press', t: { el: 'Dedomeno – Πλήρης εφαρμογή (8/4/2026)', en: 'Dedomeno – Full rollout (8 Apr 2026)' }, u: 'https://www.dedomeno.gr/oikonomia/613633/epidoma-anergias-eos-1-295-eyro-neoteres-leptomereies-gia-tin-pliri-efarmogi/' },
+      ],
+    },
+    {
+      id: 'kot', cat: 'housing', body: 'ΗΔΙΚΑ',
+      name: { el: 'Κοινωνικό Οικιακό Τιμολόγιο (ΚΟΤ)', en: 'Social Home Tariff (KOT)' },
+      sum: { el: 'Έκπτωση στον λογαριασμό ρεύματος της κύριας κατοικίας για νοικοκυριά με χαμηλό εισόδημα.', en: 'A discount on the electricity bill of the main home for low-income households.' },
+      amount: { el: 'Έκπτωση στην τιμή και στις χρεώσεις δικτύου. Το ύψος ορίζεται με υπουργική απόφαση και δεν επιβεβαιώθηκε από τις πηγές που ελέγχθηκαν.', en: 'A discount on the energy price and network charges. The level is set by ministerial decision and was not confirmed in the sources checked.' },
+      crit: {
+        el: ['Παροχή ρεύματος στο όνομα του δικαιούχου ή του/της συζύγου, στην κύρια κατοικία.', 'Ετήσιο εισόδημα από 9.000 € (ένα άτομο) έως περίπου 31.500 € (πολυμελή νοικοκυριά)· υψηλότερα όρια για αναπηρία ≥ 67%.', 'Ακίνητα έως 120.000 € συν 15.000 € ανά επιπλέον μέλος, έως 180.000 €.', 'Δικαιούχοι ΕΕΕ εντάσσονται στην πιο ευνοϊκή κατηγορία.'],
+        en: ['Electricity supply in the name of the beneficiary or spouse, at the main home.', 'Annual income from €9,000 (one person) to about €31,500 (large households); higher limits for a disability of 67% or more.', 'Property up to €120,000 plus €15,000 per extra member, up to €180,000.', 'EEE recipients join the most favourable category.'],
+      },
+      apply: { el: ['Αίτηση στο idika.gr/kot με κωδικούς Taxisnet.', 'Ανανέωση κάθε χρόνο μετά την εκκαθάριση της φορολογικής δήλωσης.'], en: ['Apply at idika.gr/kot with Taxisnet codes.', 'Renew each year after your tax return is processed.'] },
+      docs: { el: 'Κωδικοί Taxisnet, αριθμός παροχής ρεύματος, ΑΜΚΑ.', en: 'Taxisnet codes, electricity supply number, AMKA.' },
+      timing: { el: 'Αιτήσεις όλο το χρόνο.', en: 'Apply all year.' },
+      note: { el: 'Τα εισοδηματικά όρια προέρχονται από ανακοίνωση του 2018 και δημοσίευμα του 2025· έχουν αναπροσαρμοστεί. Ελέγξτε στο idika.gr/kot.', en: 'The income limits come from a 2018 announcement and a 2025 report and have since been revised. Check idika.gr/kot.' },
+      src: [
+        { kind: 'official', t: { el: 'ΗΔΙΚΑ – Κοινωνικό Οικιακό Τιμολόγιο', en: 'IDIKA – Social Home Tariff' }, u: 'https://www.idika.gr/kot/' },
+        { kind: 'official', t: { el: 'Υπουργείο Κοινωνικής Συνοχής – ΚΟΤ', en: 'Ministry of Social Cohesion – KOT' }, u: 'https://oikogeneia.gov.gr/programs/koinoniko-oikiako-timologio/' },
+        { kind: 'official', t: { el: 'government.gov.gr – Εισοδηματικά όρια ΚΟΤ', en: 'government.gov.gr – KOT income limits' }, u: 'https://www.government.gov.gr/afxisi-isodimatikon-orion-ipagogis-sto-kinoniko-ikiako-timologio/' },
+      ],
+    },
+    {
+      id: 'elderly', cat: 'care', body: 'ΟΠΕΚΑ',
+      name: { el: 'Επίδομα ανασφάλιστων υπερηλίκων', en: 'Uninsured elderly allowance' },
+      sum: { el: 'Μηνιαίο επίδομα για άτομα από 67 ετών που δεν έχουν σύνταξη.', en: 'A monthly allowance for people aged 67 and over who have no pension.' },
+      amount: { el: '418,95 € τον μήνα το 2026 για 35 έτη διαμονής· μειώνεται κατά 1/35 για κάθε έτος που λείπει. Αναπροσαρμόζεται από 1/1/2027 με την αύξηση των συντάξεων.', en: '€418.95 a month in 2026 for 35 years of residence; reduced by 1/35 for each missing year. Adjusted from 1 Jan 2027 with the pension increase.' },
+      crit: {
+        el: ['Ηλικία 67 ετών ή πάνω.', 'Διαμονή στην Ελλάδα 15 έτη.', 'Ατομικό εισόδημα έως 4.320 €, οικογενειακό έως 8.640 €.', 'Χωρίς σύνταξη ή άλλη παροχή ίση ή μεγαλύτερη από το επίδομα.'],
+        en: ['Aged 67 or over.', '15 years of residence in Greece.', 'Individual income up to €4,320, family income up to €8,640.', 'No pension or other benefit equal to or above the allowance.'],
+      },
+      apply: { el: ['Αίτηση στο Κέντρο Κοινότητας του δήμου σας.', 'Φέρτε ταυτότητα, ΑΦΜ, ΑΜΚΑ και αποδεικτικά διαμονής.'], en: ['Apply at your municipality’s Community Centre.', 'Bring ID, tax number, AMKA and proof of residence.'] },
+      docs: { el: 'Ταυτότητα, ΑΦΜ, ΑΜΚΑ, IBAN, αποδεικτικά διαμονής και εισοδήματος.', en: 'ID, tax number, AMKA, IBAN, proof of residence and income.' },
+      timing: { el: 'Αιτήσεις όλο το χρόνο.', en: 'Apply all year.' },
+      src: [
+        { kind: 'press', t: { el: 'Powergame – ΟΠΕΚΑ: το επίδομα στα 418 ευρώ', en: 'Powergame – OPEKA: allowance rises to €418' }, u: 'https://www.powergame.gr/ikonomia/1255823/opeka-poio-epidoma-afxanetai-sta-418-evro/' },
+        { kind: 'official', t: { el: 'ΟΠΕΚΑ', en: 'OPEKA' }, u: 'https://opeka.gov.gr/' },
+      ],
+    },
+    {
+      id: 'disability', cat: 'care', body: 'ΟΠΕΚΑ',
+      name: { el: 'Επιδόματα αναπηρίας ΟΠΕΚΑ', en: 'OPEKA disability benefits' },
+      sum: { el: 'Παροχές για άτομα με αναπηρία, όπως επίδομα κίνησης και επιδόματα βαριάς αναπηρίας.', en: 'Benefits for people with disabilities, such as the mobility allowance and severe-disability allowances.' },
+      amount: { el: 'Κάθε παροχή έχει δικό της ποσό. Από 1/1/2027 αναπροσαρμόζονται με το ίδιο ποσοστό όπως οι συντάξεις (ν. 5355/2026).', en: 'Each benefit has its own amount. From 1 Jan 2027 they are adjusted by the same rate as pensions (Law 5355/2026).' },
+      crit: {
+        el: ['Πιστοποίηση αναπηρίας από το ΚΕΠΑ (e-ΕΦΚΑ).', 'Κάθε παροχή έχει δικές της ιατρικές και διοικητικές προϋποθέσεις· το ποσοστό από μόνο του δεν αρκεί.', 'Ορισμένες παροχές έχουν εισοδηματικά ή ηλικιακά κριτήρια.'],
+        en: ['A disability certificate from KEPA (e-EFKA).', 'Each benefit has its own medical and administrative conditions; the percentage alone is not enough.', 'Some benefits have income or age criteria.'],
+      },
+      apply: { el: ['Αρχική πιστοποίηση μέσω της Εθνικής Πύλης Αναπηρίας (epan.gov.gr).', 'Αίτηση στο Κέντρο Κοινότητας ή στην Περιφερειακή Διεύθυνση του ΟΠΕΚΑ.', 'Για βοήθεια καλέστε το 1555.'], en: ['Get the first certification through the National Disability Portal (epan.gov.gr).', 'Apply at a Community Centre or OPEKA regional office.', 'For help call 1555.'] },
+      docs: { el: 'Γνωμάτευση ΚΕΠΑ, ταυτότητα, ΑΜΚΑ, IBAN.', en: 'KEPA certificate, ID, AMKA, IBAN.' },
+      timing: { el: 'Αιτήσεις όλο το χρόνο· υποβολή εντός 4 μηνών από τη γνωμάτευση διατηρεί τα αναδρομικά.', en: 'Apply all year; filing within 4 months of the certificate keeps back pay.' },
+      src: [
+        { kind: 'official', t: { el: 'ΟΠΕΚΑ', en: 'OPEKA' }, u: 'https://opeka.gov.gr/' },
+        { kind: 'press', t: { el: 'Οδηγός του Πολίτη – Αύξηση αναπηρικών επιδομάτων από 1/1/2027', en: 'Odigos tou Politi – Disability benefit increase from 1 Jan 2027' }, u: 'https://www.odigostoupoliti.eu/afksanontai-kata-pososto-29-ta-anapirika-epidomata-apo-tin-1-ianouariou-2027/amp/' },
+      ],
+    },
+    {
+      id: 'student', cat: 'study', body: 'ΥΠΑΙΘΑ',
+      name: { el: 'Φοιτητικό στεγαστικό επίδομα', en: 'Student housing allowance' },
+      sum: { el: 'Ετήσια ενίσχυση για φοιτητές που νοικιάζουν σπίτι μακριά από την οικογενειακή κατοικία.', en: 'A yearly payment for students who rent a home away from the family home.' },
+      amount: { el: '1.500 € τον χρόνο· 2.000 € εκτός Αττικής και Θεσσαλονίκης ή με συγκατοίκηση· 2.500 € και με τα δύο.', en: '€1,500 a year; €2,000 outside Attica and Thessaloniki or when sharing; €2,500 for both.' },
+      crit: {
+        el: ['Οικογενειακό εισόδημα έως 30.000 €, +3.000 € για κάθε εξαρτώμενο παιδί πέρα από το πρώτο.', 'Μίσθωση τουλάχιστον 6 μηνών σε πόλη διαφορετική από την οικογενειακή κατοικία.', 'Επιτυχία στο ήμισυ των μαθημάτων και ταυτότητα φοιτητή σε ισχύ.', 'Έλληνες και πολίτες ΕΕ.'],
+        en: ['Family income up to €30,000, +€3,000 for each dependent child beyond the first.', 'A lease of at least 6 months in a city other than the family home.', 'At least half the courses passed and a valid student ID.', 'Greek and EU citizens.'],
+      },
+      apply: { el: ['Αίτηση στην πλατφόρμα του ΥΠΑΙΘΑ για το στεγαστικό επίδομα με κωδικούς Taxisnet.', 'Ανεβάστε το μισθωτήριο και τα αποδεικτικά φοίτησης.'], en: ['Apply on the ministry’s housing-allowance platform with Taxisnet codes.', 'Upload the lease and proof of enrolment.'] },
+      docs: { el: 'Κωδικοί Taxisnet, ηλεκτρονικό μισθωτήριο, βεβαίωση φοίτησης, IBAN.', en: 'Taxisnet codes, electronic lease, enrolment certificate, IBAN.' },
+      timing: { el: 'Αιτήσεις κάθε χρόνο τον Ιούνιο (το 2026 έκλεισαν 31/7). Επόμενη ευκαιρία: Ιούνιος 2027.', en: 'Applications run each June (the 2026 round closed on 31 July). Next window: June 2027.' },
+      src: [
+        { kind: 'official', t: { el: 'ΜΙΤΟΣ – Στεγαστικό επίδομα σε φοιτητές', en: 'MITOS – Student housing allowance' }, u: 'https://mitos.gov.gr/index.php/ΔΔ:Στεγαστικό_επίδομα_σε_φοιτητές' },
+        { kind: 'press', t: { el: 'Powergame – Φοιτητικό στεγαστικό επίδομα', en: 'Powergame – Student housing allowance' }, u: 'https://www.powergame.gr/ikonomia/1396898/foititiko-stegastiko-epidoma-telos-oi-aitiseis-poies-oi-proypotheseis/' },
+      ],
+    },
+  ],
+};
+
+
+// Official pages where the person can apply or check (opened in the browser; no passwords pass through this site).
+window.DATA.go = {
+  a21: [{ t: { el: 'Αίτηση Α21 (ΗΔΙΚΑ)', en: 'A21 application (IDIKA)' }, u: 'https://www.idika.gr/epidomapaidiou/' }, { t: { el: 'ΟΠΕΚΑ – ηλεκτρονικές υπηρεσίες', en: 'OPEKA – e-services' }, u: 'https://opeka.gov.gr/oikogeneia/epidoma-paidiou-a21/ilektronikes-ypiresies/' }],
+  birth: [{ t: { el: 'Επίδομα γέννησης (oikogeneia.gov.gr)', en: 'Birth allowance (oikogeneia.gov.gr)' }, u: 'https://oikogeneia.gov.gr/programs/epidoma-gennisis/' }],
+  maternity: [{ t: { el: 'e-ΕΦΚΑ – ηλεκτρονικές υπηρεσίες', en: 'e-EFKA – e-services' }, u: 'https://www.efka.gov.gr/el/elektronikes-yperesies' }],
+  protection: [{ t: { el: 'ΔΥΠΑ', en: 'DYPA' }, u: 'https://www.dypa.gov.gr/' }],
+  housing: [{ t: { el: 'Επίδομα στέγασης στο gov.gr', en: 'Housing allowance on gov.gr' }, u: 'https://www.gov.gr/org/opeka/epidomata/epidoma-stegases' }],
+  rent: [{ t: { el: 'myAADE (έλεγχος πληρωμής)', en: 'myAADE (check your payment)' }, u: 'https://www.aade.gr/' }],
+  heating: [{ t: { el: 'ΑΑΔΕ – myΘέρμανση', en: 'AADE – myHeating' }, u: 'https://www.aade.gr/epidoma-thermansis-mythermansi' }],
+  eee: [{ t: { el: 'ΟΠΕΚΑ – Ελάχιστο Εγγυημένο Εισόδημα', en: 'OPEKA – Guaranteed Minimum Income' }, u: 'https://opeka.gov.gr/elachisto-engyimeno-eisodima/' }],
+  unemployment: [{ t: { el: 'ΔΥΠΑ – επίδομα ανεργίας', en: 'DYPA – unemployment benefit' }, u: 'https://www.dypa.gov.gr/anergia-kai-paroxes-asfalishs-misthwtwn' }],
+  kot: [{ t: { el: 'ΗΔΙΚΑ – ΚΟΤ', en: 'IDIKA – Social Home Tariff' }, u: 'https://www.idika.gr/kot/' }],
+  elderly: [{ t: { el: 'ΟΠΕΚΑ', en: 'OPEKA' }, u: 'https://opeka.gov.gr/' }],
+  disability: [{ t: { el: 'Εθνική Πύλη Αναπηρίας', en: 'National Disability Portal' }, u: 'https://epan.gov.gr/' }, { t: { el: 'ΟΠΕΚΑ', en: 'OPEKA' }, u: 'https://opeka.gov.gr/' }],
+  student: [{ t: { el: 'Φοιτητικό στεγαστικό (mitos.gov.gr)', en: 'Student housing (mitos.gov.gr)' }, u: 'https://mitos.gov.gr/index.php/ΔΔ:Στεγαστικό_επίδομα_σε_φοιτητές' }]
+};
+
+// Address of the Android installer. Set after the first build, e.g.
+// https://github.com/YOUR-NAME/YOUR-REPO/releases/latest/download/epidomata.apk
+window.DATA.apk = { url: 'https://github.com/anastasiadhs/epidomata/releases/latest/download/epidomata.apk' };
