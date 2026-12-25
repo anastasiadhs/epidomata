@@ -102,6 +102,7 @@
     apkBtn: { el: 'Κατεβάστε το APK', en: 'Download the APK' },
     andTitle: { el: 'Android', en: 'Android' },
     apkSteps: { el: ['Πατήστε «Κατεβάστε το APK» από το κινητό σας.', 'Ανοίξτε το αρχείο όταν κατέβει.', 'Αν το Android ρωτήσει, επιτρέψτε την εγκατάσταση από αυτή την πηγή και ύστερα πατήστε «Εγκατάσταση».'], en: ['Tap “Download the APK” on your phone.', 'Open the file when it has downloaded.', 'If Android asks, allow installing from this source, then tap “Install”.'] },
+    apkOld: { el: 'Στην εφαρμογή η επίσημη αίτηση ανοίγει μέσα της, με κουμπιά που αντιγράφουν τα στοιχεία σας. Αν την είχατε εγκαταστήσει έως 25/12/2026, απεγκαταστήστε πρώτα την παλιά.', en: 'In the app, the official application opens inside it, with buttons that copy your details. If you installed it by 25 Dec 2026, uninstall the old one first.' },
     iosTitle: { el: 'iPhone και iPad', en: 'iPhone and iPad' },
     iosSteps: { el: ['Ανοίξτε αυτή τη σελίδα στο Safari.', 'Πατήστε το κουμπί Κοινοποίηση (το τετράγωνο με το βέλος).', 'Διαλέξτε «Προσθήκη στην αρχική οθόνη».'], en: ['Open this page in Safari.', 'Tap the Share button (the square with an arrow).', 'Choose “Add to Home Screen”.'] },
     iosNote: { el: 'Δεν είναι εφαρμογή του App Store. Για υπενθυμίσεις στο iPhone, πατήστε το καμπανάκι και βάλτε το ημερολόγιο.', en: 'It is not an App Store app. For reminders on iPhone, tap the bell and add the calendar.' },
@@ -117,7 +118,7 @@
     bellSome: { el: 'Ειδοποιήσεις: {n} νέες', en: 'Notifications: {n} new' },
     aNow: { el: 'Τι τρέχει τώρα', en: 'What is happening now' },
     aNone: { el: 'Δεν λήγει και δεν ανοίγει κάτι τις επόμενες ημέρες.', en: 'Nothing is closing or opening in the coming days.' },
-    aAdded: { el: 'Νέο', en: 'New' }, aOpened: { el: 'Άνοιξε', en: 'Open' },
+    aCheck: { el: 'Απόφαση;', en: 'Decision?' }, aRenew: { el: 'Ανανέωση', en: 'Renew' }, aAdded: { el: 'Νέο', en: 'New' }, aOpened: { el: 'Άνοιξε', en: 'Open' },
     aPick: { el: 'Ποια επιδόματα σας ενδιαφέρουν;', en: 'Which benefits do you care about?' },
     aPickLead: { el: 'Αν δεν διαλέξετε κανένα, σας ενημερώνουμε για όλα. Η επιλογή μένει μόνο στη συσκευή σας.', en: 'If you choose none, we tell you about all of them. Your choice stays only on your device.' },
     aClear: { el: 'Καθαρισμός επιλογών', en: 'Clear choices' },
@@ -218,6 +219,7 @@
     $('#lead').textContent = T('heroLead').replace('{n}', current().filter(x => x.st.g === 'open' && Engine.covers(x.b.id)).length);
     const list = current().filter(x => x.st.g === 'open' && x.st.to && daysTo(x.st.to) <= 45).sort((x, y) => (x.st.to < y.st.to ? -1 : 1));
     $('#soonest').innerHTML = list.length ? `<h2>${esc(T('closing'))}</h2><ul class="dl">${list.map(x => `<li><a href="#benefits" data-focus="${x.b.id}"><span class="days">${esc(inDays(daysTo(x.st.to)))}</span><span class="what"><strong>${esc(X(x.b.name))}</strong><span>${esc(x.st[S.lang])}</span></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ul>` : '';
+    $('#mine').innerHTML = mineHTML();
     const log = window.DATA.log.slice(0, 4);
     $('#changes').innerHTML = `<h2>${esc(T('changesT'))}</h2><ul class="chg">${log.map(x => `<li><time datetime="${x.d}">${x.d.split('-').reverse().join('/')}</time><span>${x.id ? `<a href="#benefits" data-focus="${x.id}">${esc(x[S.lang])}</a>` : esc(x[S.lang])}</span></li>`).join('')}</ul><p class="checked">${esc(T('lastCheck'))} ${esc(X(window.DATA.verified))}</p>`;
   }
@@ -252,14 +254,14 @@
     const D = window.DATA;
     return { benefits: D.benefits.map(b => ({ id: b.id, name: b.name, added: '2000-01-01' })), events: current().filter(x => x.st.g === 'open' && x.st.to).map(x => ({ benefit: x.b.id, type: 'deadline', date: x.st.to, title: x.b.name })) };
   }
-  const news = () => N.board(theFeed(), picks, todayISO(), 45);
+  const news = () => N.follow(apply.follow(), todayISO()).map(x => Object.assign(x, { title: bene(x.id).name })).concat(N.board(theFeed(), picks, todayISO(), 45));
   function renderBell() {
     const n = news().filter(x => x.urgent && !read.includes(x.mark)).length;
     $('#badge').hidden = !n; $('#badge').textContent = n; $('#bell').setAttribute('aria-label', n ? T('bellSome').replace('{n}', n) : T('bellNone'));
   }
   async function savePicks() {
     ls.set('epid_picks', picks); syncBridge(); renderBell();
-    if (pushState && pushState.on) { const p = await N.read(); await N.write(Object.assign(p, { picks, lang: S.lang })); }
+    if (pushState && pushState.on) { const p = await N.read(); await N.write(Object.assign(p, { picks, lang: S.lang, follow: apply.follow() })); }
   }
   // Only offered where it can work: a page with its service worker (the public site), in a browser that has notifications.
   const canPush = () => !window.AndroidBridge && !isIos && 'Notification' in window && 'serviceWorker' in navigator && 'caches' in window && window.isSecureContext && window.top === window;
@@ -281,7 +283,7 @@
     if (on) {
       const ok = await Notification.requestPermission();
       if (ok !== 'granted') { pushState = { on: false, bg: false, blocked: true }; renderAlerts(); return; }
-      const p = await N.read(); await N.write(Object.assign(p, { on: true, picks, lang: S.lang }));
+      const p = await N.read(); await N.write(Object.assign(p, { on: true, picks, lang: S.lang, follow: apply.follow() }));
       pushState = { on: true, bg: await background(reg), blocked: false };
       renderAlerts(); N.run(reg).catch(() => {});
     } else {
@@ -297,8 +299,9 @@
   function newsHTML(list) {
     if (!list.length) return `<p class="quiet">${esc(T('aNone'))}</p>`;
     return `<ul class="dl">${list.map(x => {
-      const head = x.kind === 'added' ? T('aAdded') : x.kind === 'open' ? T('aOpened') : x.n === 0 ? T('today') : x.n === 1 ? T('dayLeft') : x.n + ' ' + T('daysLeft');
-      return `<li><a href="#benefits" data-focus="${esc(x.id)}"><span class="days">${esc(head)}</span><span class="what"><strong>${esc(X(x.title))}</strong>${x.kind === 'deadline' ? '' : `<span>${esc(N.text(x, S.lang))}</span>`}</span><span class="chev" aria-hidden="true"></span></a></li>`;
+      const own = x.kind === 'check' || x.kind === 'renew';
+      const head = own ? T(x.kind === 'check' ? 'aCheck' : 'aRenew') : x.kind === 'added' ? T('aAdded') : x.kind === 'open' ? T('aOpened') : x.n === 0 ? T('today') : x.n === 1 ? T('dayLeft') : x.n + ' ' + T('daysLeft');
+      return `<li><a href="${own ? '#apply-' + esc(x.id) + '-4' : '#benefits'}"${own ? '' : ` data-focus="${esc(x.id)}"`}><span class="days">${esc(head)}</span><span class="what"><strong>${esc(X(x.title))}</strong>${x.kind === 'deadline' ? '' : `<span>${esc(N.text(x, S.lang))}</span>`}</span><span class="chev" aria-hidden="true"></span></a></li>`;
     }).join('')}</ul>`;
   }
   const way = (title, text, btns, on) => `<div class="way${on ? ' on' : ''}"><h3>${esc(title)}</h3>${text.map(t => `<p>${esc(t)}</p>`).join('')}${btns ? `<div class="gobtns">${btns}</div>` : ''}</div>`;
@@ -312,9 +315,8 @@
   }
   function mineHTML() {
     const m = apply.mine(); if (!m.length) return '';
-    return `<section class="block"><h2>${esc(apply.t('mine'))}</h2><ul class="dl">${m.map(x => `<li><a href="#apply-${x.id}-4"><span class="days">${esc(x.on.slice(0, 5))}</span><span class="what"><strong>${esc(X(bene(x.id).name))}</strong><span>${esc(apply.t('done').replace('{d}', x.on))}${x.next ? ' ' + esc(apply.t('again').replace('{d}', nice(x.next))) : ''}</span></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ul></section>`;
+    return `<section class="block"><h2>${esc(apply.t('mine'))}</h2><ul class="dl mine">${m.map(x => `<li><a class="r-${x.r}" href="#apply-${x.id}-4"><span class="what"><strong>${esc(X(bene(x.id).name))}</strong><span>${esc(x.text)}</span></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ul></section>`;
   }
-  const nice = iso => iso.split('-').reverse().join('/');
   function renderAlerts() {
     const y = window.scrollY, items = current();
     $('#alertsbody').innerHTML = `<section class="block"><h2>${esc(T('aNow'))}</h2><div id="anews">${newsHTML(news())}</div></section>
@@ -382,7 +384,7 @@
     const box = $('#apkcard'); if (!box) return;
     if (window.AndroidBridge) { box.hidden = true; box.innerHTML = ''; return; }
     const url = window.DATA.apk && window.DATA.apk.url;
-    const android = url ? `<div class="platform"><h3>${esc(T('andTitle'))}</h3><ol class="plain">${UI.apkSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="gobtns"><a class="btn" href="${esc(url)}" rel="noopener noreferrer">${esc(T('apkBtn'))} ↓</a></div></div>` : '';
+    const android = url ? `<div class="platform"><h3>${esc(T('andTitle'))}</h3><ol class="plain">${UI.apkSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="gobtns"><a class="btn" href="${esc(url)}" rel="noopener noreferrer">${esc(T('apkBtn'))} ↓</a></div><p class="gohint">${esc(T('apkOld'))}</p></div>` : '';
     const ios = `<div class="platform"><h3>${esc(T('iosTitle'))}</h3><ol class="plain">${UI.iosSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="gohint">${esc(T('iosNote'))}</p></div>`;
     const win = `<div class="platform"><h3>${esc(T('winTitle'))}</h3>${standalone() ? `<p>${esc(T('winDone'))}</p>` : install ? `<div class="gobtns"><button type="button" class="btn" id="btnInstall">${esc(T(isWin ? 'winBtn' : 'pcBtn'))}</button></div>` : `<ol class="plain">${UI.winSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`}<p class="gohint">${esc(T('winNote'))}</p></div>`;
     box.hidden = false;
@@ -482,7 +484,7 @@
     const m = /^search-([2-5])$/.exec(h);
     if (m) return { h, page: 'search', step: +m[1] - 1 };
     if (h === 'my-results') return { h, page: 'results', step: 0 };
-    const p = /^apply-([a-z0-9]+?)(?:-([2-4]))?$/.exec(h);
+    const p = /^apply-([a-z0-9]+?)(?:-([2-5]))?$/.exec(h);
     if (p && window.Apply.PLAN[p[1]] && bene(p[1])) return { h, page: 'apply', id: p[1], step: p[2] && !window.Apply.PLAN[p[1]].auto ? +p[2] - 1 : 0 };
     return PAGES.includes(h) && h !== 'results' && h !== 'apply' ? { h, page: h, step: 0 } : { h: 'home', page: 'home', step: 0 };
   }
@@ -591,7 +593,7 @@
   function syncBridge(clear) {
     try {
       if (!window.AndroidBridge) return;
-      const m = { lang: S.lang, renew: apply.mine().reduce((o, x) => (x.next ? Object.assign(o, { [x.id]: x.next }) : o), {}) };
+      const m = { lang: S.lang, follow: apply.follow() };
       if (picks.length) m.eligible = picks;
       else if (S.page === 'results') m.eligible = following();
       else if (clear || S.page === 'alerts') m.eligible = null; // no choice: tell them about everything
@@ -644,7 +646,7 @@
 
   // ---------- Applications ----------
   const ver = (/\?v=\w+/.exec((document.currentScript || {}).src || '') || [''])[0];
-  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, apk: window.DATA.apk.url, onDone: () => syncBridge() });
+  const apply = window.ApplyUI.create({ S, esc, X, $, $$, foldHTML, setFold, bene, ls, nav, calm, setPick, ver, state: id => (current().find(x => x.b.id === id) || {}).st, today: todayISO, picks: () => picks, phone: isPhone, apk: window.DATA.apk.url, onDone: () => { savePicks().catch(() => {}); } });
 
   function summaryText() {
     const g = sorted(), line = r => '- ' + X(bene(r.id).name) + (r.est && r.status !== 'no' ? ' (' + X(r.est) + ')' : '') + (statusOf(r.id) ? ' – ' + statusOf(r.id)[S.lang] : '');

@@ -27,7 +27,11 @@ jobs:
           path: web
       - uses: actions/deploy-pages@v4
   apk:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,11 +48,32 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+      # Phones accept an update only if it is signed with the same key as the installed app. The key is made once, here,
+      # and kept in a draft release, which only people who can write to this repository can see. Never publish or delete that draft.
       - if: steps.c.outputs.build
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          cp -r web/*.js web/index.html web/feed.json web/fonts app/src/main/assets/
-          gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk epidomata.apk
+          set -euo pipefail
+          mkdir -p /tmp/key
+          id="$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.draft and .name == "App signing key") | .id' | head -1)"
+          if [ -z "$id" ]; then
+            openssl rand -hex 24 > /tmp/key/password.txt
+            echo "::add-mask::$(cat /tmp/key/password.txt)"
+            keytool -genkeypair -keystore /tmp/key/epidomata.jks -alias epidomata -keyalg RSA -keysize 3072 -validity 10950 -storepass "$(cat /tmp/key/password.txt)" -dname "CN=Odigos epidomaton"
+            gh release create app-signing-key /tmp/key/epidomata.jks /tmp/key/password.txt --draft --title "App signing key" --notes "Signs the Android app. Keep this as a draft: never publish it, never delete it."
+          else
+            for f in epidomata.jks password.txt; do
+              a="$(gh api "repos/$GH_REPO/releases/$id/assets" --jq ".[] | select(.name == \"$f\") | .id")"
+              gh api -H "Accept: application/octet-stream" "repos/$GH_REPO/releases/assets/$a" > "/tmp/key/$f"
+            done
+            echo "::add-mask::$(cat /tmp/key/password.txt)"
+          fi
+      - if: steps.c.outputs.build
+        run: |
+          set -euo pipefail
+          mkdir -p app/src/main/assets
+          cp -r web/*.js web/*.css web/index.html web/feed.json web/fonts app/src/main/assets/
+          export APP_KEYSTORE=/tmp/key/epidomata.jks APP_KEYSTORE_PASS="$(cat /tmp/key/password.txt)"
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk epidomata.apk
+          "$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner" verify --print-certs epidomata.apk | head -3
           gh release create latest-apk epidomata.apk --title "Android app" --notes "Android app" --latest || gh release upload latest-apk epidomata.apk --clobber

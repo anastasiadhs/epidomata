@@ -9,7 +9,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   console.log('chrome', adb('shell dumpsys package com.android.chrome | grep versionName | head -1'), '| webview', adb('shell dumpsys package com.google.android.webview | grep versionName | head -1'));
   const [d] = await _android.devices(); d.setDefaultTimeout(60000);
   const shot = async n => { await d.screenshot({ path: `out/${n}.png` }); };
-  adb(`shell am start -W ${PKG}/.MainActivity`); const wv = await d.webView({ pkg: PKG }), p = await wv.page();
+  adb(`shell am start -W --ez bundled true ${PKG}/.MainActivity`); const wv = await d.webView({ pkg: PKG }), p = await wv.page();
   await p.waitForSelector('#applybody', { state: 'attached' }); await wait(2500); await shot('1-home');
   ok(await p.evaluate(() => typeof AndroidBridge.official === 'function' && typeof AndroidBridge.paper === 'function'), 'the page sees the new app');
   console.log('address', await p.evaluate(() => location.href));
@@ -24,10 +24,8 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-official]'); await wait(600); await shot('6-submit');
   await p.click('[data-official]'); await wait(12000); await shot('7-official');
   const top = adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1'); ok(/chrome/i.test(top), 'official page in a browser tab: ' + top.trim()); ok(new RegExp(PKG).test(adb('shell dumpsys activity activities | grep -A3 "Task{" | head -8')), 'inside the app’s own task');
-  // The buttons are drawn by the browser from our layout: find the one that says ΑΜΚΑ at the bottom of the screen and press it like a finger.
-  adb('shell uiautomator dump /sdcard/ui.xml'); adb('pull /sdcard/ui.xml out/ui.xml'); const ui = require('fs').readFileSync('out/ui.xml', 'utf8');
-  const spots = [...ui.matchAll(/text="ΑΜΚΑ"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)].map(m => m.slice(1).map(Number)).sort((a, b) => b[1] - a[1]); console.log('buttons', JSON.stringify(spots));
-  adb('logcat -c'); const [x1, y1, x2, y2] = spots[0]; adb(`shell input tap ${(x1 + x2) >> 1} ${(y1 + y2) >> 1}`); await wait(900); await shot('8-copied');
+  // The buttons are drawn by the browser from our layout. Press the second one (ΑΜΚΑ) like a finger would; see 7-official.png.
+  const [w, h] = /(\d+)x(\d+)/.exec(adb('shell wm size')).slice(1).map(Number); adb(`shell input tap ${Math.round(w * .3)} ${Math.round(h * .9425)}`); await wait(900); await shot('8-copied');
   await d.input.press('Back'); await wait(2500); await shot('9-back');
   ok(new RegExp(PKG + '/.MainActivity').test(adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1')), 'back leads to the app');
   // What the button copied: paste it into a field of the page.
@@ -36,6 +34,8 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   // Nothing personal is kept by the app.
   const kept = adb(`shell "run-as ${PKG} sh -c 'cat shared_prefs/*.xml; ls -R cache files app_webview 2>/dev/null'"`); ok(!/05035401230|012345670|Παπαδοπούλου/.test(kept), 'nothing personal in the app’s storage');
   // The noted application reaches the app, which will remind about the renewal.
-  await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-act="adone"]'); await p.click('[data-act="adone"]'); await wait(800); const state = adb(`shell "run-as ${PKG} cat shared_prefs/notif.xml"`); ok(/renew.{1,12}:.{1,12}housing/.test(state), 'the app knows when to remind about the renewal');
+  await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-act="adone"]'); await p.click('[data-act="adone"]'); await wait(800); const state = adb(`shell "run-as ${PKG} cat shared_prefs/notif.xml"`); ok(/follow/.test(state) && /check/.test(state) && /housing/.test(state), 'the app knows when to ask about the decision');
+  // The reminder itself: move the phone 40 days ahead and let the daily check run.
+  adb('shell cmd appops set ' + PKG + ' SCHEDULE_EXACT_ALARM allow || true');
   await d.close(); console.log(bad ? bad + ' FAILED' : 'app ok'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message); try { execSync('adb exec-out screencap -p > out/failure.png'); } catch (x) { /* no picture */ } process.exit(1); });

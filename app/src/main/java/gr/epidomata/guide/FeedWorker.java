@@ -86,12 +86,12 @@ public class FeedWorker extends Worker {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String lang = "el";
         Set<String> eligible = null;
-        JSONObject renew = null;
+        JSONArray follow = null;
         String state = sp.getString("state", null);
         if (state != null) {
             JSONObject st = new JSONObject(state);
             lang = "en".equals(st.optString("lang")) ? "en" : "el";
-            renew = st.optJSONObject("renew");
+            follow = st.optJSONArray("follow");
             JSONArray el = st.optJSONArray("eligible");
             if (el != null) {
                 eligible = new HashSet<>();
@@ -154,13 +154,15 @@ public class FeedWorker extends Worker {
             notices.add(new Notice(n.mark[0], title, text, n.mark));
         }
 
-        // Applications the visitor noted as submitted and that must be repeated: two weeks ahead, and on the day.
-        if (renew != null) for (java.util.Iterator<String> it = renew.keys(); it.hasNext(); ) {
-            String id = it.next(), day = renew.getString(id);
-            String step = Rules.renewal(LocalDate.parse(day), LocalDate.now());
-            String key = "renew|" + step + "|" + id + "|" + day;
+        // The visitor's own applications: ask about the decision, and remind when a new application is needed.
+        for (int i = 0; follow != null && i < follow.length(); i++) {
+            JSONObject f = follow.getJSONObject(i);
+            String id = f.getString("id"), kind = f.getString("kind"), day = f.getString("day");
+            String step = Rules.follow(kind, LocalDate.parse(day), LocalDate.now()), key = kind + "|" + step + "|" + id + "|" + day;
             if (step == null || !names.containsKey(id) || seen.contains(key)) continue;
-            notices.add(new Notice(key, (en ? "Apply again: " : "Νέα αίτηση: ") + names.get(id),
+            if ("check".equals(kind)) notices.add(new Notice(key, (en ? "Is there a decision? " : "Βγήκε απόφαση; ") + names.get(id),
+                    en ? "Open the app to check the official page and note whether it was approved." : "Ανοίξτε την εφαρμογή για να δείτε την επίσημη σελίδα και να σημειώσετε αν εγκρίθηκε."));
+            else notices.add(new Notice(key, (en ? "Apply again: " : "Νέα αίτηση: ") + names.get(id),
                     en ? "The approval ends around " + nice(day) + ". Open the app to apply again." : "Η έγκριση τελειώνει περίπου στις " + nice(day) + ". Ανοίξτε την εφαρμογή για να κάνετε νέα αίτηση."));
         }
 

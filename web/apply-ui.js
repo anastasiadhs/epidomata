@@ -43,7 +43,14 @@
     wLive: { el: 'Με βιντεοκλήση', en: 'By video call' }, wLiveP: { el: 'Στο myKEPlive ή στο myEFKAlive κλείνετε ραντεβού και σας εξυπηρετεί υπάλληλος από την οθόνη.', en: 'On myKEPlive or myEFKAlive you book a time and a clerk helps you on screen.' },
     info: { el: 'Πληροφορίες από τον φορέα', en: 'Information from the agency' },
     doneQ: { el: 'Την υποβάλατε;', en: 'Have you submitted it?' }, doneP: { el: 'Σημειώστε το, για να μην το ψάχνετε. Το θυμάται μόνο η συσκευή σας.', en: 'Note it, so you do not have to look for it later. Only your device remembers it.' }, doneBtn: { el: 'Ναι, την υπέβαλα', en: 'Yes, I submitted it' },
-    done: { el: 'Υποβάλατε την αίτηση στις {d}.', en: 'You submitted the application on {d}.' }, keepNo: { el: 'Κρατήστε τον αριθμό πρωτοκόλλου που σας έδωσαν.', en: 'Keep the reference number they gave you.' }, again: { el: 'Χρειάζεται νέα αίτηση περίπου στις {d}.', en: 'A new application is needed around {d}.' }, againApp: { el: 'Η εφαρμογή θα σας το θυμίσει δύο εβδομάδες πριν.', en: 'The app will remind you two weeks before.' }, againBtn: { el: 'Υπενθύμιση στο ημερολόγιο', en: 'Calendar reminder' }, undo: { el: 'Αναίρεση', en: 'Undo' }, againT: { el: 'Ανανέωση: {b}', en: 'Renew: {b}' },
+    done: { el: 'Υποβάλατε την αίτηση στις {d}', en: 'You submitted the application on {d}' }, undo: { el: 'Αναίρεση', en: 'Undo' }, againT: { el: 'Νέα αίτηση: {b}', en: 'Apply again: {b}' }, checkT: { el: 'Βγήκε απόφαση; {b}', en: 'Is there a decision? {b}' },
+    keepNo: { el: 'Κρατήστε τον αριθμό πρωτοκόλλου. Οι υπηρεσίες στέλνουν συνήθως μήνυμα στο κινητό ή στο email που γράψατε στην αίτηση.', en: 'Keep the reference number. The services usually send a message to the mobile or email you wrote in the application.' }, waitM: { el: 'Η απόφαση βγαίνει συνήθως σε έως {n} μήνες.', en: 'A decision usually takes up to {n} months.' },
+    see: { el: 'Δείτε αν βγήκε απόφαση', en: 'Check for a decision' }, isOk: { el: 'Εγκρίθηκε', en: 'Approved' }, isNo: { el: 'Απορρίφθηκε', en: 'Rejected' }, tellUs: { el: 'Μόλις μάθετε, σημειώστε το εδώ:', en: 'When you know, note it here:' }, waiting: { el: 'Περιμένετε απόφαση', en: 'Waiting for a decision' },
+    remApp: { el: 'Η εφαρμογή θα σας θυμίσει στις {d} να το ελέγξετε.', en: 'The app will remind you to check on {d}.' }, calBtn: { el: 'Υπενθύμιση στο ημερολόγιο', en: 'Calendar reminder' }, mailBtn: { el: 'Email στον εαυτό μου', en: 'Email myself' },
+    mailB: { el: 'Υπέβαλα την αίτηση στις {d}.\nΑριθμός πρωτοκόλλου: \nΝα δω αν βγήκε απόφαση στις {c}.\n\n{u}', en: 'I submitted the application on {d}.\nReference number: \nCheck for a decision on {c}.\n\n{u}' },
+    okT: { el: 'Η αίτηση εγκρίθηκε', en: 'The application was approved' }, okP: { el: 'Δεν χρειάζεται να κάνετε κάτι άλλο τώρα.', en: 'There is nothing else to do now.' }, again: { el: 'Χρειάζεται νέα αίτηση περίπου στις {d}.', en: 'A new application is needed around {d}.' }, againApp: { el: 'Η εφαρμογή θα σας το θυμίσει δύο εβδομάδες πριν.', en: 'The app will remind you two weeks before.' },
+    noT: { el: 'Η αίτηση απορρίφθηκε', en: 'The application was rejected' }, noL: { el: ['Βρείτε στην απόφαση τον λόγο και μέχρι πότε μπορείτε να κάνετε ένσταση.', 'Αν έλειπε κάποιο χαρτί ή έγινε λάθος, διορθώστε το και κάντε νέα αίτηση.', 'Αν διαφωνείτε, ετοιμάστε ένσταση και καταθέστε την πριν λήξει η προθεσμία.'], en: ['Find in the decision the reason and the last day for an objection.', 'If a document was missing or there was a mistake, correct it and apply again.', 'If you disagree, prepare an objection and file it before the deadline.'] }, noH: { el: 'Για δύσκολες περιπτώσεις ρωτήστε το Κέντρο Κοινότητας, ένα ΚΕΠ ή δικηγόρο.', en: 'For difficult cases ask the Community Centre, a KEP or a lawyer.' },
+    objBtn: { el: 'Ετοιμάστε ένσταση', en: 'Prepare an objection' }, newBtn: { el: 'Νέα αίτηση', en: 'Apply again' }, objT: { el: 'Ένσταση', en: 'Objection' }, objLead: { el: 'Γράψτε τα στοιχεία της απόφασης και γιατί διαφωνείτε. Το έγγραφο βγαίνει έτοιμο για υπογραφή. Καταθέστε το στην υπηρεσία που έβγαλε την απόφαση, με τον τρόπο που γράφει η απόφαση, και κρατήστε αριθμό πρωτοκόλλου.', en: 'Write the details of the decision and why you disagree. The paper comes out ready to sign. File it with the office that made the decision, in the way the decision says, and keep the reference number.' }, objDec: { el: 'Η απόφαση', en: 'The decision' }, objWhy: { el: 'Γιατί διαφωνείτε', en: 'Why you disagree' }, objWhyP: { el: 'Γράψτε στα ελληνικά, απλά και σύντομα. Πείτε τι λέει η απόφαση, τι ισχύει στην πραγματικότητα και με ποιο χαρτί φαίνεται.', en: 'Write in Greek, simply and briefly. Say what the decision states, what is actually true and which paper shows it.' }, objDocs: { el: 'Χαρτιά που επισυνάπτετε, ένα σε κάθε γραμμή', en: 'Papers you attach, one on each line' },
     oldPdf: { el: 'Αυτή η έκδοση της εφαρμογής δεν αποθηκεύει έγγραφα. Ανοίξτε τον οδηγό στον browser του κινητού σας.', en: 'This version of the app cannot save papers. Open the guide in your phone’s browser.' },
     oldApp: { el: 'Για να ανοίγουν οι αιτήσεις και τα έγγραφα μέσα στην εφαρμογή, χρειάζεστε τη νέα έκδοση. Απεγκαταστήστε την παλιά και κατεβάστε τη νέα.', en: 'To open applications and papers inside the app you need the new version. Uninstall the old one and download the new one.' }, oldBtn: { el: 'Κατεβάστε τη νέα έκδοση', en: 'Download the new version' },
     acct: { el: 'Επικοινώνησε με τον λογιστή σου για το συγκεκριμένο επίδομα.', en: 'Contact your accountant about this specific benefit.' }, acctPre: { el: 'Αν κάπου κολλήσετε:', en: 'If you get stuck:' },
@@ -56,10 +63,10 @@
   /* h: { S, esc, X, $, $$, foldHTML, setFold, bene, state(id), today(), ls, nav, calm, picks(), setPick, phone, ver, apk } */
   function create(h) {
     const A = root.Apply, { S, esc, X, $, $$ } = h, t = k => U[k][S.lang], b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); };
-    let V = { rep: {}, host: {} }, quiz = [], use = {}, ydText = {}, warned = false, note = '';
+    let V = { rep: {}, host: {}, obj: {} }, quiz = [], use = {}, ydText = {}, warned = false, note = '';
     const native = () => window.AndroidBridge || null, can = n => { const b = native(); return !!b && typeof b[n] === 'function'; };
     const plan = () => A.PLAN[S.apply], b = () => h.bene(S.apply), ctx = () => ({ marital: S.a.marital });
-    const ticks = () => (h.ls.get('epid_ticks') || {})[S.apply] || [], doneOn = id => (h.ls.get('epid_done') || {})[id];
+    const ticks = () => (h.ls.get('epid_ticks') || {})[S.apply] || [], store = () => h.ls.get('epid_done') || {}, rec = id => { const x = store()[id]; return !x ? null : typeof x === 'string' ? { d: x } : x; }, doneOn = id => (rec(id) || {}).d;
     const nice = iso => iso.split('-').reverse().join('/');
     const plus = (iso, m) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + m); return d.toISOString().slice(0, 10); };
     const filled = () => Object.keys(V).some(k => (Array.isArray(V[k]) ? V[k].some(r => Object.values(r).some(Boolean)) : typeof V[k] === 'object' ? Object.values(V[k]).some(Boolean) : V[k]));
@@ -71,6 +78,7 @@
       const p = plan(), be = b(); note = ''; $('#printroot').innerHTML = '';
       $('#applytitle').textContent = t('title').replace('{b}', X(be.name)); const st = h.state(S.apply); $('#applylead').textContent = st ? st[S.lang] : '';
       if (p.auto) { $('#applybody').innerHTML = auto(p, be); return; }
+      if (step === 4) { $('#applybody').innerHTML = `<div class="card" id="abox">${objection(p)}</div>`; preview(); load().catch(() => {}); return; }
       const titles = ['s1', 's2', 's3', 's4'].map(t);
       $('#applybody').innerHTML = `<div class="wiz-grid"><ol class="rail" aria-label="${esc(t('step'))}">${titles.map((x, i) => `<li class="${i === step ? 'cur' : i < step ? 'done' : ''}"><button type="button" data-ago="${i}"><span class="n">${i + 1}</span><span>${esc(x)}</span></button></li>`).join('')}</ol>
         <div class="card"><div class="progress" aria-hidden="true"><i style="width:${(step + 1) * 25}%"></i></div><div id="abox"><span class="stepmeta">${esc(t('step'))} ${step + 1} ${esc(t('of'))} 4</span><h2 id="astep" tabindex="-1">${esc(titles[step])}</h2>${[needs, details, docs, submit][step](p, be)}</div>
@@ -121,6 +129,7 @@
 
     // ---------- 3. Papers ----------
     function chosen() {
+      if (S.astep === 4) return [objPaper()];
       const be = b();
       return A.papers(S.apply, V, { name: be.name.el, body: typeof be.body === 'string' ? be.body : be.body.el, today: nice(h.today()), ticks: ticks(), quiz, yd: isOn('yd'), ydText: ydText[S.apply], rep: isOn('rep'), host: plan().host && isOn('host'), ctx: ctx() });
     }
@@ -172,18 +181,40 @@
       const ways = p.way.map(k => (k === 'web' ? web : `<div class="way"><h3>${esc(t(WAYS[k][0]))}</h3><p>${esc(t(WAYS[k][1]))}</p></div>`)).join('') + (p.way.includes('web') ? '' : steps || links.length ? `<div class="way">${steps ? steps.replace(/h4/g, 'h3') : `<h3>${esc(t('info'))}</h3>`}${links.length ? `<div class="gobtns">${links.map(l => `<button type="button" class="btn sm ghost" data-official="${esc(l.u)}">${esc(X(l.t))} ↗</button>`).join('')}</div>` : ''}</div>` : '');
       return `${old()}<p class="hint wide">${esc(t('s4Lead'))}</p>${ways}<div id="adone">${doneHTML(p)}</div><p class="gohint">${esc(t('acctPre'))}</p><p class="acctline">${esc(t('acct'))}</p>`;
     }
+    const checkDay = id => plus(doneOn(id), A.PLAN[id].wait || 1), renewDay = id => (A.PLAN[id].again ? plus(rec(id).rd || doneOn(id), A.PLAN[id].again) : null);
+    const link = () => { const l = (root.DATA.go[S.apply] || [])[0]; return l ? l.u : plan().src; };
     function doneHTML(p) {
-      const d = doneOn(S.apply), next = d && p.again ? plus(d, p.again) : null;
-      if (!d) return `<div class="donebox"><strong>${esc(t('doneQ'))}</strong><p>${esc(t('doneP'))}</p><button type="button" class="btn teal" data-act="adone">${esc(t('doneBtn'))}</button></div>`;
-      return `<div class="donebox ok"><strong>${esc(t('done').replace('{d}', nice(d)))}</strong><p>${esc(t('keepNo'))}${next ? ' ' + esc(t('again').replace('{d}', nice(next))) + (can('paper') ? ' ' + esc(t('againApp')) : '') : ''}</p><div class="gobtns">${next && !native() ? `<button type="button" class="btn sm" data-act="acal">${esc(t('againBtn'))}</button>` : ''}${filled() ? `<button type="button" class="btn sm ghost" data-act="aclear">${esc(t('clear'))}</button>` : ''}<button type="button" class="linkbtn" data-act="aundo">${esc(t('undo'))}</button></div><span id="aclr" role="status"></span></div>`;
+      const x = rec(S.apply); if (!x) return `<div class="donebox"><strong>${esc(t('doneQ'))}</strong><p>${esc(t('doneP'))}</p><button type="button" class="btn teal" data-act="adone">${esc(t('doneBtn'))}</button></div>`;
+      const app = can('paper'), small = (act, k, cls) => `<button type="button" class="btn sm${cls || ' ghost'}" data-act="${act}">${esc(t(k))}</button>`, foot = `<div class="gobtns">${filled() ? small('aclear', 'clear') : ''}<button type="button" class="linkbtn" data-act="aundo">${esc(t('undo'))}</button></div><span id="aclr" role="status"></span>`;
+      if (x.r === 'ok') { const n = renewDay(S.apply); return `<div class="donebox ok"><strong>${esc(t('okT'))}</strong><p>${esc(n ? t('again').replace('{d}', nice(n)) + (app ? ' ' + t('againApp') : '') : t('okP'))}</p>${n && !app ? `<div class="gobtns">${small('acal', 'calBtn', '')}</div>` : ''}${foot}</div>`; }
+      if (x.r === 'no') return `<div class="donebox bad"><strong>${esc(t('noT'))}</strong><ol class="plain">${t('noL').map(l => `<li>${esc(l)}</li>`).join('')}</ol>${p.appeal ? `<p>${esc(X(p.appeal))}</p>` : ''}<div class="gobtns"><button type="button" class="btn" data-ago="4">${esc(t('objBtn'))}</button>${small('anew', 'newBtn')}</div><p class="gohint">${esc(t('noH'))}</p>${foot}</div>`;
+      const mail = `mailto:?subject=${encodeURIComponent(t('title').replace('{b}', X(b().name)))}&body=${encodeURIComponent(t('mailB').replace('{d}', nice(x.d)).replace('{c}', nice(checkDay(S.apply))).replace('{u}', root.DATA.site + '#' + hash(3)))}`;
+      return `<div class="donebox"><strong>${esc(t('done').replace('{d}', nice(x.d)))}</strong><p>${esc(t('keepNo'))}${p.wait ? ' ' + esc(t('waitM').replace('{n}', p.wait)) : ''}${app ? ' ' + esc(t('remApp').replace('{d}', nice(checkDay(S.apply)))) : ''}</p>
+        <div class="gobtns"><button type="button" class="btn sm" data-official="${esc(link())}">${esc(t('see'))} ↗</button>${app ? '' : small('acal', 'calBtn')}<a class="btn sm ghost" href="${esc(mail)}">${esc(t('mailBtn'))}</a></div>
+        <p class="tellus">${esc(t('tellUs'))}</p><div class="gobtns"><button type="button" class="btn teal" data-act="aok">${esc(t('isOk'))}</button><button type="button" class="btn ghost" data-act="ano">${esc(t('isNo'))}</button></div>${foot}</div>`;
     }
-    function setDone(on) { const d = h.ls.get('epid_done') || {}; if (on) d[S.apply] = h.today(); else delete d[S.apply]; h.ls.set('epid_done', d); $('#adone').innerHTML = doneHTML(plan()); h.onDone(); }
-    // Benefits with an application noted, for the notifications page.
-    function mine() { const d = h.ls.get('epid_done') || {}; return Object.keys(d).filter(id => A.PLAN[id] && h.bene(id)).map(id => ({ id, on: nice(d[id]), next: A.PLAN[id].again ? plus(d[id], A.PLAN[id].again) : null })).sort((x, y) => (d[x.id] < d[y.id] ? 1 : -1)); }
+    function note1(change) { const d = store(); if (change) d[S.apply] = Object.assign({}, rec(S.apply), change); else delete d[S.apply]; h.ls.set('epid_done', d); if ($('#adone')) $('#adone').innerHTML = doneHTML(plan()); h.onDone(); }
+    const ids = () => Object.keys(store()).filter(id => A.PLAN[id] && A.PLAN[id].ask && h.bene(id));
+    // For the lists on the home and notifications pages, newest first.
+    const mine = () => ids().map(id => { const x = rec(id), n = x.r === 'ok' ? renewDay(id) : null; return { id, d: x.d, r: x.r || '', text: t(x.r === 'ok' ? 'isOk' : x.r === 'no' ? 'isNo' : 'waiting') + (n ? '. ' + t('again').replace('{d}', nice(n)) : '. ' + t('done').replace('{d}', nice(x.d)) + '.') }; }).sort((x, y) => (x.d < y.d ? 1 : -1));
+    // What to remind about, for the phone and the browser. See follow() in notify.js.
+    const follow = () => ids().map(id => { const x = rec(id), n = x.r === 'ok' ? renewDay(id) : null; return !x.r ? { id, kind: 'check', day: checkDay(id) } : n ? { id, kind: 'renew', day: n } : null; }).filter(Boolean);
     function calendar() {
-      const day = plus(doneOn(S.apply), plan().again), flat = day.replace(/-/g, ''), end = new Date(Date.parse(day) + 864e5).toISOString().slice(0, 10).replace(/-/g, ''), name = t('againT').replace('{b}', X(b().name));
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Epidomata//EL', 'BEGIN:VEVENT', 'UID:renew-' + S.apply + '-' + flat + '@epidomata', 'DTSTAMP:' + h.today().replace(/-/g, '') + 'T000000Z', 'DTSTART;VALUE=DATE:' + flat, 'DTEND;VALUE=DATE:' + end, 'SUMMARY:' + name.replace(/([\\;,])/g, '\\$1'), 'DESCRIPTION:' + root.DATA.site + '#apply-' + S.apply, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + name.replace(/([\\;,])/g, '\\$1'), 'TRIGGER:-P13DT15H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+      const f = follow().find(x => x.id === S.apply); if (!f) return;
+      const flat = f.day.replace(/-/g, ''), end = new Date(Date.parse(f.day) + 864e5).toISOString().slice(0, 10).replace(/-/g, ''), name = t(f.kind === 'renew' ? 'againT' : 'checkT').replace('{b}', X(b().name)).replace(/([\\;,])/g, '\\$1');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Epidomata//EL', 'BEGIN:VEVENT', 'UID:' + f.kind + '-' + S.apply + '-' + flat + '@epidomata', 'DTSTAMP:' + h.today().replace(/-/g, '') + 'T000000Z', 'DTSTART;VALUE=DATE:' + flat, 'DTEND;VALUE=DATE:' + end, 'SUMMARY:' + name, 'DESCRIPTION:' + root.DATA.site + '#' + hash(3), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + name, 'TRIGGER:' + (f.kind === 'renew' ? '-P13DT15H' : 'PT9H'), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
       download(new Blob([ics], { type: 'text/calendar' }), 'epidoma.ics');
+    }
+
+    // ---------- An objection, when the application was rejected ----------
+    const objPaper = () => A.objection(S.apply, V, { name: b().name.el, body: typeof b().body === 'string' ? b().body : b().body.el, today: nice(h.today()), sent: doneOn(S.apply) ? nice(doneOn(S.apply)) : '', no: V.obj.dno, date: V.obj.ddec, why: V.obj.why, docs: V.obj.docs });
+    function objection(p) {
+      const g = k => A.groups('elderly', {}).find(x => x.id === k), set = k => `<fieldset class="fset"><legend>${esc(X(g(k).t))}</legend><div class="fgrid">${g(k).f.map(f => field(f, f, V[f], V)).join('')}</div></fieldset>`;
+      const area = (id, k, title, hint) => `<div class="field"><label for="${id}">${esc(t(title))}</label>${hint ? `<p class="hint wide">${esc(t(hint))}</p>` : ''}<textarea class="num area" id="${id}" data-obj="${k}" rows="${k === 'why' ? 7 : 3}">${esc(V.obj[k] || '')}</textarea></div>`;
+      return `<h2 id="astep" tabindex="-1">${esc(t('objT'))}</h2>${old()}<p class="hint wide">${esc(t('objLead'))} ${p.appeal ? esc(X(p.appeal)) : ''}</p>
+        <fieldset class="fset"><legend>${esc(t('objDec'))}</legend><div class="fgrid">${field('dno', 'obj.dno', V.obj.dno)}${field('ddec', 'obj.ddec', V.obj.ddec)}</div><br>${area('owhy', 'why', 'objWhy', 'objWhyP')}${area('odocs', 'docs', 'objDocs')}</fieldset>${set('me')}${set('contact')}${set('home')}${privacy()}
+        <div class="gobtns big"><button type="button" class="btn" data-act="apdf">${esc(t('pdf'))}</button><button type="button" class="btn ghost" data-act="aprint">${esc(t('print'))}</button>${canShare() ? `<button type="button" class="btn ghost" data-act="ashare">${esc(t('share'))}</button>` : ''}</div><p class="gohint" id="amsg" role="status">${esc(note)}</p><p class="gohint">${esc(t('noH'))}</p>
+        <h3 class="sec">${esc(t('preview'))}</h3><div class="papers" id="papers" tabindex="0" role="region" aria-label="${esc(t('preview'))}"></div>`;
     }
 
     // The official page: inside the Android app, in a window beside this one on a computer, in a new tab elsewhere.
@@ -214,6 +245,7 @@
         }
         put(el.dataset.v, el.value); warned = false; { const fx = $('#afix'); if (fx) fx.hidden = true; } const er = $('#' + el.id + '_e'); if (!er.hidden) check(el); if ($('#papers')) later(); return true;
       }
+      if (el.dataset.obj) { V.obj[el.dataset.obj] = el.value; later(); return true; }
       if (el.id === 'ydtext') { ydText[S.apply] = el.value; later(); return true; }
       if (el.dataset.quiz) { quiz[+el.dataset.quiz] = el.value === '1'; return true; }
       return false;
@@ -242,16 +274,19 @@
         case 'apdf': out('save'); return true;
         case 'aprint': out('print'); return true;
         case 'ashare': out('share'); return true;
-        case 'adone': setDone(true); return true;
-        case 'aundo': setDone(false); return true;
+        case 'adone': note1({ d: h.today() }); return true;
+        case 'aundo': note1(null); return true;
+        case 'aok': note1({ r: 'ok', rd: h.today() }); return true;
+        case 'ano': note1({ r: 'no', rd: h.today() }); return true;
+        case 'anew': note1(null); h.nav(hash(0)); return true;
         case 'acal': calendar(); return true;
         default: return false;
       }
     }
-    function clear() { const keep = {}; if (S.page === 'apply' && plan() && plan().ask) A.groups(S.apply, ctx()).filter(g => g.rows).forEach(g => { keep[g.key] = [{}]; }); V = Object.assign({ rep: {}, host: {} }, keep); quiz = []; ydText = {}; $('#printroot').innerHTML = ''; }
+    function clear() { const keep = {}; if (S.page === 'apply' && plan() && plan().ask) A.groups(S.apply, ctx()).filter(g => g.rows).forEach(g => { keep[g.key] = [{}]; }); V = Object.assign({ rep: {}, host: {}, obj: {} }, keep); quiz = []; ydText = {}; $('#printroot').innerHTML = ''; }
     const hash = i => 'apply-' + S.apply + (i ? '-' + (i + 1) : '');
     window.addEventListener('afterprint', () => { document.body.classList.remove('printing'); $('#printroot').innerHTML = ''; });
-    return { render, onInput, onChange, onClick, official, hash, mine, doneOn, busy: filled, t, copyText, out };
+    return { render, onInput, onChange, onClick, official, hash, mine, follow, doneOn, busy: filled, t, copyText, out };
   }
   root.ApplyUI = { create, U };
 })(window);
