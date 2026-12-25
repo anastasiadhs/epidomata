@@ -53,6 +53,7 @@ final class OfficialPage {
                 }
                 // Held by the system until the visitor comes back to the app, see forget().
                 Intent i = new Intent(a, CopyReceiver.class)
+                        .addFlags(Intent.FLAG_RECEIVER_FOREGROUND) // someone is waiting: do not queue it behind background work
                         .putStringArrayListExtra(VALUES, values)
                         .putStringArrayListExtra(LABELS, labels)
                         .putExtra(COPIED, in.optString("copied"));

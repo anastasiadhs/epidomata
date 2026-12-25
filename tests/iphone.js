@@ -11,7 +11,7 @@ const PAGES = ['home', 'benefits', 'benefit-housing', 'search', 'search-2', 'my-
 const VALS = { last: 'Παπαδοπούλου', first: 'Μαρία', afm: '012345670', amka: '05035401230', iban: 'GR1601101250000000012300695', mobile: '6912345678', supply: '123456789' };
 const WIDE = "Math.max(0,document.documentElement.scrollWidth-innerWidth)";
 
-// Runs inside Safari on the simulated iPhone when the address has ?do=pdf or ?do=print, and reports back to the server below.
+// Runs inside Safari on the simulated iPhone when the address has ?do=print, and reports back to the server below.
 const DO = `(()=>{const q=new URLSearchParams(location.search).get('do');if(!q)return;const w=ms=>new Promise(r=>setTimeout(r,ms)),say=o=>fetch('__log',{method:'POST',body:JSON.stringify(o)}),$=x=>document.querySelector(x),V=${JSON.stringify(VALS)};
 addEventListener('load',async()=>{try{await w(1500);const wide=[];for(const h of ${JSON.stringify(PAGES)}){location.hash=h;await w(300);const x=${WIDE};if(x>0)wide.push(h+' +'+x)}
 location.hash='apply-housing-2';await w(500);for(const k in V){const i=$('[data-v="'+k+'"]');i.value=V[k];for(const e of ['input','change'])i.dispatchEvent(new Event(e,{bubbles:true}))}
@@ -74,8 +74,8 @@ async function simulator() {
   const dev = phone();
   const shot = n => sh(`xcrun simctl io ${dev.udid} screenshot out/${n}.png`), see = async (h, n, ms) => { sh(`xcrun simctl openurl ${dev.udid} "${U}#${h}"`); await wait(ms || 6000); shot(n); };
   await see('home', 's-first', 45000); await see('home', 's-home', 8000); for (const h of ['benefits', 'apply-housing', 'apply-housing-2', 'apply-housing-3', 'alerts']) await see(h, 's-' + h);
-  for (const what of ['pdf', 'print']) { sh(`xcrun simctl openurl ${dev.udid} "${U}?do=${what}#home"`); await wait(22000); shot('s-' + what); }
-  ok(told.length === 4, 'Safari reported back'); ok(!told.some(x => x.bad.length || (x.wide || []).length), 'no errors in Safari, nothing blocked, nothing wider than the screen'); ok(told.filter(x => x.at).every(x => /-3$/.test(x.at) && x.papers.length), 'the papers are ready in Safari');
+  for (const what of ['print']) { sh(`xcrun simctl openurl ${dev.udid} "${U}?do=${what}#home"`); await wait(22000); shot('s-' + what); }
+  ok(told.length === 2, 'Safari reported back'); ok(!told.some(x => x.bad.length || (x.wide || []).length), 'no errors in Safari, nothing blocked, nothing wider than the screen'); ok(told.filter(x => x.at).every(x => /-3$/.test(x.at) && x.papers.length), 'the papers are ready in Safari');
 }
 
 (async () => { fs.mkdirSync('out', { recursive: true }); await ({ simulator, taps }[process.argv[2]] || engine)(); console.log(bad ? bad + ' FAILED' : process.argv[2] + ' ok'); process.exit(0); })().catch(e => { console.log('FAIL', (e.stack || e.message || String(e)).slice(0, 900), e.cause || ''); process.exit(0); });

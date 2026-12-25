@@ -26,10 +26,15 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   await p.click('[data-official]'); await wait(12000); await shot('7-official');
   const top = adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1'); ok(/chrome/i.test(top), 'official page in a browser tab: ' + top.trim()); ok(new RegExp(PKG).test(adb('shell dumpsys activity activities | grep -A3 "Task{" | head -8')), 'inside the app’s own task');
   // The buttons are drawn by the browser from our layout. Press the second one (ΑΜΚΑ) like a finger would; see 7-official.png.
-  const [w, h] = /(\d+)x(\d+)/.exec(adb('shell wm size')).slice(1).map(Number); adb(`shell input tap ${Math.round(w * .3)} ${Math.round(h * .9425)}`); await wait(900); await shot('8-copied');
-  const copies = () => (adb('logcat -d -s EPID:I').match(/copied ΑΜΚΑ/g) || []).length; ok(copies() === 1, 'the copy button answers');
-  await d.input.press('Back'); await wait(2500); await shot('9-back');
-  ok(new RegExp(PKG + '/.MainActivity').test(adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1')), 'back leads to the app');
+  const [w, h] = /(\d+)x(\d+)/.exec(adb('shell wm size')).slice(1).map(Number), onTop = () => adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1');
+  // Presses the button and says how long the copy took, in milliseconds, or null.
+  const press = async () => { adb('logcat -c'); const t = Date.now(); adb(`shell input tap ${Math.round(w * .3)} ${Math.round(h * .9425)}`); for (let i = 0; i < 40; i++) { if (/copied ΑΜΚΑ/.test(adb('logcat -d -s EPID:I'))) return Date.now() - t; await wait(150); } return null; };
+  const leave = async () => { for (let i = 0; i < 5 && !onTop().includes(PKG + '/.MainActivity'); i++) { await d.input.press('Back'); await wait(2000); } };
+  const first = await press(); await wait(300); await shot('8-copied');
+  ok(first !== null && first < 2500, `the copy button answers after ${first} ms`);
+  if (first === null) console.log(adb('logcat -d').split('\n').filter(x => /EPID|CustomTab|pending intent|BroadcastQueue/i.test(x)).slice(-15).join('\n'), adb('shell dumpsys activity broadcasts | head -60').slice(0, 3000));
+  await leave(); await wait(500); await shot('9-back');
+  ok(onTop().includes(PKG + '/.MainActivity'), 'back leads to the app');
   // What the button copied: paste it into a field of the page.
   await p.evaluate(() => { location.hash = 'apply-birth-2'; }); await p.waitForSelector('[data-v="email"]'); await p.fill('[data-v="email"]', ''); await p.tap('[data-v="email"]').catch(() => p.click('[data-v="email"]')); await wait(500); adb('shell input keyevent 279'); await wait(800);
   const pasted = await p.inputValue('[data-v="email"]'); ok(pasted === vals.amka, 'the copy button copied the right value: ' + pasted);
@@ -38,7 +43,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   // The noted application reaches the app, which will remind about the renewal.
   await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-act="adone"]'); await p.click('[data-act="adone"]'); await wait(800); const state = adb(`shell "run-as ${PKG} cat shared_prefs/notif.xml"`); ok(/follow/.test(state) && /check/.test(state) && /housing/.test(state), 'the app knows when to ask about the decision');
   // Again and again: opening the page and pressing a button must work every time.
-  let worked = 0; for (let i = 0; i < 6; i++) { await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-official]'); await wait(500); adb('logcat -c'); await p.click('[data-official]'); await wait(6000); adb(`shell input tap ${Math.round(w * .3)} ${Math.round(h * .9425)}`); await wait(1200); worked += copies(); await d.input.press('Back'); await wait(1800); }
-  ok(worked === 6, `the copy button answers every time: ${worked} of 6`);
+  const times = []; for (let i = 0; i < 6; i++) { await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-official]'); await wait(500); await p.click('[data-official]'); await wait(6000); times.push(await press()); await leave(); await wait(800); }
+  ok(times.every(x => x !== null && x < 2500), 'the copy button answers every time, ms: ' + times.join(', '));
   await d.close(); console.log(bad ? bad + ' FAILED' : 'app ok'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message); try { execSync('adb exec-out screencap -p > out/failure.png'); } catch (x) { /* no picture */ } process.exit(1); });
