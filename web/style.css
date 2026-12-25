@@ -309,7 +309,7 @@ footer .wrap { display: grid; gap: 6px; }
 .way { background: var(--surface); border: 1px solid var(--rule); border-left: 5px solid var(--primary); border-radius: 4px; padding: 16px 20px; margin-top: 14px; max-width: 760px; } .way.on { border-left-color: var(--teal); }
 .way h3 { font-family: var(--f-display); font-size: calc(20px * var(--fs, 1)); font-weight: 600; } .way p { margin-top: 6px; } .way .gobtns { margin-top: 12px; }
 .notifyme:not(:empty) { margin-top: 16px; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 6px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; } .notifyme p { max-width: 54ch; }
-.btn[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--primary-ink); }
+.btn[aria-pressed="true"], .btn.ghost[aria-pressed="true"]:hover { background: var(--teal); border-color: var(--teal); color: var(--primary-ink); }
 
 /* Assistant */
 .asstbtn { position: fixed; z-index: 20; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 18px 10px 15px; background: var(--teal); color: var(--primary-ink); border: 2px solid var(--surface); border-radius: 26px; font-weight: 600; box-shadow: 0 3px 12px rgb(10 25 50 / .28); transition: opacity .2s, transform .25s ease, visibility 0s; }
@@ -426,3 +426,4 @@ body[data-page="page"] .backbtn { color: var(--ink); text-decoration: none; } bo
 /* My applications */
 #mine:not(:empty) { margin-bottom: 40px; } #mine h2 { font-size: calc(26px * var(--fs, 1)); } .mine a { grid-template-columns: minmax(0, 1fr) auto; } .mine .what, .mine .chev { grid-column: auto !important; grid-row: auto !important; } .dl .r-ok { border-left-color: var(--teal); } .dl .r-no { border-left-color: var(--bad); }
 .donebox.bad { border-color: var(--bad); background: var(--bad-soft); } .donebox .plain { margin: 8px 0 12px; } .donebox .tellus { margin: 16px 0 0; font-weight: 600; } .donebox .gobtns + .gobtns { margin-top: 12px; }
+.donebox .gohint { color: var(--ink-2); }
