@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Every night, so that dates, pages and calendars are right even on a day with no changes.
+  schedule:
+    - cron: "7 2 * * *"
 permissions:
   contents: write
   pages: write
@@ -13,7 +16,8 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
-      - run: node tools/calendar.js
+      - run: for t in engine blanks assistant talk notify apply; do node tests/$t.js > /tmp/t.txt || { cat /tmp/t.txt; exit 1; }; done
+      - run: node tools/calendar.js && node tools/pages.js
       # Tie the page to its own scripts, so a browser never mixes a new page with old cached code.
       - run: |
           sed -i -E "s#(src|href)=\"([a-z-]+\.(js|css))\"#\1=\"\2?v=${GITHUB_SHA::8}\"#" web/index.html

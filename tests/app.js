@@ -24,7 +24,10 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   await p.evaluate(() => { location.hash = 'apply-housing-4'; }); await p.waitForSelector('[data-official]'); await wait(600); await shot('6-submit');
   await p.click('[data-official]'); await wait(12000); await shot('7-official');
   const top = adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1'); ok(/chrome/i.test(top), 'official page in a browser tab: ' + top.trim()); ok(new RegExp(PKG).test(adb('shell dumpsys activity activities | grep -A3 "Task{" | head -8')), 'inside the app’s own task');
-  adb('logcat -c'); await d.tap({ res: PKG + ':id/c1' }); await wait(900); await shot('8-copied'); console.log(adb(`shell "logcat -d | grep -iE 'CopyReceiver|${PKG}|clipboard|toast' | tail -8"`));
+  // The buttons are drawn by the browser from our layout: find the one that says ΑΜΚΑ at the bottom of the screen and press it like a finger.
+  adb('shell uiautomator dump /sdcard/ui.xml'); adb('pull /sdcard/ui.xml out/ui.xml'); const ui = require('fs').readFileSync('out/ui.xml', 'utf8');
+  const spots = [...ui.matchAll(/text="ΑΜΚΑ"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)].map(m => m.slice(1).map(Number)).sort((a, b) => b[1] - a[1]); console.log('buttons', JSON.stringify(spots));
+  adb('logcat -c'); const [x1, y1, x2, y2] = spots[0]; adb(`shell input tap ${(x1 + x2) >> 1} ${(y1 + y2) >> 1}`); await wait(900); await shot('8-copied');
   await d.input.press('Back'); await wait(2500); await shot('9-back');
   ok(new RegExp(PKG + '/.MainActivity').test(adb('shell dumpsys activity activities | grep -E "topResumedActivity" | head -1')), 'back leads to the app');
   // What the button copied: paste it into a field of the page.

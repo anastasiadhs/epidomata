@@ -12,7 +12,7 @@
       .replace(/ευ/g, 'ev').replace(/αυ/g, 'av').replace(/αι/g, 'e').replace(/ει|οι|υι/g, 'i').replace(/ου/g, 'u').replace(/μπ/g, 'v').replace(/ντ/g, 'd').replace(/γγ|γκ/g, 'g')
       .replace(/[α-ως]/g, c => GREEK[c] === undefined ? c : GREEK[c])
       .replace(/([a-z])8/g, '$1th').replace(/8([a-z])/g, 'th$1').replace(/w/g, 'o').replace(/th/g, '\u0001').replace(/ch/g, 'x').replace(/(^|[^a-z\u0001])h/g, '$1')
-      .replace(/([ea])[uf]/g, '$1v').replace(/ou|oy/g, 'u').replace(/ai/g, 'e').replace(/ei|oi/g, 'i').replace(/nt/g, 'd').replace(/mp|b/g, 'v').replace(/gk|gg/g, 'g')
+      .replace(/([ea])(?:[uf]|y(?=[bcdfgjklmnpqrstvxz\u0001]))/g, '$1v').replace(/ou|oy/g, 'u').replace(/ai/g, 'e').replace(/ei|oi/g, 'i').replace(/nt/g, 'd').replace(/mp|b/g, 'v').replace(/gk|gg/g, 'g')
       .replace(/c/g, 'k').replace(/h/g, 'i').replace(/x/g, '').replace(/y/g, 'i').replace(/\u0001/g, 'th').replace(/([a-z])\1+/g, (m, ch) => (m.length > 2 ? m : ch));
   }
   const tokens = s => canon(s).split(/[^a-z0-9]+/).filter(Boolean);

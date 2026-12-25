@@ -5,6 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Οδηγός επιδομάτων</title>
+<!--public-->
+<meta name="description" content="Δείτε δωρεάν ποια επιδόματα δικαιούστε, πόσα χρήματα είναι και τι χαρτιά χρειάζεστε, και ετοιμάστε την αίτηση μόνοι σας. Ανώνυμα, χωρίς εγγραφή.">
+<link rel="canonical" href="{{SITE}}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Οδηγός επιδομάτων"><meta property="og:locale" content="el_GR"><meta property="og:title" content="Ποια επιδόματα δικαιούστε;"><meta property="og:description" content="Απαντήστε σε λίγες απλές ερωτήσεις, δείτε τι σας ταιριάζει και ετοιμάστε την αίτηση μόνοι σας. Δωρεάν και ανώνυμα."><meta property="og:url" content="{{SITE}}"><meta property="og:image" content="{{SITE}}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<!--/public-->
 <meta name="claude:search" content="A bilingual Greek and English questionnaire that checks which Greek state benefits (επιδόματα) a household may qualify for, such as child benefit, housing allowance, heating allowance and unemployment benefit. You answer five short sections and get a ledger of likely, to-check and unlikely benefits with amounts, conditions, how to apply and official sources. Looks like a clean government-style form with a blue and white palette.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#164f9c">
@@ -39,6 +44,7 @@
 </header>
 
 <main id="main">
+  <noscript><p class="wrap body">Για τις ερωτήσεις και τις αιτήσεις χρειάζεται JavaScript. Δείτε τον <a href="epidoma/">κατάλογο με όλα τα επιδόματα</a>.</p></noscript>
   <section class="view" id="view-home">
     <div class="wrap hero">
       <div>
@@ -161,7 +167,7 @@
   <div class="wrap">
     <p><span data-i="footer"></span><span id="verified"></span></p>
     <p data-i="help"></p>
-    <p><a href="#about" data-i="navAbout"></a> &nbsp; <a href="#legal" data-i="legalTitle"></a></p>
+    <p><a href="#about" data-i="navAbout"></a> &nbsp; <a href="#legal" data-i="legalTitle"></a><!--public--> &nbsp; <a href="epidoma/" id="listlink" data-i="listLink">Κατάλογος επιδομάτων</a><!--/public--></p>
   </div>
 </footer>
 

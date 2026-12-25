@@ -163,6 +163,7 @@
     legalPriv: { el: 'Απόρρητο', en: 'Privacy' },
     legalContact: { el: 'Επικοινωνία', en: 'Contact' },
     legalUpd: { el: 'Τελευταία αλλαγή', en: 'Last changed' },
+    listLink: { el: 'Κατάλογος επιδομάτων', en: 'List of benefits' },
     footer: { el: 'Ανεξάρτητος οδηγός, όχι επίσημη υπηρεσία του Δημοσίου. Ισχύον: ', en: 'An independent guide, not an official government service. Current as of ' },
     help: { el: 'Βοήθεια από φορείς: γραμμή ΟΠΕΚΑ 1555 και Κέντρα Κοινότητας.', en: 'Help from the agencies: OPEKA line 1555 and Community Centres.' },
     unit_years: { el: 'έτη', en: 'years' },
@@ -196,7 +197,7 @@
     $('#verified').textContent = window.DATA.verified[S.lang];
     $('#stopbtn').setAttribute('aria-label', T('stopMove'));
     $('#sizebtn').setAttribute('aria-label', T('size')); $('#find').placeholder = T('findPh'); $('#asstx').setAttribute('aria-label', T('close')); $('#asstin').placeholder = T('asstPh'); $('#asstin').setAttribute('aria-label', T('asstPh'));
-    renderBell();
+    renderBell(); if ($('#listlink')) $('#listlink').href = (S.lang === 'en' ? 'en/' : '') + 'epidoma/';
     $$('.langbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
   }
 
@@ -442,7 +443,7 @@
   function onInput(e) {
     const t = e.target;
     if (S.page === 'apply' && t.closest('#view-apply')) { if (e.type === 'input') apply.onInput(e); else apply.onChange(e); return; }
-    if (t.id === 'find') { S.find = t.value; renderBenefits(); return; }
+    if (t.id === 'find') { if (e.type === 'input') { S.find = t.value; renderBenefits(); } return; }
     if (t.id === 'mc_m' || t.id === 'mc_k') { const m = parseFloat($('#mc_m').value); if (m >= 0) { S.a.income = String(Math.round(m * +$('#mc_k').value)); $('#f_income').value = S.a.income; $('#f_income_e').hidden = true; save(); } return; }
     if (!t.name || t.name.indexOf('f_') !== 0) return;
     const k = t.name.slice(2);
