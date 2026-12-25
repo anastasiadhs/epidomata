@@ -295,7 +295,11 @@ window.DATA.go = {
 // Address of the Android installer. Set after the first build, e.g.
 // https://github.com/YOUR-NAME/YOUR-REPO/releases/latest/download/epidomata.apk
 // v = the app's versionCode (app/build.gradle.kts); older apps are told to update.
+<<<<<<< HEAD
 window.DATA.apk = { url: 'https://github.com/anastasiadhs/epidomata/releases/latest/download/epidomata.apk', v: 3 };
+=======
+window.DATA.apk = { url: 'https://github.com/anastasiadhs/epidomata/releases/latest/download/epidomata.apk', v: 3 };
+>>>>>>> main
 
 // Benefits shown in the list only (not part of the questionnaire).
 window.DATA.benefits.push(
