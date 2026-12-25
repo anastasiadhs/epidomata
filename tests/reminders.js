@@ -16,8 +16,11 @@ const newest = JSON.parse(fs.readFileSync(path.join(__dirname, '../web/feed.json
 
 // The phone's own daily job. The app is not on the screen.
 async function daily() {
-  await wait(1500); const jobs = [...new Set([...adb('shell dumpsys jobscheduler').matchAll(new RegExp(`JOB #u0a\\d+/(\\d+): \\S+ ${PKG}/`, 'g'))].map(x => x[1]))];
-  if (!jobs.length) ok(false, 'the daily job is not there'); jobs.forEach(j => quiet(`shell cmd jobscheduler run -f ${PKG} ${j}`)); await wait(12000);
+  await wait(1500); const dump = adb('shell dumpsys jobscheduler'), jobs = new Map();
+  // "JOB #u0a12/3: ab12 gr.epidomata.guide/…", newer phones put a name space before the "#".
+  for (const m of dump.matchAll(new RegExp(`JOB (?:(\\S*?)[:@]?)?#u0a\\d+/(\\d+)[^\\n]*?${PKG}/`, 'g'))) jobs.set(m[2], (m[1] || '').replace(/^@|@$/g, ''));
+  if (!jobs.size) { ok(false, 'the daily job is not there'); console.log(dump.split('\n').map((x, i, all) => (x.includes(PKG) ? all.slice(Math.max(0, i - 1), i + 2).join('\n') : '')).filter(Boolean).slice(0, 25).join('\n--\n').slice(0, 5000)); }
+  for (const [id, space] of jobs) { const said = quiet(`shell cmd jobscheduler run -f ${space ? '-n ' + space + ' ' : ''}${PKG} ${id}`); if (!daily.said) { daily.said = true; console.log('job', id, space || '(no name space)', '|', said.slice(0, 200)); } } await wait(12000);
 }
 // Notes an application, as the page does.
 function noted(...follow) {
