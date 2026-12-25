@@ -88,9 +88,18 @@
     },
     limitsH: { el: 'Όρια του εργαλείου', en: 'What this tool cannot do' },
     limits: {
-      el: ['Δεν είναι επίσημη υπηρεσία και δεν υποβάλλει αιτήσεις.', 'Δεν στέλνει τίποτα πουθενά: οι απαντήσεις μένουν στον browser σας και χάνονται όταν κλείσετε τη σελίδα.', 'Οι κανόνες αλλάζουν. Επιβεβαιώστε πάντα στον φορέα πριν αποφασίσετε.', 'Δύο πεδία έχουν αβεβαιότητα στις πηγές: το ύψος του επιδόματος γέννησης για 4ο παιδί και πάνω, και η τρέχουσα μορφή του επιδόματος ανεργίας.'],
-      en: ['It is not an official service and does not submit applications.', 'It sends nothing anywhere: your answers stay in your browser and disappear when you close the page.', 'Rules change. Always confirm with the agency before you decide.', 'Two points are uncertain in the sources: the birth allowance for a 4th child and above, and the current form of the unemployment benefit.'],
+      el: ['Δεν είναι επίσημη υπηρεσία και δεν υποβάλλει αιτήσεις.', 'Δεν στέλνει τίποτα πουθενά: οι απαντήσεις μένουν στη συσκευή σας.', 'Οι κανόνες αλλάζουν. Επιβεβαιώστε πάντα στον φορέα πριν αποφασίσετε.', 'Δύο πεδία έχουν αβεβαιότητα στις πηγές: το ύψος του επιδόματος γέννησης για 4ο παιδί και πάνω, και η τρέχουσα μορφή του επιδόματος ανεργίας.'],
+      en: ['It is not an official service and does not submit applications.', 'It sends nothing anywhere: your answers stay on your device.', 'Rules change. Always confirm with the agency before you decide.', 'Two points are uncertain in the sources: the birth allowance for a 4th child and above, and the current form of the unemployment benefit.'],
     },
+    agree: { el: 'Το αποτέλεσμα είναι ενδεικτικό. Ξεκινώντας, αποδέχεστε τους', en: 'The result is only an indication. By starting, you accept the' },
+    legalLink: { el: 'όρους χρήσης και το απόρρητο', en: 'terms of use and privacy notice' },
+    legalTitle: { el: 'Όροι χρήσης και απόρρητο', en: 'Terms of use and privacy' },
+    legalTerms: { el: 'Όροι χρήσης', en: 'Terms of use' },
+    legalPriv: { el: 'Απόρρητο', en: 'Privacy' },
+    legalContact: { el: 'Επικοινωνία', en: 'Contact' },
+    legalUpd: { el: 'Τελευταία αλλαγή', en: 'Last changed' },
+    legalGit: { el: 'Γράψτε μας στο GitHub', en: 'Write to us on GitHub' },
+    legalPub: { el: 'Ό,τι γράφετε εκεί είναι δημόσιο. Μη γράψετε προσωπικά στοιχεία.', en: 'What you write there is public. Do not include personal details.' },
     footer: { el: 'Ανεξάρτητος οδηγός, όχι επίσημη υπηρεσία του Δημοσίου. Ισχύον: ', en: 'An independent guide, not an official government service. Current as of ' },
     help: { el: 'Βοήθεια από φορείς: γραμμή ΟΠΕΚΑ 1555 και Κέντρα Κοινότητας.', en: 'Help from the agencies: OPEKA line 1555 and Community Centres.' },
     unit_years: { el: 'έτη', en: 'years' },
@@ -219,7 +228,7 @@
 
   function showView(v) {
     S.view = v;
-    ['check', 'sources'].forEach(n => { $('#view-' + n).hidden = n !== v; });
+    ['check', 'sources', 'legal'].forEach(n => { $('#view-' + n).hidden = n !== v; });
     $$('.nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.view === v)));
     save();
   }
@@ -377,12 +386,13 @@
   }
 
   // Android app only: tell the native side which benefits apply, so reminders are personal.
-  function syncBridge() {
+  function syncBridge(clear) {
     try {
       if (!window.AndroidBridge) return;
-      let ids = null;
-      if (S.a && Object.keys(S.a).length) ids = Engine.evaluate(S.a).results.filter(r => r.status === 'likely' || r.status === 'check').map(r => r.id);
-      window.AndroidBridge.save(JSON.stringify({ lang: S.lang, eligible: ids }));
+      const m = { lang: S.lang };
+      if (clear) m.eligible = null; // forget the stored list
+      else if (S.phase === 'results') m.eligible = Engine.evaluate(S.a).results.filter(r => r.status === 'likely' || r.status === 'check').map(r => r.id);
+      window.AndroidBridge.save(JSON.stringify(m));
     } catch (e) { /* ignore */ }
   }
 
@@ -440,6 +450,12 @@
     $('#method').innerHTML = `<h3>${esc(T('methodH'))}</h3>${listHTML(UI.method[S.lang])}<h3>${esc(T('limitsH'))}</h3>${listHTML(UI.limits[S.lang])}`;
   }
 
+  function renderLegal() {
+    const L = window.LEGAL, part = a => a.map(x => `<h4>${esc(X(x.h))}</h4>${x.p[S.lang].map(t => `<p>${esc(t)}</p>`).join('')}`).join('');
+    const who = [L.owner.name && `<p>${esc(L.owner.name)}</p>`, L.owner.email && `<p><a href="mailto:${esc(L.owner.email)}">${esc(L.owner.email)}</a></p>`].filter(Boolean).join('');
+    $('#legalbody').innerHTML = `<p>${esc(T('legalUpd'))}: ${esc(X(L.updated))}</p><h3>${esc(T('legalTerms'))}</h3>${part(L.terms)}<h3>${esc(T('legalPriv'))}</h3>${part(L.privacy)}<h3>${esc(T('legalContact'))}</h3>${who}<p><a href="${esc(L.contact)}" target="_blank" rel="noopener noreferrer">${esc(T('legalGit'))}</a>. ${esc(T('legalPub'))}</p>`;
+  }
+
   // ---------- Events ----------
   function onClick(e) {
     const t = e.target.closest('button, a'); if (!t) return;
@@ -448,7 +464,7 @@
       t.setAttribute('aria-expanded', String(open)); $('#p_' + key).hidden = !open; S.open[key] = open; return;
     }
     if (t.dataset.view === 'library') { S.view = 'check'; go('intro'); showView('check'); $$('.nav button').forEach(b => b.setAttribute('aria-current', String(b === t))); $('#all').scrollIntoView(); return; }
-    if (t.dataset.view) { showView(t.dataset.view); if (t.dataset.view === 'sources') renderSources(); window.scrollTo(0, 0); return; }
+    if (t.dataset.view) { showView(t.dataset.view); if (t.dataset.view === 'sources') renderSources(); if (t.dataset.view === 'legal') renderLegal(); window.scrollTo(0, 0); return; }
     if (t.dataset.lang) { S.lang = t.dataset.lang; try { localStorage.setItem('epid_lang', S.lang); } catch (x) { /* ignore */ } syncBridge(); rerender(); return; }
     if (t.dataset.go !== undefined) { go('wizard', parseInt(t.dataset.go, 10)); return; }
     if (t.dataset.act === 'help') {
@@ -460,7 +476,7 @@
       case 'btnBack': go('wizard', Math.max(0, S.step - 1)); break;
       case 'btnNext': if (validateStep()) { if (S.step < STEPS.length - 1) go('wizard', S.step + 1); else go('results'); } break;
       case 'btnEdit': go('wizard', 0); break;
-      case 'btnRestart': S.a = {}; S.open = {}; go('intro'); break;
+      case 'btnRestart': S.a = {}; S.open = {}; syncBridge(true); go('intro'); break;
       case 'btnCopy': copySummary(); break;
       default: break;
     }
@@ -471,6 +487,7 @@
     if (S.phase === 'wizard') renderWizard();
     if (S.phase === 'results') renderResults();
     if (S.view === 'sources') renderSources();
+    if (S.view === 'legal') renderLegal();
     save();
   }
 
@@ -480,7 +497,8 @@
     document.addEventListener('input', onInput);
     document.addEventListener('change', onInput);
     $('#wiz').addEventListener('submit', e => { e.preventDefault(); $('#btnNext').click(); });
-    setStatic(); renderIntro(); renderSources();
+    if (location.hash === '#legal') S.view = 'legal';
+    setStatic(); renderIntro(); renderSources(); renderLegal();
     showView(S.view);
     if (S.phase === 'wizard') go('wizard', S.step); else if (S.phase === 'results') go('results'); else go('intro');
     window.scrollTo(0, 0);

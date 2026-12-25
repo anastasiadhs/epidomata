@@ -73,13 +73,15 @@ public class MainActivity extends Activity {
             }
 
             private void fallback(WebView view, WebResourceRequest request) {
-                if (request.isForMainFrame() && LIVE_HOST.equals(request.getUrl().getHost())) view.loadUrl(BUNDLED);
+                if (request.isForMainFrame() && !HOST.equals(request.getUrl().getHost())) view.loadUrl(BUNDLED);
             }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
                 if (HOST.equals(u.getHost())) return false;
+                // The live site may move to its own domain; follow the server's redirect inside the app.
+                if (request.isRedirect() && request.isForMainFrame()) return false;
                 if (LIVE_HOST.equals(u.getHost()) && u.getPath() != null && u.getPath().startsWith("/epidomata/")) return false;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, u));
@@ -113,6 +115,7 @@ public class MainActivity extends Activity {
                 org.json.JSONObject st = old == null ? new org.json.JSONObject() : new org.json.JSONObject(old);
                 if (in.has("lang")) st.put("lang", in.getString("lang"));
                 if (in.optJSONArray("eligible") != null) st.put("eligible", in.getJSONArray("eligible"));
+                else if (in.has("eligible") && in.isNull("eligible")) st.remove("eligible");
                 sp.edit().putString("state", st.toString()).apply();
             } catch (Exception ignored) { }
         }

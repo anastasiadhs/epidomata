@@ -11,10 +11,15 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Επιδόματα">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap">
 <style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(fonts/plex-greek-400.woff2) format("woff2"); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url(fonts/plex-greek-500.woff2) format("woff2"); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(fonts/plex-greek-600.woff2) format("woff2"); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: swap; src: url(fonts/serif-greek-600.woff2) format("woff2"); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(fonts/plex-latin-400.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url(fonts/plex-latin-500.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(fonts/plex-latin-600.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: swap; src: url(fonts/serif-latin-600.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 /* Layout idea: a ledger. Thin rules, one row per benefit, status in the first column, expandable detail. */
 :root {
   --bg: #f3f5f9; --surface: #ffffff; --surface-2: #e9eef6; --ink: #0e1c33; --ink-2: #44546b; --muted: #596a82;
@@ -210,6 +215,9 @@ select { max-width: 460px; }
 .startip { color: var(--muted); font-size: 14px; margin: -12px 0 18px; }
 footer { border-top: 1px solid var(--rule); background: var(--surface); padding-block: 24px; color: var(--ink-2); font-size: 14px; }
 footer .wrap { display: grid; gap: 6px; }
+.linkbtn { background: none; border: 0; padding: 4px 0; color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.agree { margin-top: 12px; font-size: 14px; color: var(--ink-2); max-width: 60ch; }
+#legalbody h4 { font-size: 16px; margin: 20px 0 6px; } #legalbody p { margin-top: 8px; }
 
 @media (max-width: 860px) {
   .wiz-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -262,6 +270,7 @@ footer .wrap { display: grid; gap: 6px; }
           <div class="cta">
             <button type="button" class="btn" id="btnStart" data-i="start">Ξεκινήστε τον έλεγχο</button>
           </div>
+          <p class="agree"><span data-i="agree"></span> <button type="button" class="linkbtn" data-view="legal" data-i="legalLink"></button></p>
           <ul class="facts">
             <li data-i="f1">13 επιδόματα</li>
             <li data-i="f2">περίπου 4 λεπτά</li>
@@ -320,18 +329,45 @@ footer .wrap { display: grid; gap: 6px; }
     <ul class="srcl" id="srclist"></ul>
     <div class="method" id="method"></div>
   </section>
+
+  <section id="view-legal" hidden>
+    <div class="pagehead"><h2 data-i="legalTitle">Όροι χρήσης και απόρρητο</h2></div>
+    <div class="method" id="legalbody"></div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p><span data-i="footer"></span><span id="verified3"></span></p>
     <p data-i="help"></p>
+    <p><button type="button" class="linkbtn" data-view="legal" data-i="legalLink"></button></p>
   </div>
 </footer>
 
 <script src="engine.js"></script>
 <script src="data.js"></script>
+<script src="legal.js"></script>
 <script src="app.js"></script>
 <script>try{if("serviceWorker" in navigator&&!window.AndroidBridge&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}</script>
+<script>
+// Keep an open page current: when a newer version is online, or the day changes, reload from the start screen (never during the questions).
+(function () {
+  var tag = document.querySelector('script[src*="app.js?v="]'), day = new Date().toDateString(), last = 0;
+  function idle() { var i = document.getElementById('intro'), v = document.getElementById('view-check'); return i && !i.hidden && !v.hidden; }
+  function check() {
+    if (document.hidden || !idle()) return;
+    if (new Date().toDateString() !== day) { location.reload(); return; }
+    if (!tag || Date.now() - last < 300000) return;
+    last = Date.now();
+    fetch('./?t=' + last, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var m = /app\.js\?v=([0-9a-f]+)/.exec(t); if (!m || tag.src.indexOf(m[1]) > -1) return;
+      try { if (sessionStorage.getItem('epid_v') === m[1]) return; sessionStorage.setItem('epid_v', m[1]); } catch (e) { return; }
+      if (idle()) location.reload();
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', check);
+  setInterval(check, 600000);
+})();
+</script>
 </body>
 </html>
