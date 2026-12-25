@@ -1,0 +1,26 @@
+webkit 27.2
+ok   the assistant answers: Γεια σας! Πείτε μου την κατάστασή σας με δικά σας λόγια ή ρωτήστε με για ένα επίδομα.  Τι δικαιούμαι; Ποια επιδόματα είναι ανοιχτά τώρα; Ποι
+ok   iPhone: nothing wider than the screen 
+ok   iPhone: no empty page 
+ok   iPhone: nothing blocked, no errors 
+ok   small iPhone: nothing wider than the screen 
+ok   small iPhone: no empty page 
+ok   small iPhone: nothing blocked, no errors 
+ok   dark: nothing wider than the screen 
+ok   dark: no empty page 
+ok   dark: nothing blocked, no errors 
+ok   Mac: nothing wider than the screen 
+ok   Mac: no empty page 
+ok   Mac: nothing blocked, no errors 
+ok   Mac: PDF downloaded: Στοιχεία_αίτησης_-_Επίδομα_στέγασης.pdf
+ok   right details show no error
+ok   on to the papers
+ok   no plain download on an iPhone
+ok   PDF handed to the phone: Στοιχεία αίτησης - Επίδομα στέγασης.pdf 55385 bytes
+ok   NotAllowedError: the file is offered the plain way (1, 1)
+ok   AbortError: nothing more happens (0, 0)
+ok   on to the last step
+ok   the whole application without errors 
+ok   nothing personal is kept
+calendar links webcal://anastasiadhs.github.io/epidomata/cal/el/all.ics
+webkit ok
