@@ -86,10 +86,12 @@ public class FeedWorker extends Worker {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String lang = "el";
         Set<String> eligible = null;
+        JSONArray follow = null;
         String state = sp.getString("state", null);
         if (state != null) {
             JSONObject st = new JSONObject(state);
             lang = "en".equals(st.optString("lang")) ? "en" : "el";
+            follow = st.optJSONArray("follow");
             JSONArray el = st.optJSONArray("eligible");
             if (el != null) {
                 eligible = new HashSet<>();
@@ -104,9 +106,11 @@ public class FeedWorker extends Worker {
         // Benefits that are new to this device
         JSONArray bs = feed.getJSONArray("benefits");
         Set<String> core = new HashSet<>();
+        java.util.Map<String, String> names = new java.util.HashMap<>();
         for (int i = 0; i < bs.length(); i++) {
             JSONObject b = bs.getJSONObject(i);
             String id = b.getString("id");
+            names.put(id, b.getJSONObject("name").getString(lang));
             if (b.optBoolean("core")) core.add(id);
             String key = "added|" + id;
             if (seen.contains(key)) continue;
@@ -150,12 +154,26 @@ public class FeedWorker extends Worker {
             notices.add(new Notice(n.mark[0], title, text, n.mark));
         }
 
+        // The visitor's own applications: ask about the decision, and remind when a new application is needed.
+        for (int i = 0; follow != null && i < follow.length(); i++) {
+            JSONObject f = follow.getJSONObject(i);
+            String id = f.getString("id"), kind = f.getString("kind"), day = f.getString("day");
+            String step = Rules.follow(kind, LocalDate.parse(day), LocalDate.now()), key = kind + "|" + step + "|" + id + "|" + day;
+            if (step == null || !names.containsKey(id) || seen.contains(key)) continue;
+            if ("check".equals(kind)) notices.add(new Notice(key, (en ? "Is there a decision? " : "Βγήκε απόφαση; ") + names.get(id),
+                    en ? "Open the app to check the official page and note whether it was approved." : "Ανοίξτε την εφαρμογή για να δείτε την επίσημη σελίδα και να σημειώσετε αν εγκρίθηκε."));
+            else notices.add(new Notice(key, (en ? "Apply again: " : "Νέα αίτηση: ") + names.get(id),
+                    en ? "The approval ends around " + nice(day) + ". Open the app to apply again." : "Η έγκριση τελειώνει περίπου στις " + nice(day) + ". Ανοίξτε την εφαρμογή για να κάνετε νέα αίτηση."));
+        }
+
         for (Notice n : notices) {
             show(c, n);
             for (String m : n.mark) seen.add(m);
         }
         sp.edit().putStringSet("seen", seen).putBoolean("init", true).apply();
     }
+
+    private static String nice(String iso) { return iso.substring(8) + "/" + iso.substring(5, 7) + "/" + iso.substring(0, 4); }
 
     private static final class Notice {
         final String title, text;

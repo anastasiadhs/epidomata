@@ -25,6 +25,17 @@ final class Rules {
         }
     }
 
+    /**
+     * The visitor's own applications. "check": has a decision come out? On the day and every 30 days, four times.
+     * "renew": a new application is needed, once in the two weeks before and once from the day itself. Null = nothing today.
+     * Mirrors follow() in web/notify.js.
+     */
+    static String follow(String kind, LocalDate day, LocalDate today) {
+        long until = ChronoUnit.DAYS.between(today, day);
+        if ("check".equals(kind)) return until > 0 || -until / 30 > 3 ? null : String.valueOf(-until / 30);
+        return until > 14 || until < -14 ? null : until > 0 ? "early" : "now";
+    }
+
     /** eligible == null means "no answers yet": remind about everything. */
     static List<Note> due(List<Event> events, Set<String> eligible, Set<String> seen, LocalDate today) {
         List<Note> out = new ArrayList<>();

@@ -3,4 +3,6 @@
     <string name="channel_name">Benefit reminders / Υπενθυμίσεις επιδομάτων</string>
     <!-- Public address of feed.json that is updated daily (see README). Empty = use the feed bundled in the app. -->
     <string name="feed_url" translatable="false">https://anastasiadhs.github.io/epidomata/feed.json</string>
+    <string name="file_saved">Αποθηκεύτηκε στις Λήψεις (Downloads)</string>
+    <string name="file_error">Το αρχείο δεν δημιουργήθηκε. Δοκιμάστε ξανά.</string>
 </resources>

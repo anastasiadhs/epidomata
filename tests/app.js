@@ -9,8 +9,9 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if
   console.log('chrome', adb('shell dumpsys package com.android.chrome | grep versionName | head -1'), '| webview', adb('shell dumpsys package com.google.android.webview | grep versionName | head -1'));
   const [d] = await _android.devices(); d.setDefaultTimeout(60000);
   const shot = async n => { await d.screenshot({ path: `out/${n}.png` }); };
-  adb(`shell am start -W --ez bundled true ${PKG}/.MainActivity`); const wv = await d.webView({ pkg: PKG }), p = await wv.page();
-  await p.waitForSelector('#applybody', { state: 'attached' }); await wait(2500); await shot('1-home');
+  adb(`shell am start -W --ez bundled true ${PKG}/.MainActivity`); await wait(7000); await shot('1-home'); // attaching while the page is still being drawn for the first time leaves it white
+  const wv = await d.webView({ pkg: PKG }), p = await wv.page();
+  await p.waitForSelector('#applybody', { state: 'attached' }); await wait(500);
   ok(await p.evaluate(() => typeof AndroidBridge.official === 'function' && typeof AndroidBridge.paper === 'function'), 'the page sees the new app');
   console.log('address', await p.evaluate(() => location.href));
   await p.evaluate(() => { location.hash = 'apply-housing-2'; }); await p.waitForSelector('[data-v="afm"]');

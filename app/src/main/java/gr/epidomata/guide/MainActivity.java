@@ -40,6 +40,8 @@ public class MainActivity extends Activity {
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
 
+        if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true); // test builds only
+        Papers.clean(this);
         web = new WebView(this);
         setContentView(web);
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
@@ -93,7 +95,8 @@ public class MainActivity extends Activity {
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState);
         } else {
-            web.loadUrl(LIVE);
+            // Test builds can open the pages inside the app file, to try changes that are not online yet.
+            web.loadUrl(BuildConfig.DEBUG && getIntent().getBooleanExtra("bundled", false) ? BUNDLED : LIVE);
         }
     }
 
@@ -106,6 +109,18 @@ public class MainActivity extends Activity {
 
     /** Called from the page (app.js) so reminders cover only the benefits that fit this person. */
     private class Bridge {
+        /** Opens an official page inside the app, with buttons that copy the visitor's details. */
+        @JavascriptInterface
+        public void official(final String url, final String json) {
+            runOnUiThread(() -> OfficialPage.open(MainActivity.this, url, json));
+        }
+
+        /** how: save, print or share. */
+        @JavascriptInterface
+        public void paper(final String name, final String base64, final String how) {
+            runOnUiThread(() -> Papers.handle(MainActivity.this, name, base64, how));
+        }
+
         @JavascriptInterface
         public void save(String json) {
             try {
@@ -116,9 +131,16 @@ public class MainActivity extends Activity {
                 if (in.has("lang")) st.put("lang", in.getString("lang"));
                 if (in.optJSONArray("eligible") != null) st.put("eligible", in.getJSONArray("eligible"));
                 else if (in.has("eligible") && in.isNull("eligible")) st.remove("eligible");
+                if (in.optJSONArray("follow") != null) st.put("follow", in.getJSONArray("follow"));
                 sp.edit().putString("state", st.toString()).apply();
             } catch (Exception ignored) { }
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        OfficialPage.forget();
     }
 
     @Override
