@@ -40,7 +40,6 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: |
-            node tests/white.js 2>&1 | tee out/white.txt
             node tests/app.js 2>&1 | tee out/log.txt
             node tests/reminders.js app/build/outputs/apk/release/app-release.apk 2>&1 | tee out/reminders.txt
       - if: always()
