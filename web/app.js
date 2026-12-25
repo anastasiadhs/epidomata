@@ -541,7 +541,7 @@
   }
 
   function renderLegal() {
-    const L = window.LEGAL, part = a => a.map(x => `<h4>${esc(X(x.h))}</h4>${x.p[S.lang].map(t => `<p>${esc(t)}</p>`).join('')}${x.warn ? warnHTML() : ''}`).join('');
+    const L = window.LEGAL, part = a => a.map(x => `<h4>${esc(X(x.h))}</h4>${x.p[S.lang].map(t => `<p>${esc(t)}</p>`).join('')}${x.hot ? `<div class="warnbox" role="note"><strong>${esc(x.hot[S.lang][0])}</strong><p>${esc(x.hot[S.lang][1])}</p></div>` : ''}${x.warn ? warnHTML() : ''}`).join('');
     const who = ownerHTML();
     $('#legalbody').innerHTML = `<p>${esc(T('legalUpd'))}: ${esc(X(L.updated))}</p><h3>${esc(T('legalTerms'))}</h3>${part(L.terms)}<h3>${esc(T('legalPriv'))}</h3>${anonHTML()}${part(L.privacy)}<h3>${esc(T('legalContact'))}</h3><p>${who.name}</p>${feedbackHTML()}`;
   }
