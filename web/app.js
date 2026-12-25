@@ -16,7 +16,7 @@
     navAbout: { el: 'Σχετικά με εμάς', en: 'About us' },
     searchTitle: { el: 'Βρείτε τα επιδόματα που σας ταιριάζουν', en: 'Find the benefits that fit you' },
     heroTitle: { el: 'Ποια επιδόματα δικαιούστε;', en: 'Which benefits are you entitled to?' },
-    heroLead: { el: 'Απαντήστε σε λίγες απλές ερωτήσεις και δείτε σε περίπου 4 λεπτά ποια από τα {n} επιδόματα που είναι ανοιχτά σήμερα σας ταιριάζουν και πού κάνετε αίτηση. Ό,τι γράφετε μένει στη συσκευή σας.', en: 'Answer a few simple questions and see in about 4 minutes which of the {n} benefits open today fit you and where to apply. What you write stays on your device.' },
+    heroLead: { el: 'Απαντήστε σε λίγες απλές ερωτήσεις και δείτε σε περίπου 4 λεπτά ποια από τα {n} επιδόματα που είναι ανοιχτά σήμερα σας ταιριάζουν και πού κάνετε αίτηση. Η αναζήτηση είναι ανώνυμη και δεν κρατάμε τις απαντήσεις σας.', en: 'Answer a few simple questions and see in about 4 minutes which of the {n} benefits open today fit you and where to apply. The search is anonymous and we do not keep your answers.' },
     start: { el: 'Βρείτε τι δικαιούστε', en: 'Find what you are entitled to' },
     seeAll: { el: 'Δείτε όλα τα επιδόματα', en: 'See all benefits' },
     closing: { el: 'Προθεσμίες που πλησιάζουν', en: 'Deadlines coming up' },
@@ -523,6 +523,7 @@
   // ---------- About and legal ----------
   function ownerHTML() { const w = window.LEGAL.owner; return { name: esc(X(w.name)), mail: `<a href="mailto:${esc(w.email)}">${esc(w.email)}</a>` }; }
   const warnHTML = () => `<div class="warnbox" role="note"><strong>${esc(X(window.LEGAL.warn.h))}</strong><p>${esc(X(window.LEGAL.warn.p))}</p></div>`;
+  const anonHTML = () => `<div class="anonbox"><strong>${esc(X(window.LEGAL.anon.h))}</strong><p>${esc(X(window.LEGAL.anon.p))}</p></div>`;
   const feedbackHTML = () => `<div class="feedback"><h3>${esc(T('fbTitle'))}</h3><p>${esc(T('fbText'))}</p><p>${ownerHTML().mail}</p>${warnHTML()}<div class="gobtns"><a class="btn" href="mailto:${esc(window.LEGAL.owner.email)}?subject=${encodeURIComponent(T('fbSubject'))}">${esc(T('fbBtn'))}</a></div></div>`;
   function renderAbout() {
     const seen = {}; const rows = [];
@@ -531,6 +532,7 @@
     const src = `<ul class="srcl">${rows.map(({ s, b }) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(X(s.t))}</a><span class="kind k-${s.kind}">${esc(T(s.kind))}</span><span class="for">${esc(X(b.name))}</span></li>`).join('')}</ul>`;
     const who = ownerHTML(), open = !!S.open.src;
     $('#aboutbody').innerHTML = `${UI.aboutText[S.lang].map(t => `<p class="lead2">${esc(t)}</p>`).join('')}
+      ${anonHTML()}
       <div class="who"><p>${esc(T('aboutWho'))}</p><p><strong>${who.name}</strong></p></div>
       ${feedbackHTML()}
       <div class="method"><h3>${esc(T('methodH'))}</h3>${listHTML(UI.method[S.lang])}<h3>${esc(T('limitsH'))}</h3>${listHTML(UI.limits[S.lang])}</div>
@@ -541,7 +543,7 @@
   function renderLegal() {
     const L = window.LEGAL, part = a => a.map(x => `<h4>${esc(X(x.h))}</h4>${x.p[S.lang].map(t => `<p>${esc(t)}</p>`).join('')}${x.warn ? warnHTML() : ''}`).join('');
     const who = ownerHTML();
-    $('#legalbody').innerHTML = `<p>${esc(T('legalUpd'))}: ${esc(X(L.updated))}</p><h3>${esc(T('legalTerms'))}</h3>${part(L.terms)}<h3>${esc(T('legalPriv'))}</h3>${part(L.privacy)}<h3>${esc(T('legalContact'))}</h3><p>${who.name}</p>${feedbackHTML()}`;
+    $('#legalbody').innerHTML = `<p>${esc(T('legalUpd'))}: ${esc(X(L.updated))}</p><h3>${esc(T('legalTerms'))}</h3>${part(L.terms)}<h3>${esc(T('legalPriv'))}</h3>${anonHTML()}${part(L.privacy)}<h3>${esc(T('legalContact'))}</h3><p>${who.name}</p>${feedbackHTML()}`;
   }
 
   // ---------- Events ----------
