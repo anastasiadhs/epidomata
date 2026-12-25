@@ -8,17 +8,25 @@
 
   const UI = {
     brand: { el: 'Οδηγός επιδομάτων', en: 'Benefits guide' },
-    navCheck: { el: 'Έλεγχος δικαιωμάτων', en: 'Eligibility check' },
-    navLib: { el: 'Όλα τα επιδόματα', en: 'All benefits' },
-    navSrc: { el: 'Πηγές & μέθοδος', en: 'Sources & method' },
+    menu: { el: 'Μενού', en: 'Menu' },
+    navHome: { el: 'Αρχική', en: 'Home' },
+    navBen: { el: 'Επιδόματα', en: 'Benefits' },
+    navSearch: { el: 'Εισαγωγή στοιχείων', en: 'Enter your details' },
+    navAbout: { el: 'Σχετικά με εμάς', en: 'About us' },
+    searchTitle: { el: 'Εισαγωγή στοιχείων για αναζήτηση επιδομάτων', en: 'Enter your details to search for benefits' },
     heroTitle: { el: 'Ποια επιδόματα δικαιούστε;', en: 'Which benefits are you entitled to?' },
-    heroLead: { el: 'Απαντήστε σε πέντε σύντομες ενότητες. Ο οδηγός ελέγχει 13 επιδόματα με βάση τους όρους που δημοσιεύουν ο ΟΠΕΚΑ, η ΑΑΔΕ, η ΔΥΠΑ και ο e-ΕΦΚΑ, και σας δείχνει πώς να κάνετε αίτηση.', en: 'Answer five short sections. The guide checks 13 benefits against the terms published by OPEKA, AADE, DYPA and e-EFKA, and shows you how to apply.' },
-    start: { el: 'Ξεκινήστε τον έλεγχο', en: 'Start the check' },
-    f1: { el: '13 επιδόματα', en: '13 benefits' },
-    f2: { el: 'περίπου 4 λεπτά', en: 'about 4 minutes' },
-    f3: { el: 'Οι απαντήσεις μένουν στη συσκευή σας', en: 'Answers stay on your device' },
-    f4: { el: 'Πηγές ελέγχθηκαν στις ', en: 'Sources checked on ' },
-    listTitle: { el: 'Όλα τα επιδόματα', en: 'All benefits' },
+    heroLead: { el: 'Βάλτε τα στοιχεία σας και δείτε σε περίπου 4 λεπτά ποια από τα 13 επιδόματα σας ταιριάζουν και πού κάνετε αίτηση. Ό,τι γράφετε μένει στη συσκευή σας.', en: 'Enter your details and see in about 4 minutes which of 13 benefits fit you and where to apply. What you write stays on your device.' },
+    start: { el: 'Βάλτε τα στοιχεία σας', en: 'Enter your details' },
+    seeAll: { el: 'Δείτε όλα τα επιδόματα', en: 'See all benefits' },
+    closing: { el: 'Προθεσμίες που πλησιάζουν', en: 'Deadlines coming up' },
+    daysLeft: { el: 'ημέρες', en: 'days' },
+    dayLeft: { el: '1 ημέρα', en: '1 day' },
+    today: { el: 'Σήμερα', en: 'Today' },
+    stopMove: { el: 'Σταμάτημα κίνησης', en: 'Stop the movement' },
+    aboutText: { el: ['Ο Οδηγός επιδομάτων φτιάχτηκε για να βρίσκει ο καθένας εύκολα ποια επιδόματα μπορεί να πάρει, χωρίς να ψάχνει σε πολλές σελίδες.', 'Είναι δωρεάν, χωρίς διαφημίσεις και χωρίς εγγραφή. Δεν είναι ιστότοπος του Δημοσίου.'], en: ['The Benefits guide was made so that anyone can easily find which benefits they may get, without searching through many sites.', 'It is free, with no ads and no sign-up. It is not a government site.'] },
+    aboutWho: { el: 'Υπεύθυνος ιστοτόπου', en: 'Who runs the site' },
+    aboutMail: { el: 'Βρήκατε λάθος ή λείπει κάποιο επίδομα; Γράψτε μας:', en: 'Found a mistake or a missing benefit? Write to us:' },
+    seeSrc: { el: 'Όλες οι πηγές', en: 'All sources' },
     listLead: { el: 'Πατήστε ένα επίδομα για να δείτε τα κριτήρια και πώς κάνετε αίτηση.', en: 'Tap a benefit to see its criteria and how to apply.' },
     gOpen: { el: 'Ανοιχτά τώρα', en: 'Open now' },
     gSoon: { el: 'Αναμένονται', en: 'Expected later' },
@@ -79,7 +87,6 @@
     iosNote: { el: 'Δεν είναι εφαρμογή του App Store και δεν στέλνει ειδοποιήσεις στο iPhone· ανοίξτε την για να δείτε τα νεότερα.', en: 'It is not an App Store app and cannot send notifications on iPhone; open it to see the latest.' },
     helpLabel: { el: 'Εξήγηση', en: 'Explanation' },
     nextNone: { el: 'Με τις απαντήσεις σας δεν προέκυψε επίδομα με ανοιχτή αίτηση. Δείτε τις ενότητες παρακάτω για προθεσμίες και εναλλακτικές.', en: 'Your answers did not point to a benefit with an open application. See the sections below for deadlines and alternatives.' },
-    srcTitle: { el: 'Πηγές και μέθοδος', en: 'Sources and method' },
     srcLead: { el: 'Κάθε όρος προέρχεται από σελίδα δημόσιου φορέα ή από δημοσίευμα που αναφέρεται ρητά. Τα όρια και τα ποσά ελέγχθηκαν στις ', en: 'Every condition comes from a public-authority page or from a report named explicitly. Limits and amounts were checked on ' },
     methodH: { el: 'Πώς γίνεται ο έλεγχος', en: 'How the check works' },
     method: {
@@ -91,15 +98,13 @@
       el: ['Δεν είναι επίσημη υπηρεσία και δεν υποβάλλει αιτήσεις.', 'Δεν στέλνει τίποτα πουθενά: οι απαντήσεις μένουν στη συσκευή σας.', 'Οι κανόνες αλλάζουν. Επιβεβαιώστε πάντα στον φορέα πριν αποφασίσετε.', 'Δύο πεδία έχουν αβεβαιότητα στις πηγές: το ύψος του επιδόματος γέννησης για 4ο παιδί και πάνω, και η τρέχουσα μορφή του επιδόματος ανεργίας.'],
       en: ['It is not an official service and does not submit applications.', 'It sends nothing anywhere: your answers stay on your device.', 'Rules change. Always confirm with the agency before you decide.', 'Two points are uncertain in the sources: the birth allowance for a 4th child and above, and the current form of the unemployment benefit.'],
     },
-    agree: { el: 'Το αποτέλεσμα είναι ενδεικτικό. Ξεκινώντας, αποδέχεστε τους', en: 'The result is only an indication. By starting, you accept the' },
+    agree: { el: 'Το αποτέλεσμα είναι ενδεικτικό. Συνεχίζοντας, αποδέχεστε τους', en: 'The result is only an indication. By continuing, you accept the' },
     legalLink: { el: 'όρους χρήσης και το απόρρητο', en: 'terms of use and privacy notice' },
     legalTitle: { el: 'Όροι χρήσης και απόρρητο', en: 'Terms of use and privacy' },
     legalTerms: { el: 'Όροι χρήσης', en: 'Terms of use' },
     legalPriv: { el: 'Απόρρητο', en: 'Privacy' },
     legalContact: { el: 'Επικοινωνία', en: 'Contact' },
     legalUpd: { el: 'Τελευταία αλλαγή', en: 'Last changed' },
-    legalGit: { el: 'Γράψτε μας στο GitHub', en: 'Write to us on GitHub' },
-    legalPub: { el: 'Ό,τι γράφετε εκεί είναι δημόσιο. Μη γράψετε προσωπικά στοιχεία.', en: 'What you write there is public. Do not include personal details.' },
     footer: { el: 'Ανεξάρτητος οδηγός, όχι επίσημη υπηρεσία του Δημοσίου. Ισχύον: ', en: 'An independent guide, not an official government service. Current as of ' },
     help: { el: 'Βοήθεια από φορείς: γραμμή ΟΠΕΚΑ 1555 και Κέντρα Κοινότητας.', en: 'Help from the agencies: OPEKA line 1555 and Community Centres.' },
     unit_years: { el: 'έτη', en: 'years' },
@@ -201,7 +206,7 @@
 
 
   // ---------- State ----------
-  const S = { lang: 'el', view: 'check', phase: 'intro', step: 0, a: {}, open: {}, libCat: 'all', libQ: '' };
+  const S = { lang: 'el', page: 'home', step: 0, a: {}, open: {} };
   const hot = (window.claude && window.claude.hot) || null;
   try { const l = localStorage.getItem('epid_lang'); if (l === 'el' || l === 'en') S.lang = l; } catch (e) { /* no storage */ }
 
@@ -214,31 +219,38 @@
   function applyDefaults() {
     STEPS.forEach(st => st.fields.forEach(f => { if (f.def !== undefined && (S.a[f.k] === undefined || S.a[f.k] === '')) S.a[f.k] = String(f.def); }));
   }
-  function save() { if (hot && hot.snapshot) hot.snapshot(() => ({ lang: S.lang, view: S.view, phase: S.phase, step: S.step, a: S.a })); }
+  function save() { if (hot && hot.snapshot) hot.snapshot(() => ({ lang: S.lang, a: S.a, hash: location.hash })); }
 
   // ---------- Static text ----------
   function setStatic() {
     document.documentElement.lang = S.lang;
     $$('[data-i]').forEach(n => { n.textContent = T(n.getAttribute('data-i')); });
     $('#verified').textContent = window.DATA.verified[S.lang];
-    $('#verified2').textContent = window.DATA.verified[S.lang];
-    $('#verified3').textContent = window.DATA.verified[S.lang];
+    $('#stopbtn').setAttribute('aria-label', T('stopMove'));
     $$('.langbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
   }
 
-  function showView(v) {
-    S.view = v;
-    ['check', 'sources', 'legal'].forEach(n => { $('#view-' + n).hidden = n !== v; });
-    $$('.nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.view === v)));
-    save();
-  }
+  // Opens and closes a part of the page smoothly. `inert` keeps closed parts out of reach of the keyboard.
+  function setFold(el, open) { el.classList.toggle('open', open); el.inert = !open; }
+  const foldHTML = (id, open, inner, cls) => `<div class="fold${cls ? ' ' + cls : ''}${open ? ' open' : ''}" id="${id}"${open ? '' : ' inert'}><div class="in">${inner}</div></div>`;
 
-  // ---------- Intro ----------
+  // ---------- Home and benefits ----------
   function todayISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function renderIntro() {
-    renderApk();
+  function current() {
     const day = todayISO();
-    const items = Object.keys(window.DATA.status).map(id => ({ b: bene(id), st: window.DATA.status[id].find(x => !x.to || x.to >= day) })).filter(x => x.b && x.st);
+    return Object.keys(window.DATA.status).map(id => ({ b: bene(id), st: window.DATA.status[id].find(x => !x.to || x.to >= day) })).filter(x => x.b && x.st);
+  }
+  function renderHome() {
+    renderApk();
+    const days = to => Math.round((Date.parse(to) - Date.parse(todayISO())) / 864e5);
+    const list = current().filter(x => x.st.g === 'open' && x.st.to && days(x.st.to) <= 45).sort((x, y) => (x.st.to < y.st.to ? -1 : 1));
+    $('#soonest').innerHTML = list.length ? `<h2>${esc(T('closing'))}</h2><ul class="dl">${list.map(x => {
+      const n = days(x.st.to);
+      return `<li><a href="#benefits" data-focus="${x.b.id}"><span class="days">${n === 0 ? esc(T('today')) : n === 1 ? esc(T('dayLeft')) : n + ' ' + esc(T('daysLeft'))}</span><span class="what"><strong>${esc(X(x.b.name))}</strong><span>${esc(x.st[S.lang])}</span></span><span class="chev" aria-hidden="true"></span></a></li>`;
+    }).join('')}</ul>` : '';
+  }
+  function renderBenefits() {
+    const items = current();
     const group = (g, title) => {
       const arr = items.filter(x => x.st.g === g);
       return arr.length ? `<div class="group"><h3>${esc(T(title))} <span class="cnt">${arr.length}</span></h3><ul class="ledger">${arr.map(x => rowHTML(x.b, null, 'h_' + x.b.id, x.st)).join('')}</ul></div>` : '';
@@ -262,23 +274,25 @@
 
   function fieldHTML(f) {
     const id = 'f_' + f.k;
+    const shown = !f.if || f.if(S.a);
+    const wrap = html => `<div class="fold field${shown ? ' open' : ''}" data-k="${f.k}"${shown ? '' : ' inert'}><div class="in"><div class="pad">${html}</div></div></div>`;
     const text = esc(X(f.l)) + (f.opt ? ` <span class="opt">${esc(T('optional'))}</span>` : '');
     const star = f.x ? `<button type="button" class="ast" data-act="help" aria-expanded="false" aria-controls="${id}_x" aria-label="${esc(T('helpLabel'))}">*</button>` : '';
-    const xbox = f.x ? `<div class="xbox" id="${id}_x" hidden><strong>* </strong>${esc(X(f.x))}</div>` : '';
+    const xbox = f.x ? foldHTML(id + '_x', false, `<div class="xbox"><strong>* </strong>${esc(X(f.x))}</div>`) : '';
     const hint = f.h ? `<p class="hint" id="${id}_h">${esc(X(f.h))}</p>` : '';
     const err = `<p class="err" id="${id}_e" role="alert" hidden>${esc(T('required'))}</p>`;
     let ctl = '';
     const v = S.a[f.k] === undefined ? '' : S.a[f.k];
     if (f.type === 'num') {
       ctl = `<div class="numwrap"><input class="num" type="number" inputmode="decimal" id="${id}" name="${id}" min="${f.min}" max="${f.max}" step="any" value="${esc(v)}" aria-describedby="${f.h ? id + '_h ' : ''}${id}_e"><span class="unit">${esc(unitLabel(f.unit))}</span></div>`;
-      return `<div class="field" data-k="${f.k}"><div class="lblrow"><label for="${id}">${text}</label>${star}</div>${xbox}${hint}${ctl}${err}</div>`;
+      return wrap(`<div class="lblrow"><label for="${id}">${text}</label>${star}</div>${xbox}${hint}${ctl}${err}`);
     }
     if (f.type === 'select') {
       ctl = `<select id="${id}" name="${id}" aria-describedby="${id}_e"><option value="">—</option>${f.opts.map(op => `<option value="${op.v}"${v === op.v ? ' selected' : ''}>${esc(op[S.lang])}</option>`).join('')}</select>`;
-      return `<div class="field" data-k="${f.k}"><div class="lblrow"><label for="${id}">${text}</label>${star}</div>${xbox}${hint}${ctl}${err}</div>`;
+      return wrap(`<div class="lblrow"><label for="${id}">${text}</label>${star}</div>${xbox}${hint}${ctl}${err}`);
     }
     ctl = `<div class="seg${f.stack ? ' stack' : ''}">${f.opts.map(op => `<label class="opt-l"><input type="radio" id="${id}_${op.v}" name="${id}" value="${op.v}"${v === op.v ? ' checked' : ''}><span>${esc(op[S.lang])}</span></label>`).join('')}</div>`;
-    return `<div class="field" data-k="${f.k}" role="radiogroup" aria-labelledby="${id}_lg" aria-describedby="${id}_e"><div class="lblrow"><span class="lg" id="${id}_lg">${text}</span>${star}</div>${xbox}${hint}${ctl}${err}</div>`;
+    return wrap(`<div role="radiogroup" aria-labelledby="${id}_lg" aria-describedby="${id}_e"><div class="lblrow"><span class="lg" id="${id}_lg">${text}</span>${star}</div>${xbox}${hint}${ctl}${err}</div>`);
   }
 
   function renderWizard() {
@@ -290,6 +304,7 @@
     $('#startip').textContent = T('starTip');
     $('#fields').innerHTML = st.fields.map(fieldHTML).join('');
     $('#btnBack').hidden = S.step === 0;
+    $('#agree').hidden = S.step !== 0;
     $('#btnNext').textContent = S.step === STEPS.length - 1 ? T('seeResults') : T('next');
     updateConditions();
   }
@@ -297,7 +312,7 @@
   function updateConditions() {
     STEPS[S.step].fields.forEach(f => {
       const w = $(`[data-k="${f.k}"]`);
-      if (w) w.hidden = f.if ? !f.if(S.a) : false;
+      if (w) setFold(w, !f.if || f.if(S.a));
     });
   }
 
@@ -316,25 +331,84 @@
     let first = null;
     STEPS[S.step].fields.forEach(f => {
       const w = $(`[data-k="${f.k}"]`);
-      if (!w || w.hidden) return;
+      if (!w || !w.classList.contains('open')) return;
       const need = f.req && (S.a[f.k] === undefined || S.a[f.k] === '' || (f.type === 'num' && num(S.a[f.k]) === null));
       const bad = f.type === 'num' && S.a[f.k] !== '' && S.a[f.k] !== undefined && (num(S.a[f.k]) === null || num(S.a[f.k]) < f.min || num(S.a[f.k]) > f.max);
       const e = $('#f_' + f.k + '_e');
       if (need || bad) { e.hidden = false; if (!first) first = w; } else if (e) e.hidden = true;
     });
-    if (first) { const c = $('input,select', first); if (c) c.focus(); first.scrollIntoView({ block: 'center' }); return false; }
+    if (first) { const c = $('input,select', first); if (c) c.focus({ preventScroll: true }); first.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); return false; }
     return true;
   }
 
-  function go(phase, step) {
-    S.phase = phase; if (step !== undefined) S.step = step;
-    $('#intro').hidden = phase !== 'intro';
-    $('#wizard').hidden = phase !== 'wizard';
-    $('#results').hidden = phase !== 'results';
-    if (phase === 'wizard') { applyDefaults(); renderWizard(); }
-    if (phase === 'results') renderResults();
-    if (phase !== 'intro') { const h = $(phase === 'wizard' ? '#steptitle' : '#restitle'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
+  // ---------- Pages ----------
+  // Each page has its own #name, so the browser's and the phone's back buttons work too.
+  const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PAGES = ['home', 'benefits', 'search', 'results', 'about', 'legal'];
+  const TITLE = { benefits: 'navBen', search: 'navSearch', results: 'resTitle', about: 'navAbout', legal: 'legalTitle' };
+  let trail = [], replacing = false;
+  const stepHash = i => (i ? 'search-' + (i + 1) : 'search');
+
+  // The first section that still has an unanswered required question (or the number of sections when all are done).
+  function firstOpenStep() {
+    applyDefaults();
+    const i = STEPS.findIndex(st => st.fields.some(f => f.req && (!f.if || f.if(S.a)) && (S.a[f.k] === undefined || S.a[f.k] === '')));
+    return i < 0 ? STEPS.length : i;
+  }
+  function parse() {
+    const h = location.hash.slice(1) || 'home';
+    const m = /^search-([2-5])$/.exec(h);
+    if (m) return { h, page: 'search', step: +m[1] - 1 };
+    if (h === 'my-results') return { h, page: 'results', step: 0 };
+    return PAGES.includes(h) && h !== 'results' ? { h, page: h, step: 0 } : { h: 'home', page: 'home', step: 0 };
+  }
+  function nav(h) { if (trail.length > 1 && trail[trail.length - 2].h === h) history.back(); else if (location.hash.slice(1) === h) route(); else location.hash = h; }
+  function swap(h) { replacing = true; location.replace('#' + h); }
+  function back() { if (trail.length > 1) history.back(); else swap('home'); }
+
+  function route() {
+    const r = parse();
+    if (r.page === 'results' || r.step > 0) {
+      const ok = firstOpenStep();
+      if (r.page === 'results' ? ok < STEPS.length : ok < r.step) { swap(stepHash(ok)); return; }
+    }
+    const was = trail[trail.length - 1], prev = trail[trail.length - 2];
+    let y = 0, dir = 'f';
+    if (replacing) { trail.pop(); trail.push({ h: r.h, y: 0 }); }
+    else if (prev && prev.h === r.h) { trail.pop(); y = prev.y; dir = 'b'; }
+    else if (!was || was.h !== r.h) trail.push({ h: r.h, y: 0 });
+    replacing = false;
+    const samePage = was && S.page === r.page && r.page === 'search';
+    if (samePage && r.step < S.step) dir = 'b';
+    S.page = r.page; S.step = r.step;
+    document.body.dataset.page = r.page;
+    setFold($('#menu'), false); $('#menubtn').setAttribute('aria-expanded', 'false'); fixMenu();
+    PAGES.forEach(n => { $('#view-' + n).hidden = n !== r.page; });
+    $$('.nav a').forEach(a => { if (a.dataset.p === (r.page === 'results' ? 'search' : r.page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    render();
+    const play = (el, cls) => { el.classList.remove('enter', 'slide-f', 'slide-b'); void el.offsetWidth; el.classList.add(cls); };
+    if (was) { if (samePage) play($('#stepbox'), dir === 'b' ? 'slide-b' : 'slide-f'); else play($('#view-' + r.page), 'enter'); }
+    window.scrollTo(0, y);
+    if (was) $(samePage ? '#steptitle' : '#view-' + r.page + ' h1').focus({ preventScroll: true });
+    if (S.focus && r.page === 'benefits') {
+      const row = $(`[data-key="h_${S.focus}"]`); S.focus = null;
+      if (row) { const b = $('.row-head', row); if (b.getAttribute('aria-expanded') !== 'true') b.click(); setTimeout(() => row.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }), 120); }
+    }
     save();
+  }
+  function setTitle() { document.title = (TITLE[S.page] ? T(TITLE[S.page]) + ' – ' : '') + T('brand'); }
+  // On wide screens the menu is always visible, so it must stay reachable.
+  const wide = window.matchMedia('(min-width: 1100px)');
+  function fixMenu() { if (wide.matches) $('#menu').inert = false; else $('#menu').inert = !$('#menu').classList.contains('open'); }
+
+  function render() {
+    if (S.page === 'home') renderHome();
+    if (S.page === 'benefits') renderBenefits();
+    if (S.page === 'search') { applyDefaults(); renderWizard(); }
+    if (S.page === 'results') renderResults();
+    if (S.page === 'about') renderAbout();
+    if (S.page === 'legal') renderLegal();
+    setTitle();
   }
 
   // ---------- Results ----------
@@ -382,7 +456,7 @@
         <span class="c-est">${estimate}</span>
         <span class="chev" aria-hidden="true"></span>
       </button>
-      <div class="panel" id="p_${key}" ${open ? '' : 'hidden'}>${det}</div></li>`;
+      ${foldHTML('p_' + key, open, `<div class="panel">${det}</div>`)}</li>`;
   }
 
   // Android app only: tell the native side which benefits apply, so reminders are personal.
@@ -391,7 +465,7 @@
       if (!window.AndroidBridge) return;
       const m = { lang: S.lang };
       if (clear) m.eligible = null; // forget the stored list
-      else if (S.phase === 'results') m.eligible = Engine.evaluate(S.a).results.filter(r => r.status === 'likely' || r.status === 'check').map(r => r.id);
+      else if (S.page === 'results') m.eligible = Engine.evaluate(S.a).results.filter(r => r.status === 'likely' || r.status === 'check').map(r => r.id);
       window.AndroidBridge.save(JSON.stringify(m));
     } catch (e) { /* ignore */ }
   }
@@ -411,11 +485,11 @@
       if (!arr.length) return '';
       const rows = `<ul class="ledger">${arr.map(r => rowHTML(bene(r.id), r, 'r_' + r.id)).join('')}</ul>`;
       return collapsed
-        ? `<details class="group ${cls}"><summary><h3>${esc(title)} <span class="cnt">${arr.length}</span></h3></summary>${rows}</details>`
+        ? `<div class="group ${cls}"><button type="button" class="grp-head" data-act="fold" aria-expanded="${!!S.open[cls]}" aria-controls="fold_${cls}"><h3>${esc(title)} <span class="cnt">${arr.length}</span></h3><span class="chev" aria-hidden="true"></span></button>${foldHTML('fold_' + cls, !!S.open[cls], rows)}</div>`
         : `<div class="group ${cls}"><h3>${esc(title)} <span class="cnt">${arr.length}</span></h3>${rows}</div>`;
     };
     $('#groups').innerHTML = grp(T('gLikely'), likely, 'g-likely') + grp(T('gCheck'), check, 'g-check') + grp(T('gNo'), no, 'g-no', true) + grp(T('gNa'), na, 'g-na', true);
-    $('#copybox').hidden = true;
+    setFold($('#copybox'), false);
   }
   const bene = id => window.DATA.benefits.find(b => b.id === id);
 
@@ -436,72 +510,72 @@
   async function copySummary() {
     const text = summaryText();
     const box = $('#copybox'), ta = $('#copytext'), msg = $('#copymsg');
-    ta.value = text; box.hidden = false;
+    ta.value = text; setFold(box, true);
     try { await navigator.clipboard.writeText(text); msg.textContent = T('copied'); }
     catch (e) { msg.textContent = T('copyFail'); ta.focus(); ta.select(); }
   }
 
-  // ---------- Library & sources ----------
-  function renderSources() {
+  // ---------- About and legal ----------
+  function ownerHTML() { const w = window.LEGAL.owner; return { name: esc(X(w.name)), mail: `<a href="mailto:${esc(w.email)}">${esc(w.email)}</a>` }; }
+  function renderAbout() {
     const seen = {}; const rows = [];
     window.DATA.benefits.forEach(b => b.src.forEach(s => { if (!seen[s.u]) { seen[s.u] = 1; rows.push({ s, b }); } }));
     rows.sort((x, y) => (x.s.kind === y.s.kind ? 0 : x.s.kind === 'official' ? -1 : 1));
-    $('#srclist').innerHTML = rows.map(({ s, b }) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(X(s.t))}</a><span class="kind k-${s.kind}">${esc(T(s.kind))}</span><span class="for">${esc(X(b.name))}</span></li>`).join('');
-    $('#method').innerHTML = `<h3>${esc(T('methodH'))}</h3>${listHTML(UI.method[S.lang])}<h3>${esc(T('limitsH'))}</h3>${listHTML(UI.limits[S.lang])}`;
+    const src = `<ul class="srcl">${rows.map(({ s, b }) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(X(s.t))}</a><span class="kind k-${s.kind}">${esc(T(s.kind))}</span><span class="for">${esc(X(b.name))}</span></li>`).join('')}</ul>`;
+    const who = ownerHTML(), open = !!S.open.src;
+    $('#aboutbody').innerHTML = `${UI.aboutText[S.lang].map(t => `<p class="lead2">${esc(t)}</p>`).join('')}
+      <div class="who"><p>${esc(T('aboutWho'))}</p><p><strong>${who.name}</strong></p><p>${esc(T('aboutMail'))} ${who.mail}</p></div>
+      <div class="method"><h3>${esc(T('methodH'))}</h3>${listHTML(UI.method[S.lang])}<h3>${esc(T('limitsH'))}</h3>${listHTML(UI.limits[S.lang])}</div>
+      <div class="group"><button type="button" class="grp-head" data-act="fold" data-key="src" aria-expanded="${open}" aria-controls="fold_src"><h3>${esc(T('seeSrc'))} <span class="cnt">${rows.length}</span></h3><span class="chev" aria-hidden="true"></span></button>
+      <p class="hint">${esc(T('srcLead'))}${esc(X(window.DATA.verified))}.</p>${foldHTML('fold_src', open, src)}</div>`;
   }
 
   function renderLegal() {
     const L = window.LEGAL, part = a => a.map(x => `<h4>${esc(X(x.h))}</h4>${x.p[S.lang].map(t => `<p>${esc(t)}</p>`).join('')}`).join('');
-    const who = [L.owner.name && `<p>${esc(L.owner.name)}</p>`, L.owner.email && `<p><a href="mailto:${esc(L.owner.email)}">${esc(L.owner.email)}</a></p>`].filter(Boolean).join('');
-    $('#legalbody').innerHTML = `<p>${esc(T('legalUpd'))}: ${esc(X(L.updated))}</p><h3>${esc(T('legalTerms'))}</h3>${part(L.terms)}<h3>${esc(T('legalPriv'))}</h3>${part(L.privacy)}<h3>${esc(T('legalContact'))}</h3>${who}<p><a href="${esc(L.contact)}" target="_blank" rel="noopener noreferrer">${esc(T('legalGit'))}</a>. ${esc(T('legalPub'))}</p>`;
+    const who = ownerHTML();
+    $('#legalbody').innerHTML = `<p>${esc(T('legalUpd'))}: ${esc(X(L.updated))}</p><h3>${esc(T('legalTerms'))}</h3>${part(L.terms)}<h3>${esc(T('legalPriv'))}</h3>${part(L.privacy)}<h3>${esc(T('legalContact'))}</h3><p>${who.name}</p><p>${who.mail}</p>`;
   }
 
   // ---------- Events ----------
+  function toggle(btn) { const open = btn.getAttribute('aria-expanded') !== 'true'; btn.setAttribute('aria-expanded', String(open)); setFold($('#' + btn.getAttribute('aria-controls')), open); return open; }
   function onClick(e) {
     const t = e.target.closest('button, a'); if (!t) return;
     if (t.classList.contains('row-head')) {
-      const li = t.closest('.row'); const key = li.dataset.key; const open = t.getAttribute('aria-expanded') !== 'true';
-      t.setAttribute('aria-expanded', String(open)); $('#p_' + key).hidden = !open; S.open[key] = open; return;
+      const key = t.closest('.row').dataset.key; S.open[key] = toggle(t); return;
     }
-    if (t.dataset.view === 'library') { S.view = 'check'; go('intro'); showView('check'); $$('.nav button').forEach(b => b.setAttribute('aria-current', String(b === t))); $('#all').scrollIntoView(); return; }
-    if (t.dataset.view) { showView(t.dataset.view); if (t.dataset.view === 'sources') renderSources(); if (t.dataset.view === 'legal') renderLegal(); window.scrollTo(0, 0); return; }
+    if (t.dataset.focus) S.focus = t.dataset.focus;
+    if (t.matches('a[href^="#"]') && t.getAttribute('href') === (location.hash || '#home')) { e.preventDefault(); trail.length && (trail[trail.length - 1].y = 0); route(); return; }
     if (t.dataset.lang) { S.lang = t.dataset.lang; try { localStorage.setItem('epid_lang', S.lang); } catch (x) { /* ignore */ } syncBridge(); rerender(); return; }
-    if (t.dataset.go !== undefined) { go('wizard', parseInt(t.dataset.go, 10)); return; }
-    if (t.dataset.act === 'help') {
-      const box = $('#' + t.getAttribute('aria-controls')); const open = t.getAttribute('aria-expanded') !== 'true';
-      t.setAttribute('aria-expanded', String(open)); if (box) box.hidden = !open; return;
-    }
+    if (t.dataset.go !== undefined) { nav(stepHash(parseInt(t.dataset.go, 10))); return; }
+    if (t.dataset.act === 'back') { back(); return; }
+    if (t.dataset.act === 'help') { toggle(t); return; }
+    if (t.dataset.act === 'fold') { S.open[t.getAttribute('aria-controls').slice(5)] = toggle(t); return; }
     switch (t.id) {
-      case 'btnStart': showView('check'); go('wizard', 0); break;
-      case 'btnBack': go('wizard', Math.max(0, S.step - 1)); break;
-      case 'btnNext': if (validateStep()) { if (S.step < STEPS.length - 1) go('wizard', S.step + 1); else go('results'); } break;
-      case 'btnEdit': go('wizard', 0); break;
-      case 'btnRestart': S.a = {}; S.open = {}; syncBridge(true); go('intro'); break;
+      case 'menubtn': toggle(t); fixMenu(); break;
+      case 'stopbtn': t.setAttribute('aria-pressed', String($('#frieze').classList.toggle('still'))); break;
+      case 'btnBack': nav(stepHash(S.step - 1)); break;
+      case 'btnNext': if (validateStep()) nav(S.step < STEPS.length - 1 ? stepHash(S.step + 1) : 'my-results'); break;
+      case 'btnEdit': nav('search'); break;
+      case 'btnRestart': S.a = {}; S.open = {}; syncBridge(true); nav('search'); break;
       case 'btnCopy': copySummary(); break;
       default: break;
     }
   }
 
-  function rerender() {
-    setStatic(); renderIntro();
-    if (S.phase === 'wizard') renderWizard();
-    if (S.phase === 'results') renderResults();
-    if (S.view === 'sources') renderSources();
-    if (S.view === 'legal') renderLegal();
-    save();
-  }
+  function rerender() { setStatic(); render(); save(); }
 
   function boot(data) {
-    if (data && data.a) { S.a = data.a; S.lang = data.lang || S.lang; S.phase = data.phase || 'intro'; S.step = data.step || 0; S.view = data.view === 'sources' ? 'sources' : 'check'; }
+    if (data && data.a) { S.a = data.a; S.lang = data.lang || S.lang; }
+    try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
     document.addEventListener('click', onClick);
     document.addEventListener('input', onInput);
     document.addEventListener('change', onInput);
+    window.addEventListener('scroll', () => { const t = trail[trail.length - 1]; if (t && t.h === parse().h) t.y = window.scrollY; }, { passive: true });
+    window.addEventListener('hashchange', route);
+    wide.addEventListener('change', fixMenu);
     $('#wiz').addEventListener('submit', e => { e.preventDefault(); $('#btnNext').click(); });
-    if (location.hash === '#legal') S.view = 'legal';
-    setStatic(); renderIntro(); renderSources(); renderLegal();
-    showView(S.view);
-    if (S.phase === 'wizard') go('wizard', S.step); else if (S.phase === 'results') go('results'); else go('intro');
-    window.scrollTo(0, 0);
+    setStatic();
+    if (data && data.hash && !location.hash) { location.hash = data.hash; } else route();
   }
 
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
