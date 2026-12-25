@@ -36,7 +36,7 @@ async function tap(title) {
 }
 
 (async () => {
-  quiet(`uninstall ${PKG}`); adb('root'); await wait(3000); adb('wait-for-device'); adb('shell settings put global auto_time 0');
+  quiet(`uninstall ${PKG}`); for (let i = 0; i < 8; i++) { const said = quiet('root'); await wait(3000); quiet('wait-for-device'); if (/already running/.test(said) || /already running/.test(quiet('root'))) break; } adb('wait-for-device'); adb('shell settings put global auto_time 0');
   if (older) { adb(`install ${older}`); quiet(`shell am start -W -n ${PKG}/.MainActivity`); await wait(6000); await close(); ok(/Success/.test(quiet(`install -r ${file}`)), 'installs over the older version'); } else adb(`install ${file}`);
   console.log(adb(`shell dumpsys package ${PKG} | grep -E "versionCode|versionName" | tr -s " "`).replace(/\n/g, ' '));
   adb(`shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`); quiet('logcat -b all -c');
