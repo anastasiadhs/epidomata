@@ -350,6 +350,7 @@ body[data-page="search"] .asstbtn { position: absolute; z-index: 4; top: 88px; b
 body[data-page="apply"] .asstbtn { position: absolute; z-index: 4; top: 88px; bottom: auto; right: max(16px, calc((100vw - 1200px) / 2 + 16px)); min-height: 44px; padding-block: 7px; box-shadow: none; }
 .sec { font-size: calc(18px * var(--fs, 1)); margin: 26px 0 4px; } .hint.wide { max-width: 66ch; margin: 0 0 8px; font-size: calc(15px * var(--fs, 1)); }
 .needs { list-style: none; margin: 10px 0 0; padding: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); } .needs > li + li { border-top: 1px solid var(--rule); }
+.needs + p { margin-top: 16px; }
 .needrow { display: flex; align-items: center; gap: 10px; padding-right: 12px; }
 .needrow label { flex: 1; min-width: 0; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 56px; padding: 10px 0 10px 14px; cursor: pointer; }
 .needrow strong { display: block; } .st { color: var(--ink-2); font-size: calc(14px * var(--fs, 1)); } .needrow .st { display: block; }
