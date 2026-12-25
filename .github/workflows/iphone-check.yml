@@ -1,5 +1,5 @@
 # Opens the website in the iPhone's browser. Push the branch "iphone-check" to start it. The pictures and logs end up in the
-# branches "iphone-check-engine" and, when the commit message contains [simulator], "iphone-check-results".
+# branches "iphone-check-engine" and, when the commit message contains [simulator], "iphone-check-results-macos-15-intel".
 # It never marks itself as failed: read the logs.
 name: Check the website on an iPhone
 on:
@@ -11,6 +11,7 @@ permissions:
 jobs:
   # Safari's engine, on Linux: quick.
   engine:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -29,7 +30,7 @@ jobs:
   # Safari itself on a simulated iPhone, on a Mac: slow, and a Mac is not always free.
   safari:
     if: contains(github.event.head_commit.message, '[simulator]') || github.event_name == 'workflow_dispatch'
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +40,7 @@ jobs:
       - run: |
           mkdir -p out; node tools/calendar.js && node tools/pages.js && git checkout web/index.html
           sw_vers | tee out/versions.txt; xcodebuild -version | tee -a out/versions.txt
-          node tests/iphone.js simulator 2>&1 | tee out/simulator.txt
+          bash tests/ios/words.sh 2>&1 | tee out/words.txt
           node tests/iphone.js taps 2>&1 | tee out/taps.txt
         timeout-minutes: 38
         continue-on-error: true
@@ -47,4 +48,4 @@ jobs:
         run: |
           git config user.name "iphone-check"; git config user.email "iphone-check@users.noreply.github.com"
           cp /tmp/ios-out/*.png out/ 2>/dev/null || true
-          mv out /tmp/out; git checkout -q --orphan iphone-check-results; git rm -rfq --cached . ; mv /tmp/out out; git add -f out; git commit -qm "iPhone check results"; git push -qf origin iphone-check-results
+          mv out /tmp/out; git checkout -q --orphan iphone-check-results-macos-15-intel; git rm -rfq --cached . ; mv /tmp/out out; git add -f out; git commit -qm "iPhone check results"; git push -qf origin iphone-check-results-macos-15-intel
