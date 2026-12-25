@@ -391,7 +391,7 @@ body[data-page="apply"] .asstbtn { position: absolute; z-index: 4; top: 88px; bo
 .two { display: grid; gap: 40px 56px; } .two > :empty { display: none; }
 #changes h2 { font-size: calc(26px * var(--fs, 1)); } .chg { list-style: none; margin: 14px 0 0; padding: 0; } .chg li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--rule); } .chg time { color: var(--ink-2); font-variant-numeric: tabular-nums; } .checked { color: var(--ink-2); font-size: calc(14px * var(--fs, 1)); }
 .others { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 6px; }
-@media (min-width: 961px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; } .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 961px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; } .hero h1 { font-size: clamp(44px, 4.6vw, 64px); } .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .tell .btn { justify-self: stretch; text-align: center; } }
 /* Text size */
 .sizebtn { display: inline-flex; align-items: baseline; justify-content: center; gap: 10px; min-width: 44px; min-height: 40px; padding: 6px 9px; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; font-weight: 600; font-size: 14px; justify-self: start; } .sizebtn b { font-size: 19px; } .sizebtn:hover { background: var(--surface-2); }
