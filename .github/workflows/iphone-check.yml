@@ -46,4 +46,5 @@ jobs:
       - if: always()
         run: |
           git config user.name "iphone-check"; git config user.email "iphone-check@users.noreply.github.com"
+          cp /tmp/ios-out/*.png out/ 2>/dev/null || true
           mv out /tmp/out; git checkout -q --orphan iphone-check-results; git rm -rfq --cached . ; mv /tmp/out out; git add -f out; git commit -qm "iPhone check results"; git push -qf origin iphone-check-results

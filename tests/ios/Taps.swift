@@ -75,8 +75,9 @@ final class Taps: XCTestCase {
     func testHomeScreen() {
         safari.launch(); sleep(8); open("home")
         let part = { (words: [String]) in self.safari.descendants(matching: .any).matching(NSPredicate(format: words.map { "label CONTAINS[c] '\($0)'" }.joined(separator: " OR "))).firstMatch }
-        at(0.934, x: 0.855).tap(); sleep(3); shot("more"); print("TAPS more: " + labels().prefix(900))
-        let share = part(["Κοινή χρήση", "Κοινοποίηση", "Share"]); if share.waitForExistence(timeout: 5) { share.tap(); sleep(5); shot("share"); print("TAPS share: " + labels().prefix(1200)) }
+        let bar = safari.buttons.matching(NSPredicate(format: "identifier CONTAINS 'Share' OR label CONTAINS[c] 'Κοινή χρήση' OR label CONTAINS[c] 'Κοινοποίηση' OR label == 'Share'")), share = bar.firstMatch
+        if !share.exists || !share.isHittable { at(0.934, x: 0.855).tap(); sleep(3); shot("more"); print("TAPS more: " + labels().prefix(900)) } // from iOS 26 on it is behind the three dots
+        if share.waitForExistence(timeout: 5) { share.tap(); sleep(5); shot("share"); print("TAPS share: " + labels().prefix(1200)) }
         var add = part(["Αφετηρ", "Home Screen"])
         if !add.exists || !add.isHittable { let more = part(["περισσότερ", "View More"]); if more.exists && more.isHittable { more.tap(); sleep(2) } else { at(0.85).press(forDuration: 0.05, thenDragTo: at(0.25)); sleep(2) }; shot("share-more"); print("TAPS share below: " + labels().prefix(1200)); add = part(["Αφετηρ", "Home Screen"]) }
         guard add.exists else { say(false, "\"Add to Home Screen\" not found"); return }

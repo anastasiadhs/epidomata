@@ -59,10 +59,13 @@ async function engine() {
 }
 
 const sh = c => execSync(c, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 }).toString().trim();
+// The newest iPhone that the installed Xcode can drive.
 function phone() {
-  const all = JSON.parse(sh('xcrun simctl list devices available -j')).devices, list = Object.entries(all).flatMap(([os, ds]) => ds.filter(x => /^iPhone \d+/.test(x.name)).map(x => ({ os: os.split('.').pop(), ...x }))).sort((a, b2) => (a.os < b2.os ? -1 : 1));
-  const dev = list[list.length - 1]; console.log('simulator', dev.name, dev.os); start(dev.udid); return dev;
+  const num = v => v.replace(/^iOS-/, '').split(/[-.]/).map(x => x.padStart(3, '0')).join('.'), sdk = num(sh('xcrun --sdk iphonesimulator --show-sdk-version'));
+  const all = JSON.parse(sh('xcrun simctl list devices available -j')).devices, list = Object.entries(all).flatMap(([os, ds]) => ds.filter(x => /^iPhone \d+( Pro)?$/.test(x.name)).map(x => ({ os: os.split('.').pop(), ...x }))).filter(x => num(x.os) <= sdk + '.999').sort((a, b2) => (num(a.os) + a.name < num(b2.os) + b2.name ? -1 : 1));
+  const dev = list[list.length - 1]; console.log('simulator', dev.name, dev.os, '| sdk', sdk, stamp()); start(dev.udid); console.log('started', stamp()); return dev;
 }
+const stamp = () => new Date().toISOString().slice(11, 19);
 function start(id) { try { sh(`xcrun simctl boot ${id}`); } catch (e) { /* already on */ } sh(`xcrun simctl bootstatus ${id} -b`); }
 
 async function taps() {
@@ -70,8 +73,8 @@ async function taps() {
   sh(`xcrun simctl spawn ${udid} defaults write "Apple Global Domain" AppleLanguages -array el-GR`); sh(`xcrun simctl spawn ${udid} defaults write "Apple Global Domain" AppleLocale -string el_GR`); sh(`xcrun simctl shutdown ${udid}`); start(udid);
   try { sh('which xcodegen'); } catch (e) { sh('brew install xcodegen'); }
   sh('cd tests/ios && xcodegen'); let out = '';
-  await new Promise(done => { const x = spawn('xcodebuild', ['test', '-project', 'tests/ios/Check.xcodeproj', '-scheme', 'Taps', '-destination', `platform=iOS Simulator,id=${udid}`, '-derivedDataPath', '/tmp/dd', '-parallel-testing-enabled', 'NO']); x.stdout.on('data', d => { out += d; }); x.stderr.on('data', d => { out += d; }); x.on('close', done); });
-  fs.writeFileSync('out/xcode.txt', out.slice(-60000)); const lines = out.split('\n').filter(x => /^TAPS | error: |\*\* TEST|Test Case .*(passed|failed)/.test(x)); console.log(lines.join('\n')); bad += lines.filter(x => /^TAPS FAIL| error: /.test(x)).length; if (!/^TAPS ok/m.test(out)) bad++;
+  await new Promise(done => { const x = spawn('xcodebuild', ['test', '-project', 'tests/ios/Check.xcodeproj', '-scheme', 'Taps', '-destination', `platform=iOS Simulator,id=${udid}`, '-derivedDataPath', '/tmp/dd', '-parallel-testing-enabled', 'NO']); const log = fs.createWriteStream('out/xcode.txt'), take = d => { out += d; log.write(d); String(d).split('\n').filter(l => /^TAPS|Test Case .*(started|passed|failed)/.test(l)).forEach(l => console.log(stamp(), l.slice(0, 1500))); }; x.stdout.on('data', take); x.stderr.on('data', take); const end = setTimeout(() => { console.log('stopped after 25 minutes'); x.kill('SIGKILL'); done(); }, 25 * 6e4); x.on('close', () => { clearTimeout(end); done(); }); });
+  const lines = out.split('\n').filter(x => /^TAPS | error: |\*\* TEST/.test(x)); console.log(lines.filter(x => !/^TAPS/.test(x)).join('\n')); bad += lines.filter(x => /^TAPS FAIL| error: /.test(x)).length; if (!/^TAPS ok/m.test(out)) bad++;
   for (const f of fs.readdirSync(pics)) fs.copyFileSync(path.join(pics, f), path.join('out', f));
   const kept = sh(`find "$HOME/Library/Developer/CoreSimulator/Devices/${udid}/data" -name "*.pdf" 2>/dev/null | grep -v "/System/" || true`).split('\n').filter(Boolean); ok(kept.some(x => /File Provider Storage/.test(x) && /αίτησης/.test(x.normalize('NFC'))), 'the PDF is among the files of the phone: ' + kept.map(x => x.split('/').slice(-2).join('/')).join(', '));
 }
