@@ -1,0 +1,30 @@
+# Installs the live website as an app on Windows. Push the branch "windows-check" to start it; the pictures and the log end up in the
+# branch "windows-check-results". It never marks itself as failed: read the log.
+name: Check the app on Windows
+on:
+  push:
+    branches: [windows-check]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - shell: bash
+        run: |
+          mkdir -p out; npm i --no-save --no-package-lock playwright-core > /dev/null 2>&1
+          node tests/windows.js 2>&1 | tee out/windows.txt || true
+        timeout-minutes: 15
+        continue-on-error: true
+      - if: always()
+        shell: bash
+        run: |
+          powershell -NoProfile -Command "Start-Service w32time; w32tm /resync /force" || true
+          git config user.name "windows-check"; git config user.email "windows-check@users.noreply.github.com"
+          mv out /tmp/out; git checkout -q --orphan windows-check-results; git rm -rfq --cached . ; rm -rf out; mv /tmp/out out; git add -f out; git commit -qm "Windows check results"; git push -qf origin windows-check-results

@@ -73,6 +73,7 @@ async function taps() {
   await new Promise(done => { const x = spawn('xcodebuild', ['test', '-project', 'tests/ios/Check.xcodeproj', '-scheme', 'Taps', '-destination', `platform=iOS Simulator,id=${udid}`, '-derivedDataPath', '/tmp/dd', '-parallel-testing-enabled', 'NO']); x.stdout.on('data', d => { out += d; }); x.stderr.on('data', d => { out += d; }); x.on('close', done); });
   fs.writeFileSync('out/xcode.txt', out.slice(-60000)); const lines = out.split('\n').filter(x => /^TAPS | error: |\*\* TEST|Test Case .*(passed|failed)/.test(x)); console.log(lines.join('\n')); bad += lines.filter(x => /^TAPS FAIL| error: /.test(x)).length; if (!/^TAPS ok/m.test(out)) bad++;
   for (const f of fs.readdirSync(pics)) fs.copyFileSync(path.join(pics, f), path.join('out', f));
+  const kept = sh(`find "$HOME/Library/Developer/CoreSimulator/Devices/${udid}/data" -name "*.pdf" 2>/dev/null | grep -v "/System/" || true`).split('\n').filter(Boolean); ok(kept.some(x => /File Provider Storage/.test(x) && /αίτησης/.test(x.normalize('NFC'))), 'the PDF is among the files of the phone: ' + kept.map(x => x.split('/').slice(-2).join('/')).join(', '));
 }
 
 async function simulator() {
