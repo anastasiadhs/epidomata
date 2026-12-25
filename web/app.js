@@ -85,14 +85,52 @@
     goHint: { el: 'Η αίτηση γίνεται στην επίσημη σελίδα, με τους δικούς σας κωδικούς Taxisnet. Εδώ δεν ζητάμε κωδικούς.', en: 'You apply on the official page with your own Taxisnet codes. This site never asks for passwords.' },
     acctLine: { el: 'Επικοινώνησε με τον λογιστή σου για το συγκεκριμένο επίδομα.', en: 'Contact your accountant about this specific benefit.' },
     starTip: { el: 'Όπου βλέπετε *, πατήστε το για μια απλή εξήγηση.', en: 'Wherever you see *, tap it for a plain explanation.' },
-    apkTitle: { el: 'Εγκατάσταση στο κινητό', en: 'Install on your phone' },
-    apkLead: { el: 'Δωρεάν. Στο Android παίρνετε και ειδοποιήσεις πριν λήξει μια προθεσμία και όταν ανοίγει ή προστίθεται επίδομα.', en: 'Free. On Android you also get notifications before a deadline and when a benefit opens or is added.' },
+    apkTitle: { el: 'Εγκατάσταση σε κινητό και υπολογιστή', en: 'Install on your phone or computer' },
+    apkLead: { el: 'Δωρεάν. Μετά ορίστε από το καμπανάκι για ποια επιδόματα θέλετε ειδοποίηση.', en: 'Free. Then use the bell to choose which benefits you want to hear about.' },
     apkBtn: { el: 'Κατεβάστε το APK', en: 'Download the APK' },
     andTitle: { el: 'Android', en: 'Android' },
     apkSteps: { el: ['Πατήστε «Κατεβάστε το APK» από το κινητό σας.', 'Ανοίξτε το αρχείο όταν κατέβει.', 'Αν το Android ρωτήσει, επιτρέψτε την εγκατάσταση από αυτή την πηγή και ύστερα πατήστε «Εγκατάσταση».'], en: ['Tap “Download the APK” on your phone.', 'Open the file when it has downloaded.', 'If Android asks, allow installing from this source, then tap “Install”.'] },
     iosTitle: { el: 'iPhone και iPad', en: 'iPhone and iPad' },
     iosSteps: { el: ['Ανοίξτε αυτή τη σελίδα στο Safari.', 'Πατήστε το κουμπί Κοινοποίηση (το τετράγωνο με το βέλος).', 'Διαλέξτε «Προσθήκη στην αρχική οθόνη».'], en: ['Open this page in Safari.', 'Tap the Share button (the square with an arrow).', 'Choose “Add to Home Screen”.'] },
-    iosNote: { el: 'Δεν είναι εφαρμογή του App Store και δεν στέλνει ειδοποιήσεις στο iPhone· ανοίξτε την για να δείτε τα νεότερα.', en: 'It is not an App Store app and cannot send notifications on iPhone; open it to see the latest.' },
+    iosNote: { el: 'Δεν είναι εφαρμογή του App Store. Για υπενθυμίσεις στο iPhone, πατήστε το καμπανάκι και βάλτε το ημερολόγιο.', en: 'It is not an App Store app. For reminders on iPhone, tap the bell and add the calendar.' },
+    winTitle: { el: 'Windows', en: 'Windows' },
+    winSteps: { el: ['Ανοίξτε αυτή τη σελίδα στον υπολογιστή, με Microsoft Edge ή Google Chrome.', 'Πατήστε το εικονίδιο εγκατάστασης δεξιά στη γραμμή διευθύνσεων. Αν δεν το βλέπετε, ανοίξτε το μενού του browser και βρείτε την «Εγκατάσταση» της σελίδας ως εφαρμογής.', 'Πατήστε «Εγκατάσταση». Ο οδηγός μπαίνει στο μενού Έναρξη σαν κανονικό πρόγραμμα.'], en: ['Open this page on your computer with Microsoft Edge or Google Chrome.', 'Click the install icon at the right of the address bar. If you do not see it, open the browser menu and look for “Install” this page as an app.', 'Click “Install”. The guide appears in the Start menu like any other program.'] },
+    winBtn: { el: 'Εγκατάσταση στα Windows', en: 'Install on Windows' },
+    pcBtn: { el: 'Εγκατάσταση σε αυτή τη συσκευή', en: 'Install on this device' },
+    winNote: { el: 'Ενημερώνεται αυτόματα κάθε μέρα.', en: 'It updates itself every day.' },
+    winDone: { el: 'Ο οδηγός είναι εγκατεστημένος σε αυτή τη συσκευή.', en: 'The guide is installed on this device.' },
+    alertsTitle: { el: 'Ειδοποιήσεις', en: 'Notifications' },
+    alertsLead: { el: 'Δείτε τι λήγει και τι ανοίγει, και βάλτε υπενθύμιση στη συσκευή σας.', en: 'See what is closing and what is opening, and set a reminder on your device.' },
+    bellNone: { el: 'Ειδοποιήσεις', en: 'Notifications' },
+    bellSome: { el: 'Ειδοποιήσεις: {n} νέες', en: 'Notifications: {n} new' },
+    aNow: { el: 'Τι τρέχει τώρα', en: 'What is happening now' },
+    aNone: { el: 'Δεν λήγει και δεν ανοίγει κάτι τις επόμενες ημέρες.', en: 'Nothing is closing or opening in the coming days.' },
+    aAdded: { el: 'Νέο', en: 'New' }, aOpened: { el: 'Άνοιξε', en: 'Open' },
+    aPick: { el: 'Ποια επιδόματα σας ενδιαφέρουν;', en: 'Which benefits do you care about?' },
+    aPickLead: { el: 'Αν δεν διαλέξετε κανένα, σας ενημερώνουμε για όλα. Η επιλογή μένει μόνο στη συσκευή σας.', en: 'If you choose none, we tell you about all of them. Your choice stays only on your device.' },
+    aClear: { el: 'Καθαρισμός επιλογών', en: 'Clear choices' },
+    aWay: { el: 'Υπενθύμιση στη συσκευή σας', en: 'Reminders on your device' },
+    wApp: { el: 'Η εφαρμογή σας ειδοποιεί', en: 'The app notifies you' },
+    wAppText: { el: 'Παίρνετε ειδοποίηση στο κινητό 5 ημέρες και 1 ημέρα πριν λήξει ένα επίδομα, όταν ανοίγει και όταν προστίθεται νέο. Αν δεν έρχονται, επιτρέψτε τις ειδοποιήσεις από τις ρυθμίσεις του κινητού.', en: 'You get a notification 5 days and 1 day before a benefit closes, when one opens and when a new one is added. If none arrive, allow notifications in your phone settings.' },
+    wAnd: { el: 'Android', en: 'Android' },
+    wAndText: { el: 'Εγκαταστήστε την εφαρμογή και παίρνετε ειδοποιήσεις μόνοι σας, χωρίς να ανοίγετε τον οδηγό.', en: 'Install the app and notifications arrive on their own, without opening the guide.' },
+    wPush: { el: 'Ειδοποιήσεις σε αυτή τη συσκευή', en: 'Notifications on this device' },
+    wPushText: { el: 'Θα βλέπετε ειδοποίηση 5 ημέρες και 1 ημέρα πριν λήξει ένα επίδομα, όταν ανοίγει και όταν προστίθεται νέο.', en: 'You will see a notification 5 days and 1 day before a benefit closes, when one opens and when a new one is added.' },
+    wPushBg: { el: 'Είναι ενεργές. Ο browser ελέγχει μόνος του από καιρό σε καιρό, όσο είναι ανοιχτός ο υπολογιστής και ο browser.', en: 'They are on. The browser checks on its own from time to time, while the computer and the browser are running.' },
+    wPushFg: { el: 'Είναι ενεργές και εμφανίζονται όταν ανοίγετε τον οδηγό. Για υπενθύμιση με κλειστό τον οδηγό, βάλτε και το ημερολόγιο παρακάτω.', en: 'They are on and appear when you open the guide. For reminders while it is closed, add the calendar below as well.' },
+    wPushNo: { el: 'Ο browser δεν επιτρέπει ειδοποιήσεις από αυτή τη σελίδα. Επιτρέψτε τις από το εικονίδιο δίπλα στη διεύθυνση και δοκιμάστε ξανά.', en: 'Your browser blocks notifications from this page. Allow them from the icon next to the address and try again.' },
+    wOn: { el: 'Ενεργοποίηση ειδοποιήσεων', en: 'Turn on notifications' }, wOff: { el: 'Απενεργοποίηση', en: 'Turn off' },
+    wCal: { el: 'Υπενθυμίσεις στο ημερολόγιο', en: 'Calendar reminders' },
+    wCalIos: { el: 'Στο iPhone πατήστε το κουμπί και μετά «Εγγραφή». Το ημερολόγιό σας θα χτυπά στις 9 το πρωί, 5 ημέρες και 1 ημέρα πριν από κάθε προθεσμία, και θα παίρνει μόνο του τις νέες ημερομηνίες.', en: 'On iPhone, tap the button and then “Subscribe”. Your calendar will alert you at 9 am, 5 days and 1 day before each deadline, and picks up new dates by itself.' },
+    wCalPc: { el: 'Κατεβάστε το αρχείο και ανοίξτε το με το ημερολόγιό σας (π.χ. Outlook). Βάζει υπενθύμιση 5 ημέρες και 1 ημέρα πριν από κάθε προθεσμία. Για μελλοντικές αλλαγές, κατεβάστε το ξανά.', en: 'Download the file and open it with your calendar (such as Outlook). It adds a reminder 5 days and 1 day before each deadline. For later changes, download it again.' },
+    wCalAll: { el: 'Όλα τα επιδόματα', en: 'All benefits' },
+    pickOn: { el: 'Ειδοποίησέ με', en: 'Notify me' }, pickOff: { el: 'Θα ειδοποιηθείτε ✓', en: 'You will be notified ✓' },
+    nmText: { el: 'Θέλετε να σας θυμίσουμε πότε λήγουν ή ανοίγουν τα επιδόματα που σας ταιριάζουν;', en: 'Would you like a reminder when the benefits that fit you close or open?' },
+    nmBtn: { el: 'Ειδοποίησέ με γι’ αυτά', en: 'Notify me about these' },
+    asst: { el: 'Βοηθός', en: 'Assistant' },
+    asstSub: { el: 'Αυτόματες απαντήσεις από τον οδηγό. Μη γράφετε προσωπικά στοιχεία.', en: 'Automatic answers from this guide. Do not write personal details.' },
+    asstPh: { el: 'Γράψτε την ερώτησή σας', en: 'Type your question' },
+    send: { el: 'Ρωτήστε', en: 'Ask' }, close: { el: 'Κλείσιμο', en: 'Close' },
     helpLabel: { el: 'Εξήγηση', en: 'Explanation' },
     nextNone: { el: 'Με τις απαντήσεις σας δεν προέκυψε επίδομα με ανοιχτή αίτηση. Δείτε τις ενότητες παρακάτω για προθεσμίες και εναλλακτικές.', en: 'Your answers did not point to a benefit with an open application. See the sections below for deadlines and alternatives.' },
     srcLead: { el: 'Κάθε όρος προέρχεται από σελίδα δημόσιου φορέα ή από δημοσίευμα που αναφέρεται ρητά. Τα όρια και τα ποσά ελέγχθηκαν στις ', en: 'Every condition comes from a public-authority page or from a report named explicitly. Limits and amounts were checked on ' },
@@ -238,6 +276,8 @@
     $$('[data-i]').forEach(n => { n.textContent = T(n.getAttribute('data-i')); });
     $('#verified').textContent = window.DATA.verified[S.lang];
     $('#stopbtn').setAttribute('aria-label', T('stopMove'));
+    $('#asstx').setAttribute('aria-label', T('close')); $('#asstin').placeholder = T('asstPh'); $('#asstin').setAttribute('aria-label', T('asstPh'));
+    renderBell();
     $$('.langbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
   }
 
@@ -271,14 +311,126 @@
   }
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
+  // ---------- Install and notifications ----------
+  const UA = navigator.userAgent, isWin = /Windows/.test(UA), isAndroid = /Android/.test(UA);
+  const isIos = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), isPhone = isAndroid || isIos;
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let install = null; // the browser's own install offer (Chrome, Edge)
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; if (S.page === 'home') renderApk(); });
+  window.addEventListener('appinstalled', () => { install = null; if (S.page === 'home') renderApk(); });
+  const N = window.Notify, ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* kept for this visit only */ } } };
+  let picks = ls.get('epid_picks') || [], read = ls.get('epid_read') || [], feed = null, pushState = null;
+  // Until feed.json has loaded, the dates in data.js are used.
+  function theFeed() {
+    if (feed) return feed;
+    const D = window.DATA;
+    return { benefits: D.benefits.map(b => ({ id: b.id, name: b.name, added: '2000-01-01' })), events: current().filter(x => x.st.g === 'open' && x.st.to).map(x => ({ benefit: x.b.id, type: 'deadline', date: x.st.to, title: x.b.name })) };
+  }
+  const news = () => N.board(theFeed(), picks, todayISO(), 45);
+  function renderBell() {
+    const n = news().filter(x => x.urgent && !read.includes(x.mark)).length;
+    $('#badge').hidden = !n; $('#badge').textContent = n; $('#bell').setAttribute('aria-label', n ? T('bellSome').replace('{n}', n) : T('bellNone'));
+  }
+  async function savePicks() {
+    ls.set('epid_picks', picks); syncBridge(); renderBell();
+    if (pushState && pushState.on) { const p = await N.read(); await N.write(Object.assign(p, { picks, lang: S.lang })); }
+  }
+  // Only offered where it can work: a page with its service worker (the public site), in a browser that has notifications.
+  const canPush = () => !window.AndroidBridge && !isIos && 'Notification' in window && 'serviceWorker' in navigator && 'caches' in window && window.isSecureContext && window.top === window;
+  async function loadPush() {
+    if (!canPush()) return;
+    try {
+      const p = await N.read(), reg = await navigator.serviceWorker.ready;
+      pushState = { on: !!p.on && Notification.permission === 'granted', bg: false, blocked: Notification.permission === 'denied' };
+      if (pushState.on) { pushState.bg = await background(reg); N.run(reg).catch(() => {}); }
+    } catch (e) { pushState = null; }
+    if (S.page === 'alerts') renderAlerts();
+  }
+  // Installed app in Chrome or Edge: the browser may check in the background.
+  async function background(reg) {
+    try { if (!reg.periodicSync) return false; await reg.periodicSync.register('benefits', { minInterval: 12 * 36e5 }); return true; } catch (e) { return false; }
+  }
+  async function turnPush(on) {
+    const reg = await navigator.serviceWorker.ready;
+    if (on) {
+      const ok = await Notification.requestPermission();
+      if (ok !== 'granted') { pushState = { on: false, bg: false, blocked: true }; renderAlerts(); return; }
+      const p = await N.read(); await N.write(Object.assign(p, { on: true, picks, lang: S.lang }));
+      pushState = { on: true, bg: await background(reg), blocked: false };
+      renderAlerts(); N.run(reg).catch(() => {});
+    } else {
+      const p = await N.read(); await N.write(Object.assign(p, { on: false }));
+      try { if (reg.periodicSync) await reg.periodicSync.unregister('benefits'); } catch (e) { /* ignore */ }
+      pushState = { on: false, bg: false, blocked: false }; renderAlerts();
+    }
+  }
+  function calLinks() {
+    const base = window.DATA.site + 'cal/' + S.lang + '/', soon = theFeed().events.filter(e => e.type !== 'closed' && e.date >= todayISO()).map(e => e.benefit), ids = picks.filter(id => soon.includes(id)).concat('all');
+    return ids.map(id => { const u = base + id + '.ics'; return `<a class="btn sm ghost" href="${esc(isIos ? u.replace('https:', 'webcal:') : u)}"${isIos ? '' : ' download'}>${esc(id === 'all' ? T('wCalAll') : X(bene(id).name))}</a>`; }).join('');
+  }
+  function newsHTML(list) {
+    if (!list.length) return `<p class="quiet">${esc(T('aNone'))}</p>`;
+    return `<ul class="dl">${list.map(x => {
+      const head = x.kind === 'added' ? T('aAdded') : x.kind === 'open' ? T('aOpened') : x.n === 0 ? T('today') : x.n === 1 ? T('dayLeft') : x.n + ' ' + T('daysLeft');
+      return `<li><a href="#benefits" data-focus="${esc(x.id)}"><span class="days">${esc(head)}</span><span class="what"><strong>${esc(X(x.title))}</strong>${x.kind === 'deadline' ? '' : `<span>${esc(N.text(x, S.lang))}</span>`}</span><span class="chev" aria-hidden="true"></span></a></li>`;
+    }).join('')}</ul>`;
+  }
+  const way = (title, text, btns, on) => `<div class="way${on ? ' on' : ''}"><h3>${esc(title)}</h3>${text.map(t => `<p>${esc(t)}</p>`).join('')}${btns ? `<div class="gobtns">${btns}</div>` : ''}</div>`;
+  function waysHTML() {
+    if (window.AndroidBridge) return way(T('wApp'), [T('wAppText')], '', true);
+    let h = '';
+    if (isAndroid) h += way(T('wAnd'), [T('wAndText')], `<a class="btn sm" href="${esc(window.DATA.apk.url)}" rel="noopener noreferrer">${esc(T('apkBtn'))} ↓</a>`);
+    if (pushState) h += way(T('wPush'), [pushState.on ? T(pushState.bg ? 'wPushBg' : 'wPushFg') : T('wPushText'), ...(pushState.blocked ? [T('wPushNo')] : [])], `<button type="button" class="btn sm${pushState.on ? ' ghost' : ''}" id="btnPush">${esc(T(pushState.on ? 'wOff' : 'wOn'))}</button>`, pushState.on);
+    if (!isAndroid) h += way(T('wCal'), [T(isIos ? 'wCalIos' : 'wCalPc')], calLinks());
+    return h;
+  }
+  function renderAlerts() {
+    const y = window.scrollY, items = current();
+    $('#alertsbody').innerHTML = `<section class="block"><h2>${esc(T('aNow'))}</h2><div id="anews">${newsHTML(news())}</div></section>
+      <section class="block"><h2 id="pickh">${esc(T('aPick'))}</h2><p>${esc(T('aPickLead'))}</p><ul class="picks" role="group" aria-labelledby="pickh">${items.map(x => `<li><label><input type="checkbox" data-pick="${x.b.id}"${picks.includes(x.b.id) ? ' checked' : ''}><span><strong>${esc(X(x.b.name))}</strong><span class="st">${esc(x.st[S.lang])}</span></span></label></li>`).join('')}</ul><p><button type="button" class="linkbtn" id="btnClear"${picks.length ? '' : ' hidden'}>${esc(T('aClear'))}</button></p></section>
+      <section class="block"><h2>${esc(T('aWay'))}</h2><div id="ways">${waysHTML()}</div></section>`;
+    // Seen now, so the bell stops counting them.
+    const marks = news().map(x => x.mark); read = read.filter(m => !marks.includes(m)).concat(marks).slice(-200); ls.set('epid_read', read); renderBell();
+    window.scrollTo(0, y);
+  }
+  function refreshAlerts() { $('#anews').innerHTML = newsHTML(news()); $('#ways').innerHTML = waysHTML(); $('#btnClear').hidden = !picks.length; }
+  function setPick(id, on) { picks = picks.filter(x => x !== id); if (on) picks.push(id); savePicks(); }
+  function loadFeed() {
+    fetch('feed.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(f => {
+      if (!f || !f.events || !f.benefits) return;
+      feed = f; if (S.page === 'alerts') renderAlerts(); else renderBell();
+    }).catch(() => { /* data.js dates stay in use */ });
+  }
+  // Benefits worth following after a check. Personal events are left out unless they clearly apply.
+  const following = () => Engine.evaluate(S.a).results.filter(r => r.status === 'likely' || r.status === 'check' || (r.status === 'unk' && !['birth', 'maternity', 'protection', 'disability'].includes(r.id))).map(r => r.id);
+
+  // ---------- Assistant ----------
+  let lastId = null;
+  const ctx = () => ({ last: lastId, current });
+  function say(r) {
+    const go = (r.go || []).map(g => g.u ? `<a class="chip go" href="${esc(g.u)}" target="_blank" rel="noopener noreferrer">${esc(g.t)} ↗</a>` : `<a class="chip go" href="#${g.h}"${g.focus ? ` data-focus="${esc(g.focus)}"` : ''} data-act="asstgo">${esc(g.t)}</a>`).join('');
+    const calls = (r.calls || []).map(n => `<a class="chip go" href="tel:${n}">${n}</a>`).join('');
+    const ask = (r.ask || []).map(q => `<button type="button" class="chip" data-ask="${esc(q)}">${esc(q)}</button>`).join('');
+    const ps = (r.p || []).map(p => `<p>${esc(p)}</p>`).join(''), items = r.ul ? `<ul class="plain">${r.ul.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+    add('bot' + (r.warn ? ' warn' : ''), `${r.h ? `<h3>${esc(r.h)}</h3>` : ''}${r.ul && r.h ? items + ps : ps + items}${go || calls ? `<div class="chips">${calls}${go}</div>` : ''}${ask ? `<div class="chips">${ask}</div>` : ''}`);
+  }
+  function add(cls, html) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; const log = $('#asstlog'); log.appendChild(d); log.scrollTo({ top: cls === 'me' ? log.scrollHeight : d.offsetTop - log.offsetTop - 70, behavior: calm() ? 'auto' : 'smooth' }); }
+  function askIt(q) { q = q.trim(); if (!q) return; const r = window.Assistant.reply(q, S.lang, ctx()); if (r.last) lastId = r.last; add('me', esc(r.warn ? '•••' : q)); say(r); }
+  function openAsst(on) {
+    const p = $('#asst'); if (p.classList.contains('open') === on) return;
+    p.classList.toggle('open', on); p.inert = !on; $('#asstbtn').setAttribute('aria-expanded', String(on));
+    if (on) { if (!$('#asstlog').children.length) say({ p: [window.Assistant.hello(S.lang)], ask: window.Assistant.start(S.lang) }); (isPhone ? $('#asstx') : $('#asstin')).focus({ preventScroll: true }); } else $('#asstbtn').focus({ preventScroll: true });
+  }
+
   function renderApk() {
     const box = $('#apkcard'); if (!box) return;
     if (window.AndroidBridge) { box.hidden = true; box.innerHTML = ''; return; }
     const url = window.DATA.apk && window.DATA.apk.url;
     const android = url ? `<div class="platform"><h3>${esc(T('andTitle'))}</h3><ol class="plain">${UI.apkSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="gobtns"><a class="btn" href="${esc(url)}" rel="noopener noreferrer">${esc(T('apkBtn'))} ↓</a></div></div>` : '';
     const ios = `<div class="platform"><h3>${esc(T('iosTitle'))}</h3><ol class="plain">${UI.iosSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="gohint">${esc(T('iosNote'))}</p></div>`;
+    const win = `<div class="platform"><h3>${esc(T('winTitle'))}</h3>${standalone() ? `<p>${esc(T('winDone'))}</p>` : install ? `<div class="gobtns"><button type="button" class="btn" id="btnInstall">${esc(T(isWin ? 'winBtn' : 'pcBtn'))}</button></div>` : `<ol class="plain">${UI.winSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`}<p class="gohint">${esc(T('winNote'))}</p></div>`;
     box.hidden = false;
-    box.innerHTML = `<h2>${esc(T('apkTitle'))}</h2><p>${esc(T('apkLead'))}</p><div class="platforms">${android}${ios}</div>`;
+    box.innerHTML = `<h2>${esc(T('apkTitle'))}</h2><p>${esc(T('apkLead'))}</p><div class="platforms">${isPhone ? android + ios + win : win + android + ios}</div>`;
   }
 
   // ---------- Wizard ----------
@@ -356,8 +508,8 @@
   // ---------- Pages ----------
   // Each page has its own #name, so the browser's and the phone's back buttons work too.
   const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PAGES = ['home', 'benefits', 'search', 'results', 'about', 'legal'];
-  const TITLE = { benefits: 'navBen', search: 'navSearch', results: 'resTitle', about: 'navAbout', legal: 'legalTitle' };
+  const PAGES = ['home', 'benefits', 'search', 'results', 'alerts', 'about', 'legal'];
+  const TITLE = { benefits: 'navBen', search: 'navSearch', results: 'resTitle', alerts: 'alertsTitle', about: 'navAbout', legal: 'legalTitle' };
   let trail = [], replacing = false;
   const stepHash = i => (i ? 'search-' + (i + 1) : 'search');
 
@@ -390,6 +542,7 @@
     setFold($('#menu'), false); $('#menubtn').setAttribute('aria-expanded', 'false'); fixMenu();
     PAGES.forEach(n => { $('#view-' + n).hidden = n !== r.page; });
     $$('.nav a').forEach(a => { if (a.dataset.p === (r.page === 'results' ? 'search' : r.page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (r.page === 'alerts') $('#bell').setAttribute('aria-current', 'page'); else $('#bell').removeAttribute('aria-current');
     render();
     const play = (el, cls) => { el.classList.remove('enter', 'slide-f', 'slide-b'); void el.offsetWidth; el.classList.add(cls); };
     if (was) { if (samePage) play($('#stepbox'), dir === 'b' ? 'slide-b' : 'slide-f'); else play($('#view-' + r.page), 'enter'); }
@@ -399,11 +552,12 @@
       const row = $(`[data-key="h_${S.focus}"]`); S.focus = null;
       if (row) { const b = $('.row-head', row); if (b.getAttribute('aria-expanded') !== 'true') b.click(); setTimeout(() => row.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }), 120); }
     }
+    if (S.focus === 'install' && r.page === 'home') { S.focus = null; setTimeout(() => $('#apkcard').scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }), 120); }
     save();
   }
   function setTitle() { document.title = (TITLE[S.page] ? T(TITLE[S.page]) + ' – ' : '') + T('brand'); }
   // On wide screens the menu is always visible, so it must stay reachable.
-  const wide = window.matchMedia('(min-width: 1100px)');
+  const wide = window.matchMedia('(min-width: 1140px)');
   function fixMenu() { if (wide.matches) $('#menu').inert = false; else $('#menu').inert = !$('#menu').classList.contains('open'); }
 
   function render() {
@@ -411,6 +565,7 @@
     if (S.page === 'benefits') renderBenefits();
     if (S.page === 'search') { applyDefaults(); renderWizard(); }
     if (S.page === 'results') renderResults();
+    if (S.page === 'alerts') renderAlerts();
     if (S.page === 'about') renderAbout();
     if (S.page === 'legal') renderLegal();
     setTitle();
@@ -431,7 +586,7 @@
   function actionsHTML(b) {
     const links = (window.DATA.go && window.DATA.go[b.id]) || [];
     const btns = links.map((l, i) => `<a class="btn sm${i ? ' ghost' : ''}" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(X(l.t))} ↗</a>`).join('');
-    return `<section class="gobox"><h4>${esc(T('goTitle'))}</h4>${btns ? `<div class="gobtns">${btns}</div>` : ''}${btns && !['rent', 'pension', 'public'].includes(b.id) ? `<p class="gohint">${esc(T('goHint'))}</p>` : ''}<p class="acctline">${esc(T('acctLine'))}</p></section>`;
+    return `<section class="gobox"><h4>${esc(T('goTitle'))}</h4>${btns ? `<div class="gobtns">${btns}</div>` : ''}${btns && !['rent', 'pension', 'public'].includes(b.id) ? `<p class="gohint">${esc(T('goHint'))}</p>` : ''}<p class="acctline">${esc(T('acctLine'))}</p><div class="gobtns"><button type="button" class="btn sm ghost" data-act="pick" data-id="${b.id}" aria-pressed="${picks.includes(b.id)}">${esc(T(picks.includes(b.id) ? 'pickOff' : 'pickOn'))}</button></div></section>`;
   }
 
   function rowHTML(b, r, key, home) {
@@ -469,8 +624,9 @@
     try {
       if (!window.AndroidBridge) return;
       const m = { lang: S.lang };
-      if (clear) m.eligible = null; // forget the stored list
-      else if (S.page === 'results') m.eligible = Engine.evaluate(S.a).results.filter(r => r.status === 'likely' || r.status === 'check' || (r.status === 'unk' && !['birth', 'maternity', 'protection', 'disability'].includes(r.id))).map(r => r.id);
+      if (picks.length) m.eligible = picks;
+      else if (S.page === 'results') m.eligible = following();
+      else if (clear || S.page === 'alerts') m.eligible = null; // no choice: tell them about everything
       window.AndroidBridge.save(JSON.stringify(m));
     } catch (e) { /* ignore */ }
   }
@@ -486,6 +642,8 @@
     $('#nextsteps').innerHTML = act.length
       ? `<h3>${esc(T('nextSteps'))}</h3><ul>${act.slice(0, 4).map(r => { const b = bene(r.id); return `<li><strong>${esc(X(b.name))}</strong><span>${esc(X(r.win))}</span></li>`; }).join('')}</ul>`
       : `<h3>${esc(T('nextSteps'))}</h3><p>${esc(T('nextNone'))}</p>`;
+    const follow = following();
+    $('#notifyme').innerHTML = follow.length ? `<p><strong>${esc(T('nmText'))}</strong></p><button type="button" class="btn" id="btnFollow">${esc(T('nmBtn'))}</button>` : '';
     const grp = (title, arr, cls, collapsed) => {
       if (!arr.length) return '';
       const rows = `<ul class="ledger">${arr.map(r => rowHTML(bene(r.id), r, 'r_' + r.id)).join('')}</ul>`;
@@ -554,8 +712,11 @@
       const key = t.closest('.row').dataset.key; S.open[key] = toggle(t); return;
     }
     if (t.dataset.focus) S.focus = t.dataset.focus;
+    if (t.dataset.ask) { askIt(t.dataset.ask); return; }
+    if (t.dataset.act === 'asstgo') openAsst(false);
+    if (t.dataset.act === 'pick') { const on = !picks.includes(t.dataset.id); setPick(t.dataset.id, on); $$(`[data-act="pick"][data-id="${t.dataset.id}"]`).forEach(b => { b.setAttribute('aria-pressed', String(on)); b.textContent = T(on ? 'pickOff' : 'pickOn'); }); return; }
     if (t.matches('a[href^="#"]') && t.getAttribute('href') === (location.hash || '#home')) { e.preventDefault(); trail.length && (trail[trail.length - 1].y = 0); route(); return; }
-    if (t.dataset.lang) { S.lang = t.dataset.lang; try { localStorage.setItem('epid_lang', S.lang); } catch (x) { /* ignore */ } syncBridge(); rerender(); return; }
+    if (t.dataset.lang) { S.lang = t.dataset.lang; try { localStorage.setItem('epid_lang', S.lang); } catch (x) { /* ignore */ } $('#asstlog').innerHTML = ''; syncBridge(); if (pushState && pushState.on) savePicks(); rerender(); return; }
     if (t.dataset.go !== undefined) { nav(stepHash(parseInt(t.dataset.go, 10))); return; }
     if (t.dataset.act === 'back') { back(); return; }
     if (t.dataset.act === 'help') { toggle(t); return; }
@@ -566,8 +727,14 @@
       case 'btnBack': nav(stepHash(S.step - 1)); break;
       case 'btnNext': if (validateStep()) { if (S.step === STEPS.length - 1 || S.step > 0) S.done = true; nav(S.step < STEPS.length - 1 ? stepHash(S.step + 1) : 'my-results'); } break;
       case 'btnEdit': nav('search'); break;
-      case 'btnRestart': S.a = {}; S.open = {}; S.done = false; syncBridge(true); nav('search'); break;
+      case 'btnRestart': S.a = {}; S.open = {}; S.done = false; picks = []; savePicks(); syncBridge(true); nav('search'); break;
       case 'btnCopy': copySummary(); break;
+      case 'btnFollow': picks = following(); savePicks(); nav('alerts'); break;
+      case 'btnClear': picks = []; savePicks(); renderAlerts(); break;
+      case 'btnPush': turnPush(!pushState.on).catch(() => {}); break;
+      case 'btnInstall': { const p = install; install = null; p.prompt(); p.userChoice.then(() => renderApk(), () => renderApk()); break; }
+      case 'asstbtn': openAsst(true); break;
+      case 'asstx': openAsst(false); break;
       default: break;
     }
   }
@@ -580,12 +747,16 @@
     document.addEventListener('click', onClick);
     document.addEventListener('input', onInput);
     document.addEventListener('change', onInput);
+    document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.pick) { setPick(t.dataset.pick, t.checked); refreshAlerts(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') openAsst(false); });
+    $('#asstform').addEventListener('submit', e => { e.preventDefault(); const i = $('#asstin'); askIt(i.value); i.value = ''; });
     window.addEventListener('scroll', () => { const t = trail[trail.length - 1]; if (t && t.h === parse().h) t.y = window.scrollY; }, { passive: true });
     window.addEventListener('hashchange', route);
     wide.addEventListener('change', fixMenu);
     $('#wiz').addEventListener('submit', e => { e.preventDefault(); $('#btnNext').click(); });
     setStatic();
     if (data && data.hash && !location.hash) { location.hash = data.hash; } else route();
+    loadFeed(); loadPush();
   }
 
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});

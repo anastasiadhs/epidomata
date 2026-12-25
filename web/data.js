@@ -338,3 +338,23 @@ window.DATA.status = {
   public: [{ g: 'soon', el: 'Πρώτη πληρωμή: 16/12/2027', en: 'First payment: 16 Dec 2027' }]
 };
 window.DATA.go.pension = [{ t: { el: 'e-ΕΦΚΑ – ηλεκτρονικές υπηρεσίες', en: 'e-EFKA – e-services' }, u: 'https://www.efka.gov.gr/el/elektronikes-yperesies' }];
+// Public address, used for calendar links.
+window.DATA.site = 'https://anastasiadhs.github.io/epidomata/';
+// Words people use for each benefit (Greek stems and English), for the assistant. A longer match wins.
+window.DATA.words = {
+  a21: ['α21', 'επιδομα παιδι', 'παιδι', 'παιδικο', 'τεκν', 'child'],
+  birth: ['γεννησ', 'νεογεννητ', 'μωρο', 'birth', 'baby', 'newborn'],
+  maternity: ['μητροτητ', 'εγκυ', 'λοχεια', 'maternity', 'pregnan'],
+  protection: ['προστασια μητροτητ', 'ειδικη παροχη', 'εννεα μην', 'maternity protection'],
+  housing: ['στεγασ', 'στεγη', 'επιδομα ενοικι', 'ενοικι', 'housing', 'rent.'],
+  rent: ['επιστροφη ενοικι', 'ενοικι', 'rent refund', 'rent.'],
+  heating: ['θερμανσ', 'πετρελαι', 'καυσιμ', 'heating', 'fuel'],
+  eee: ['εγγυημεν', 'ελαχιστο εισοδημα', 'εεε.', 'κεα.', 'eee.', 'minimum income', 'guaranteed'],
+  unemployment: ['ανεργ', 'απολυ', 'εχασα δουλεια', 'unemploy', 'lost my job', 'fired'],
+  kot: ['κοτ.', 'ρευμα', 'κοινωνικο τιμολογ', 'electric', 'social tariff', 'social home tariff', 'kot.'],
+  elderly: ['ανασφαλιστ', 'υπερηλικ', 'elderly', 'uninsured'],
+  disability: ['αναπηρ', 'κεπα.', 'αμεα.', 'disab'],
+  student: ['φοιτητικο στεγαστικ', 'φοιτητ', 'σπουδ', 'student housing', 'student'],
+  pension: ['συνταξ', 'pension'],
+  public: ['δημοσιο', 'δημοσιων υπαλληλ', 'δημοσιοι υπαλληλ', 'χριστουγενν', 'public employee', 'christmas']
+};

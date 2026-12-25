@@ -13,10 +13,11 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
+      - run: node tools/calendar.js
       # Tie the page to its own scripts, so a browser never mixes a new page with old cached code.
       - run: |
-          sed -i -E "s#src=\"(engine|data|legal|app)\.js\"#src=\"\1.js?v=${GITHUB_SHA::8}\"#" web/index.html
-          test "$(grep -c "js?v=${GITHUB_SHA::8}" web/index.html)" = 4
+          sed -i -E "s#src=\"(engine|data|legal|notify|assistant|app)\.js\"#src=\"\1.js?v=${GITHUB_SHA::8}\"#" web/index.html
+          test "$(grep -c "js?v=${GITHUB_SHA::8}" web/index.html)" = 6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web

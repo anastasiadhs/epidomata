@@ -258,7 +258,7 @@ footer .wrap { display: grid; gap: 6px; }
 .who { margin-top: 20px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--rule); border-left: 5px solid var(--gold); border-radius: 4px; max-width: 62ch; }
 .who strong { font-size: 18px; } .who a { overflow-wrap: anywhere; }
 
-@media (max-width: 1099px) {
+@media (max-width: 1139px) {
   .top .wrap { flex-wrap: wrap; }
   .menubtn { display: inline-flex; }
   .menu { width: 100%; }
@@ -269,7 +269,7 @@ footer .wrap { display: grid; gap: 6px; }
   .nav a[aria-current="page"] { border-left-color: var(--c, var(--primary)); background: var(--surface-2); }
   .lang { justify-self: start; } .lang button { padding: 10px 18px; }
 }
-@media (min-width: 1100px) { .menu.fold { display: flex; opacity: 1; visibility: visible; } .menu > .in { display: flex; align-items: center; gap: 16px; overflow: visible; } }
+@media (min-width: 1140px) { .menu.fold { display: flex; opacity: 1; visibility: visible; } .menu > .in { display: flex; align-items: center; gap: 16px; overflow: visible; } }
 @media (max-width: 600px) { .dl a { grid-template-columns: minmax(0, 1fr) auto; } .dl .days { grid-column: 1; } .dl .what { grid-column: 1; } .dl .chev { grid-column: 2; grid-row: 1 / span 2; } .band { height: 26px; -webkit-mask-size: 43px 26px; mask-size: 43px 26px; animation-name: glide-s; } .cta .btn { width: 100%; text-align: center; } }
 @keyframes glide-s { to { transform: translateX(-43px); } }
 
@@ -289,7 +289,7 @@ footer .wrap { display: grid; gap: 6px; }
 .panel h4 { margin: 0 0 6px; } .panel section:not(.gobox):not(.notebox) { padding-top: 16px; } .panel .gobox h4, .panel .notebox h4 { margin-top: 14px; }
 .row, .soonest { scroll-margin-top: 16px; }
 @media (min-width: 601px) { .dl .days { min-width: 128px; } }
-@media (max-width: 1099px) { .top .wrap { gap: 0 8px; } }
+@media (max-width: 1139px) { .top .wrap { gap: 0 8px; } }
 @media (max-width: 420px) { .brand { gap: 9px; padding-right: 0; } .brand b { font-size: 18px; } .menubtn { padding-inline: 11px; gap: 8px; } }
 
 @media (max-width: 860px) {
@@ -308,6 +308,55 @@ footer .wrap { display: grid; gap: 6px; }
   .row.s-info .row-head { grid-template-columns: minmax(0, 1fr) 24px; }
   .srcl .for { margin-left: 0; width: 100%; }
 }
+
+/* Bell and notifications page */
+.bell { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; margin-left: auto; transition: background-color .2s; }
+.bell:hover { background: var(--gold-soft); } .bell svg { width: 22px; height: 22px; transform-origin: 50% 10%; } .bell:hover svg { animation: ring .6s ease; } @keyframes ring { 25% { transform: rotate(14deg); } 60% { transform: rotate(-11deg); } }
+.bell[aria-current="page"] { background: var(--gold-soft); border-color: var(--gold); }
+.badge { position: absolute; top: -7px; right: -7px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; background: var(--bad); color: var(--surface); font-size: 13px; line-height: 21px; font-weight: 600; text-align: center; }
+.p-alerts { --tint: var(--gold-soft); --accent: var(--gold); }
+.block + .block { margin-top: 40px; } .block > h2 { font-size: 26px; } .block > p { margin-top: 6px; color: var(--ink-2); max-width: 62ch; }
+.quiet { margin-top: 14px; }
+.picks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.picks label { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: center; height: 100%; min-height: 60px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.picks input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--muted); border-radius: 4px; background: var(--surface); display: grid; place-items: center; cursor: pointer; }
+.picks input::after { content: ""; width: 7px; height: 12px; margin-top: -3px; border: solid var(--primary-ink); border-width: 0 3px 3px 0; transform: rotate(45deg) scale(0); transition: transform .2s ease; }
+.picks input:checked { background: var(--primary); border-color: var(--primary); } .picks input:checked::after { transform: rotate(45deg) scale(1); }
+.picks label:has(:checked) { border-color: var(--primary); background: var(--primary-soft); }
+.picks strong, .picks .st { display: block; } .picks .st { color: var(--ink-2); font-size: 14px; }
+.way { background: var(--surface); border: 1px solid var(--rule); border-left: 5px solid var(--primary); border-radius: 4px; padding: 16px 20px; margin-top: 14px; max-width: 760px; } .way.on { border-left-color: var(--teal); }
+.way h3 { font-family: var(--f-display); font-size: 20px; font-weight: 600; } .way p { margin-top: 6px; } .way .gobtns { margin-top: 12px; }
+.notifyme:not(:empty) { margin-top: 16px; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 6px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; } .notifyme p { max-width: 54ch; }
+.btn[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--primary-ink); }
+
+/* Assistant */
+.asstbtn { position: fixed; z-index: 20; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 18px 10px 15px; background: var(--teal); color: var(--primary-ink); border: 2px solid var(--surface); border-radius: 26px; font-weight: 600; box-shadow: 0 3px 12px rgb(10 25 50 / .28); transition: opacity .2s, transform .25s ease, visibility 0s; }
+.asstbtn svg { width: 22px; height: 22px; } .asstbtn[aria-expanded="true"] { opacity: 0; visibility: hidden; transform: scale(.9); }
+.asst { position: fixed; z-index: 30; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 400px; max-width: calc(100vw - 32px); height: min(620px, calc(100dvh - 32px)); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); border-top: 5px solid var(--teal); border-radius: 6px; box-shadow: 0 10px 36px rgb(10 25 50 / .3); opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .25s ease, transform .35s cubic-bezier(.3,.7,.2,1), visibility 0s .35s; }
+.asst.open { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .35s cubic-bezier(.3,.7,.2,1), visibility 0s; }
+.asst header { display: flex; justify-content: space-between; gap: 12px; padding: 14px 12px 12px 18px; border-bottom: 1px solid var(--rule); } .asst h2 { font-size: 22px; } .asst header p { color: var(--ink-2); font-size: 14px; }
+.asstx { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; border-radius: 4px; } .asstx:hover { background: var(--surface-2); } .asstx svg { width: 22px; height: 22px; }
+.log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+.msg { animation: pagein .3s ease both; overflow-wrap: anywhere; } .msg p + p, .msg ul { margin-top: 8px; } .msg h3 { font-size: 16px; margin-bottom: 4px; }
+.msg.me { align-self: flex-end; max-width: 85%; background: var(--primary-soft); border-radius: 12px 12px 2px 12px; padding: 9px 14px; }
+.msg.bot { border-left: 3px solid var(--teal); padding-left: 12px; } .msg.warn { border-left-color: var(--gold); background: var(--gold-soft); padding: 10px 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { min-height: 40px; padding: 7px 13px; text-align: left; background: var(--surface); color: var(--primary); border: 1px solid var(--primary); border-radius: 20px; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; } .chip:hover { background: var(--primary-soft); }
+.chip.go { background: var(--primary); color: var(--primary-ink); border-radius: 4px; font-weight: 600; }
+.asst form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--rule); } .asst form .num { min-width: 0; } .asst form .btn { padding: 10px 16px; }
+footer { padding-bottom: 88px; }
+@media (max-width: 600px) {
+  .picks { grid-template-columns: minmax(0, 1fr); }
+  .asst { right: 0; left: 0; bottom: 0; width: auto; max-width: none; height: min(86dvh, 640px); border-radius: 12px 12px 0 0; border-inline: 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .notifyme .btn { width: 100%; }
+}
+@media (max-width: 1139px) { .top .wrap { gap: 0 10px; } }
+@media (min-width: 1140px) { .bell { order: 3; margin-left: 0; } .nav a { padding-inline: 8px; font-size: 15px; } .menu { margin-left: auto; } .brand { padding-right: 0; } .menu.fold, .menu > .in { gap: 12px; } .top .wrap { gap: 8px 14px; } }
+@media (max-width: 460px) { .mlabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .menubtn { position: relative; width: 44px; padding: 0; justify-content: center; } }
+.brand b { white-space: nowrap; }
+.msg ul + p { margin-top: 8px; }
+.apk ol { padding-left: 22px; } .apk ol li { display: list-item; border: 0; padding: 3px 0; }
+.platforms { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 </style>
 </head>
 <body data-page="home">
@@ -315,7 +364,8 @@ footer .wrap { display: grid; gap: 6px; }
   <div class="tri" aria-hidden="true"></div>
   <div class="wrap">
     <a class="brand" href="#home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square"><path d="M3 20V4h18v12H9v-5h6"/></svg></span><b data-i="brand">Οδηγός επιδομάτων</b></a>
-    <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span data-i="menu">Μενού</span></button>
+    <a class="bell" id="bell" href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l2 2.500H4zM10 21.500h4"/></svg><span class="badge" id="badge" hidden></span></a>
+    <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="mlabel" data-i="menu">Μενού</span></button>
     <div class="menu fold" id="menu"><div class="in">
       <nav class="nav" aria-label="Main">
         <a href="#home" data-p="home" data-i="navHome">Αρχική</a>
@@ -401,8 +451,17 @@ footer .wrap { display: grid; gap: 6px; }
       <div class="fold" id="copybox" inert><div class="in"><div class="copybox"><p id="copymsg" role="status"></p><textarea id="copytext" readonly aria-label="Summary"></textarea></div></div></div>
       <div class="sumrow" id="sumcards"></div>
       <div class="next" id="nextsteps"></div>
+      <div class="notifyme" id="notifyme"></div>
       <div id="groups"></div>
     </div>
+  </section>
+
+  <section class="view" id="view-alerts" hidden>
+    <div class="pagebar p-alerts"><div class="wrap">
+      <button type="button" class="backbtn" data-act="back" data-i="back">Πίσω</button>
+      <h1 tabindex="-1" data-i="alertsTitle"></h1><p data-i="alertsLead"></p>
+    </div></div>
+    <div class="wrap body" id="alertsbody"></div>
   </section>
 
   <section class="view" id="view-about" hidden>
@@ -430,9 +489,18 @@ footer .wrap { display: grid; gap: 6px; }
   </div>
 </footer>
 
+<button type="button" class="asstbtn" id="asstbtn" aria-expanded="false" aria-controls="asst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12h-9l-5 4.500V16H4z"/></svg><span data-i="asst">Βοηθός</span></button>
+<section class="asst" id="asst" role="dialog" aria-labelledby="asst-h" inert>
+  <header><div><h2 id="asst-h" data-i="asst">Βοηθός</h2><p data-i="asstSub"></p></div><button type="button" class="asstx" id="asstx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="log" id="asstlog" role="log" aria-live="polite" tabindex="0"></div>
+  <form id="asstform"><input class="num" id="asstin" type="text" autocomplete="off" maxlength="300" enterkeyhint="send"><button type="submit" class="btn" data-i="send">Ρωτήστε</button></form>
+</section>
+
 <script src="engine.js"></script>
 <script src="data.js"></script>
 <script src="legal.js"></script>
+<script src="notify.js"></script>
+<script src="assistant.js"></script>
 <script src="app.js"></script>
 <script>try{if("serviceWorker" in navigator&&!window.AndroidBridge&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}</script>
 <script>
