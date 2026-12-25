@@ -43,11 +43,14 @@ async function engine() {
     ok(!wide.length, `${name}: nothing wider than the screen ${wide.join(', ')}`); ok(!empty.length, `${name}: no empty page ${empty.join(', ')}`);
     const b1 = await p.evaluate(() => window.__bad); ok(!b1.length, `${name}: nothing blocked, no errors ${[...new Set(b1)].slice(0, 5).join(' | ')}`); await p.context().close();
   }
-  const p = await open(phone); await p.goto(U + '#apply-housing-2'); await p.waitForSelector('[data-v="afm"]');
+  // On a computer the papers are downloaded.
+  const m = await open({ viewport: { width: 1280, height: 800 } }); await m.goto(U + '#apply-housing-3'); await m.waitForSelector('.paper'); const [d] = await Promise.all([m.waitForEvent('download', { timeout: 20000 }), m.click('[data-act="apdf"]')]); await d.saveAs('out/paper-mac.pdf'); ok(fs.statSync('out/paper-mac.pdf').size > 5000, 'Mac: PDF downloaded: ' + d.suggestedFilename()); await m.context().close();
+  // On an iPhone they go to the phone's own menu; here a stand-in takes the file.
+  const p = await open(phone); await p.addInitScript(() => { Object.defineProperty(navigator, 'canShare', { value: x => !!(x && x.files) }); Object.defineProperty(navigator, 'share', { value: async x => { let s = ''; new Uint8Array(await x.files[0].arrayBuffer()).forEach(c => { s += String.fromCharCode(c); }); window.__sent = { name: x.files[0].name, data: btoa(s) }; } }); }); await p.goto(U + '#apply-housing-2'); await p.waitForSelector('[data-v="afm"]');
   for (const [k, v] of Object.entries(VALS)) { await p.fill(`[data-v="${k}"]`, v); await p.press(`[data-v="${k}"]`, 'Tab'); }
   ok(!(await p.locator('.err:not([hidden])').count()), 'right details show no error'); await p.click('#anext'); await wait(800); if (/-2$/.test(p.url())) { await p.click('#anext'); await wait(800); }
   ok(/-3$/.test(p.url()), 'on to the papers'); await p.waitForSelector('.paper');
-  const [d] = await Promise.all([p.waitForEvent('download', { timeout: 20000 }), p.click('[data-act="apdf"]')]); await d.saveAs('out/paper.pdf'); const head = fs.readFileSync('out/paper.pdf'); ok(head.slice(0, 5).toString() === '%PDF-' && head.length > 5000, `PDF made: ${d.suggestedFilename()} ${head.length} bytes`);
+  ok(!(await p.locator('[data-act="apdf"]').count()), 'no plain download on an iPhone'); await p.click('[data-act="ashare"]'); await p.waitForFunction(() => window.__sent, null, { timeout: 20000 }); const f = await p.evaluate(() => window.__sent), head = Buffer.from(f.data, 'base64'); fs.writeFileSync('out/paper.pdf', head); ok(head.slice(0, 5).toString() === '%PDF-' && head.length > 5000, `PDF handed to the phone: ${f.name} ${head.length} bytes`);
   await p.click('#anext'); await wait(600); ok(/-4$/.test(p.url()), 'on to the last step'); const b2 = await p.evaluate(() => window.__bad); ok(!b2.length, 'the whole application without errors ' + b2.slice(0, 5).join(' | '));
   const kept = await p.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage })); ok(!Object.values(VALS).some(v => kept.includes(v)), 'nothing personal is kept');
   await p.goto(U + '#alerts'); await wait(400); console.log('calendar links', await p.evaluate(() => [...document.querySelectorAll('#ways a')].map(a => a.href).slice(0, 2).join(' '))); await b.close();

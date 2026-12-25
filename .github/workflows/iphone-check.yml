@@ -23,8 +23,8 @@ jobs:
       - if: always()
         run: |
           sw_vers | tee out/versions.txt; xcodebuild -version | tee -a out/versions.txt
-          node tests/iphone.js taps 2>&1 | tee out/taps.txt
           node tests/iphone.js simulator 2>&1 | tee out/simulator.txt
+          node tests/iphone.js taps 2>&1 | tee out/taps.txt
         timeout-minutes: 30
         continue-on-error: true
       - if: always()

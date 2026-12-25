@@ -7,14 +7,20 @@ final class Taps: XCTestCase {
 
     func shot(_ name: String) { try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/ios-out/t-\(name).png")) }
     func say(_ ok: Bool, _ text: String) { print((ok ? "TAPS ok   " : "TAPS FAIL ") + text) }
-    func open(_ hash: String) { XCUIDevice.shared.system.open(URL(string: "http://localhost:8123/#" + hash)!); sleep(6) }
+    func open(_ hash: String) { XCUIDevice.shared.system.open(URL(string: "http://localhost:8123/#" + hash)!); sleep(10) }
     func button(_ start: String) -> XCUIElement { web.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch }
     func field(_ label: String) -> XCUIElement { web.textFields.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch }
     func text(_ part: String) -> Bool { web.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch.waitForExistence(timeout: 6) }
 
+    /// Brings the element into the part of the page that is not covered by the keyboard or the address bar, as a person would, and taps it.
     @discardableResult func tap(_ e: XCUIElement, _ name: String) -> Bool {
-        guard e.waitForExistence(timeout: 10) else { say(false, "not there: " + name); shot("missing"); return false }
-        for _ in 0..<10 where !e.isHittable { web.swipeUp(velocity: .slow) }
+        guard e.waitForExistence(timeout: 30) else { say(false, "not there: " + name); shot("missing-" + name); return false }
+        let at = { (y: Double) in self.safari.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: y)) }
+        for _ in 0..<16 {
+            let keys = safari.keyboards.firstMatch, low = keys.exists ? keys.frame.minY - 75 : safari.frame.height - 120, y = e.frame.midY
+            if y > 120 && y < low { break }
+            if y >= low { at(0.45).press(forDuration: 0.05, thenDragTo: at(0.22)) } else { at(0.22).press(forDuration: 0.05, thenDragTo: at(0.45)) }
+        }
         e.tap(); return true
     }
     /// Closes whatever the phone opened over the page.
@@ -35,9 +41,9 @@ final class Taps: XCTestCase {
     }
 
     func testApplication() {
-        safari.launch(); sleep(5); open("apply-housing-2")
+        safari.launch(); sleep(8); open("apply-housing-2")
         for (label, value) in [("Επώνυμο", "Παπαδοπούλου"), ("Όνομα", "Μαρία"), ("ΑΦΜ", "012345670")] {
-            let f = field(label); if tap(f, label) { sleep(1); f.typeText(value); shot(label == "ΑΦΜ" ? "numbers" : "typing") }
+            let f = field(label); if tap(f, label) { sleep(2); f.typeText(value); shot(label == "ΑΦΜ" ? "numbers" : "typing") }
         }
         say(field("Επώνυμο").value as? String == "Παπαδοπούλου", "typing: \(field("Επώνυμο").value ?? "")")
         tap(button("Συνέχεια"), "next"); sleep(2); if !text("Τα έγγραφά σας") { tap(button("Συνέχεια"), "next") }
@@ -56,7 +62,7 @@ final class Taps: XCTestCase {
     }
 
     func testAssistant() {
-        safari.launch(); sleep(5); open("home")
+        safari.launch(); sleep(8); open("home")
         tap(button("Βοηθός"), "assistant"); sleep(2); shot("assistant")
         let i = field("Γράψτε"); if tap(i, "assistant box") { sleep(2); shot("assistant-keyboard"); i.typeText("έχω 2 παιδιά και νοικιάζω"); shot("assistant-typed") }
         tap(web.buttons.matching(NSPredicate(format: "label IN %@", ["Ρωτήστε", "Αποστολή"])).firstMatch, "send"); sleep(2); shot("assistant-answer")

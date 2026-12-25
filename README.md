@@ -19,6 +19,7 @@ Everything runs on the visitor's device. There is no server, no account and no d
 A push to `main` runs the tests and publishes the site in about half a minute. If a test fails, nothing is published. The site is also rebuilt every night.
 Tests: `for t in engine blanks assistant talk notify apply; do node tests/$t.js; done`
 To try the Android app on an emulator, push to the branch `app-check`; screenshots and logs appear in `app-check-results`. It checks official pages, copy buttons, papers and the reminders themselves.
+To try the website on an iPhone, push to the branch `iphone-check`; screenshots and logs appear in `iphone-check-results`. Neither check marks itself as failed: read the logs, lines that start with FAIL are problems.
 
 New app version: raise `versionCode` and `versionName` in `app/build.gradle.kts` and push. When the new file is out, set `DATA.apk.v` in `web/data.js` to the same `versionCode`: older apps then show "New version of the app". Most changes do not need this, because the app opens the live website.
 
