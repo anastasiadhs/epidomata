@@ -109,6 +109,7 @@
     winTitle: { el: 'Windows', en: 'Windows' },
     winSteps: { el: ['Ανοίξτε αυτή τη σελίδα στον υπολογιστή, με Microsoft Edge ή Google Chrome.', 'Πατήστε το εικονίδιο εγκατάστασης δεξιά στη γραμμή διευθύνσεων. Αν δεν το βλέπετε, ανοίξτε το μενού του browser και βρείτε την «Εγκατάσταση» της σελίδας ως εφαρμογής.', 'Πατήστε «Εγκατάσταση». Ο οδηγός μπαίνει στο μενού Έναρξη σαν κανονικό πρόγραμμα.'], en: ['Open this page on your computer with Microsoft Edge or Google Chrome.', 'Click the install icon at the right of the address bar. If you do not see it, open the browser menu and look for “Install” this page as an app.', 'Click “Install”. The guide appears in the Start menu like any other program.'] },
     winBtn: { el: 'Εγκατάσταση στα Windows', en: 'Install on Windows' },
+    winAsk: { el: 'Στο παράθυρο που ανοίγει πατήστε «Εγκατάσταση».', en: 'In the window that opens, press “Install”.' },
     pcBtn: { el: 'Εγκατάσταση σε αυτή τη συσκευή', en: 'Install on this device' },
     winNote: { el: 'Ενημερώνεται αυτόματα κάθε μέρα.', en: 'It updates itself every day.' },
     winDone: { el: 'Ο οδηγός είναι εγκατεστημένος σε αυτή τη συσκευή.', en: 'The guide is installed on this device.' },
@@ -386,7 +387,7 @@
     const url = window.DATA.apk && window.DATA.apk.url;
     const android = url ? `<div class="platform"><h3>${esc(T('andTitle'))}</h3><ol class="plain">${UI.apkSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="gobtns"><a class="btn" href="${esc(url)}" rel="noopener noreferrer">${esc(T('apkBtn'))} ↓</a></div><p class="gohint">${esc(T('apkOld'))}</p></div>` : '';
     const ios = `<div class="platform"><h3>${esc(T('iosTitle'))}</h3><ol class="plain">${UI.iosSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="gohint">${esc(T('iosNote'))}</p></div>`;
-    const win = `<div class="platform"><h3>${esc(T('winTitle'))}</h3>${standalone() ? `<p>${esc(T('winDone'))}</p>` : install ? `<div class="gobtns"><button type="button" class="btn" id="btnInstall">${esc(T(isWin ? 'winBtn' : 'pcBtn'))}</button></div>` : `<ol class="plain">${UI.winSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`}<p class="gohint">${esc(T('winNote'))}</p></div>`;
+    const win = `<div class="platform"><h3>${esc(T('winTitle'))}</h3>${standalone() ? `<p>${esc(T('winDone'))}</p>` : install ? `<div class="gobtns"><button type="button" class="btn" id="btnInstall">${esc(T(isWin ? 'winBtn' : 'pcBtn'))}</button></div><p>${esc(T('winAsk'))}</p>` : `<ol class="plain">${UI.winSteps[S.lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`}<p class="gohint">${esc(T('winNote'))}</p></div>`;
     box.hidden = false;
     const mine = isAndroid ? android : isIos ? ios : win, rest = [win, android, ios].filter(x => x !== mine).join(''), open = !!S.open.others;
     box.innerHTML = `<h2>${esc(T('apkTitle'))}</h2><p>${esc(T('apkLead'))}</p>${mine}<div class="others"><button type="button" class="grp-head" data-act="fold" aria-expanded="${open}" aria-controls="fold_others"><h3>${esc(T('otherDev'))}</h3><span class="chev" aria-hidden="true"></span></button>${foldHTML('fold_others', open, `<div class="platforms">${rest}</div>`)}</div>`;

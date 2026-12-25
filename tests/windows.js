@@ -11,7 +11,6 @@ Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 $b=[System.Windows.Forms.SystemInformation]::VirtualScreen
 $m=New-Object System.Drawing.Bitmap $b.Width,$b.Height
 $g=[System.Drawing.Graphics]::FromImage($m);$g.CopyFromScreen($b.Left,$b.Top,0,0,$m.Size);$m.Save($o);"$($b.Width) $($b.Height)"`, path.join(OUT, n + '.png'));
-const keys = k => ps('keys', 'param($k)\nAdd-Type -AssemblyName System.Windows.Forms\n[System.Windows.Forms.SendKeys]::SendWait($k)', k);
 const click = (x, y) => ps('click', `param($x,$y)
 Add-Type @"
 using System.Runtime.InteropServices;
@@ -30,7 +29,7 @@ const links = () => ps('links', UTF + 'Get-ChildItem "$env:APPDATA\\Microsoft\\W
   await p.evaluate(() => document.querySelector('#apkcard').scrollIntoView({ block: 'center' })); await wait(800); console.log('screen', shot('1-offer'));
   const own = async () => { for (const x of ctx.pages()) try { if (x.url().startsWith(U) && await x.evaluate(() => matchMedia('(display-mode: standalone)').matches)) return x; } catch (e) { /* closed */ } return null; };
   let app = null;
-  if (offer) { p.click('#btnInstall').catch(() => {}); await wait(4000); shot('2-question'); keys('{ENTER}'); for (let i = 0; i < 20 && !app; i++) { await wait(1000); app = await own(); } await wait(2500); shot('3-installed'); }
+  if (offer) { p.click('#btnInstall').catch(() => {}); await wait(4000); shot('2-question'); click(485, 399); /* "Install": the other button is the highlighted one */ for (let i = 0; i < 20 && !app; i++) { await wait(1000); app = await own(); } await wait(2500); shot('3-installed'); }
   if (!ok(!!app, 'one click on "install" and it opens in its own window')) {
     const s = await b.newBrowserCDPSession(); try { await s.send('PWA.install', { manifestId: U + 'index.html', installUrlOrBundleUrl: U }); await s.send('PWA.launch', { manifestId: U + 'index.html' }); } catch (e) { console.log('second way:', e.message.slice(0, 200)); }
     for (let i = 0; i < 20 && !app; i++) { await wait(1000); app = await own(); } await wait(2000); shot('3-installed'); console.log('second way worked:', !!app);
