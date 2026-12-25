@@ -1,5 +1,6 @@
-# Opens the website in the iPhone's browser. Push the branch "iphone-check" to start it;
-# the pictures and the logs end up in the branch "iphone-check-results". It never marks itself as failed: read the logs.
+# Opens the website in the iPhone's browser. Push the branch "iphone-check" to start it. The pictures and logs end up in the
+# branches "iphone-check-engine" and, when the commit message contains [simulator], "iphone-check-results".
+# It never marks itself as failed: read the logs.
 name: Check the website on an iPhone
 on:
   push:
@@ -8,7 +9,26 @@ on:
 permissions:
   contents: write
 jobs:
+  # Safari's engine, on Linux: quick.
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p out; node tools/calendar.js && node tools/pages.js && git checkout web/index.html
+          npm i --no-save --no-package-lock playwright > /dev/null 2>&1; npx playwright install --with-deps webkit > /tmp/install.txt 2>&1 || tail -5 /tmp/install.txt
+          node tests/iphone.js webkit 2>&1 | tee out/webkit.txt
+      - if: always()
+        run: |
+          git config user.name "iphone-check"; git config user.email "iphone-check@users.noreply.github.com"
+          mv out /tmp/out; git checkout -q --orphan iphone-check-engine; git rm -rfq --cached . ; mv /tmp/out out; git add -f out; git commit -qm "iPhone check, engine"; git push -qf origin iphone-check-engine
+  # Safari itself on a simulated iPhone, on a Mac: slow, and a Mac is not always free.
   safari:
+    if: contains(github.event.head_commit.message, '[simulator]') || github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
@@ -18,14 +38,10 @@ jobs:
           node-version: 22
       - run: |
           mkdir -p out; node tools/calendar.js && node tools/pages.js && git checkout web/index.html
-          npm i --no-save --no-package-lock playwright > /dev/null 2>&1; npx playwright install webkit 2>&1 | tail -1
-          node tests/iphone.js webkit 2>&1 | tee out/webkit.txt
-      - if: always()
-        run: |
           sw_vers | tee out/versions.txt; xcodebuild -version | tee -a out/versions.txt
           node tests/iphone.js simulator 2>&1 | tee out/simulator.txt
           node tests/iphone.js taps 2>&1 | tee out/taps.txt
-        timeout-minutes: 30
+        timeout-minutes: 38
         continue-on-error: true
       - if: always()
         run: |

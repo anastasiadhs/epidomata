@@ -176,7 +176,7 @@
         const f = await file(ps);
         if (can('paper')) { native().paper(f.name, b64(f.bytes), how); say(how === 'save' ? t('saved') : ''); return; }
         const blob = new Blob([f.bytes], { type: 'application/pdf' });
-        if (how === 'share') { try { await navigator.share({ files: [new File([blob], f.name, { type: 'application/pdf' })], title: f.name }); } catch (e) { /* closed by the visitor */ } say(''); return; }
+        if (how === 'share') { try { await navigator.share({ files: [new File([blob], f.name, { type: 'application/pdf' })], title: f.name }); say(''); return; } catch (e) { if (e && e.name === 'AbortError') { say(''); return; } /* closed by the visitor; for any other reason the file is offered the plain way */ } }
         download(blob, f.name); say(t('saved'));
       } catch (e) { say(t('pdfErr')); }
     }
