@@ -3,7 +3,7 @@
  * kind: 'official' = a public-authority page, 'press' = news report of a decision or law.
  */
 window.DATA = {
-  verified: { el: '25 Δεκεμβρίου 2026', en: '25 December 2026' },
+  verified: { el: '26 Δεκεμβρίου 2026', en: '26 December 2026' },
   cats: {
     family: { el: 'Οικογένεια', en: 'Family' },
     housing: { el: 'Στέγαση & ενέργεια', en: 'Housing & energy' },
@@ -136,9 +136,9 @@ window.DATA = {
       },
       apply: { el: ['Δεν υπάρχει αίτηση. Ο ιδιοκτήτης δηλώνει το μισθωτήριο και εσείς δηλώνετε το ενοίκιο στο Ε1.', 'Η ΑΑΔΕ ελέγχει τα κριτήρια και πιστώνει το ποσό αυτόματα.'], en: ['There is no application. The landlord declares the lease and you declare the rent in your E1.', 'AADE checks the criteria and pays automatically.'] },
       docs: { el: 'Δεν απαιτούνται· ελέγξτε ότι το μισθωτήριο είναι δηλωμένο.', en: 'None required. Check that the lease is declared.' },
-      timing: { el: 'Πληρωμή τον Νοέμβριο για ενοίκια του προηγούμενου έτους. Όσοι το δικαιούνται αλλά δεν πληρώθηκαν (λάθος IBAN ή ελλιπές Ε1) έχουν διορία για διορθώσεις έως 31/12/2026, με νέα πληρωμή που αναμένεται στις 31/1/2027.', en: 'Paid in November for the previous year’s rent. If you qualify but were not paid (wrong IBAN or incomplete E1), you can fix it until 31 Dec 2026; the extra payment is expected on 31 Jan 2027.' },
+      timing: { el: 'Πληρωμή τον Νοέμβριο για ενοίκια του προηγούμενου έτους. Όσοι το δικαιούνται αλλά δεν πληρώθηκαν μπορούν να διορθώσουν το Ε1 του 2025 έως 30/12/2026 και το IBAN ή τα ειδικά δικαιολογητικά έως 31/12/2026. Η νέα πληρωμή αναμένεται έως 31/1/2027.', en: 'Paid in November for the previous year’s rent. If you qualify but were not paid you can amend your 2025 E1 until 30 Dec 2026, and your IBAN or special documents until 31 Dec 2026. The extra payment is expected by 31 Jan 2027.' },
       note: { el: 'Τα όρια περιουσίας στις οδηγίες της ΑΑΔΕ έχουν διατύπωση που επιδέχεται δύο αναγνώσεις· ο έλεγχος εδώ δείχνει «έλεγχος» όταν είστε ανάμεσά τους.', en: 'The AADE property-limit wording can be read two ways. The check here says “to check” when you fall between them.' },
-      src: [{ kind: 'official', t: { el: 'ΑΑΔΕ – Συχνές ερωτήσεις επιστροφής ενοικίου (Νοέμβριος 2026)', en: 'AADE – Rent refund FAQ (November 2026)' }, u: 'https://www.aade.gr/sites/default/files/2026-11/FAQs_epistrofi_enoikiou_v2.pdf' }, { kind: 'press', t: { el: 'News247 – Διορθώσεις έως 31 Δεκεμβρίου', en: 'News247 – Corrections until 31 December' }, u: 'https://www.news247.gr/oikonomia/epistrofi-enoikiou-nea-efkairia-gia-30-000-dikaiouxous-oi-diorthoseis-kai-i-pliromi/' }],
+      src: [{ kind: 'official', t: { el: 'ΑΑΔΕ – Συχνές ερωτήσεις επιστροφής ενοικίου (Νοέμβριος 2026)', en: 'AADE – Rent refund FAQ (November 2026)' }, u: 'https://www.aade.gr/sites/default/files/2026-11/FAQs_epistrofi_enoikiou_v2.pdf' }, { kind: 'press', t: { el: 'News247 – Διορθώσεις έως 31 Δεκεμβρίου', en: 'News247 – Corrections until 31 December' }, u: 'https://www.news247.gr/oikonomia/epistrofi-enoikiou-nea-efkairia-gia-30-000-dikaiouxous-oi-diorthoseis-kai-i-pliromi/' }, { kind: 'press', t: { el: 'TaxRevenue – Απόφαση Α.1293/2026: Ε1 έως 30 Δεκεμβρίου', en: 'TaxRevenue – Decision A.1293/2026: E1 by 30 December' }, u: 'https://taxrevenue.gr/%CE%B5%CF%80%CE%B9%CF%83%CF%84%CF%81%CE%BF%CF%86%CE%AE-%CE%B5%CE%BD%CE%BF%CE%B9%CE%BA%CE%AF%CE%BF%CF%85-2026-%CE%B4%CE%B9%CE%BF%CF%81%CE%B8%CF%8E%CF%83%CE%B5%CE%B9%CF%82-%CF%83%CF%84%CE%BF-%CE%B51/' }],
     },
     {
       id: 'heating', cat: 'housing', body: 'ΑΑΔΕ',
@@ -325,7 +325,7 @@ window.DATA.benefits.push(
 // g: 'open' = can apply or act now, 'soon' = expected later.
 window.DATA.status = {
   a21: [{ to: '2027-01-15', g: 'open', el: 'Αιτήσεις έως 15/1/2027', en: 'Apply by 15 Jan 2027' }, { g: 'soon', el: 'Περιμένουμε να ανοίξουν οι αιτήσεις του 2027', en: 'Waiting for the 2027 applications to open' }],
-  rent: [{ to: '2026-12-31', g: 'open', el: 'Δεν πληρωθήκατε; Διορθώσεις έως 31/12/2026', en: 'Not paid yet? Fix errors by 31 Dec 2026' }, { to: '2027-01-31', g: 'soon', el: 'Συμπληρωματική πληρωμή: αναμένεται 31/1/2027', en: 'Extra payment expected on 31 Jan 2027' }, { g: 'soon', el: 'Επόμενη πληρωμή: Νοέμβριος 2027', en: 'Next payment: November 2027' }],
+  rent: [{ to: '2026-12-30', g: 'open', el: 'Δεν πληρωθήκατε; Ε1 έως 30/12, IBAN έως 31/12', en: 'Not paid yet? E1 by 30 Dec, IBAN by 31 Dec' }, { to: '2026-12-31', g: 'open', el: 'Δεν πληρωθήκατε; IBAN και δικαιολογητικά έως 31/12', en: 'Not paid yet? IBAN and documents by 31 Dec' }, { to: '2027-01-31', g: 'soon', el: 'Συμπληρωματική πληρωμή: αναμένεται 31/1/2027', en: 'Extra payment expected on 31 Jan 2027' }, { g: 'soon', el: 'Επόμενη πληρωμή: Νοέμβριος 2027', en: 'Next payment: November 2027' }],
   birth: [{ g: 'open', el: 'Αίτηση μέσα σε 3 μήνες από τη γέννηση', en: 'Apply within 3 months of the birth' }],
   maternity: [{ g: 'open', el: 'Αίτηση μέσα σε 8 μήνες από τη γέννηση', en: 'Apply within 8 months of the birth' }],
   protection: [{ g: 'open', el: 'Αίτηση μέσα σε 60 ημέρες από την ειδική άδεια', en: 'Apply within 60 days of the special leave' }],
@@ -538,6 +538,7 @@ window.DATA.slug = {
 };
 // Latest changes, newest first (keep about 12). id is optional and links to the benefit.
 window.DATA.log = [
+  { d: '2026-12-26', id: 'rent', el: 'Επιστροφή ενοικίου: όσοι δεν πληρώθηκαν διορθώνουν το Ε1 έως 30/12 και το IBAN έως 31/12.', en: 'Rent refund: if you were not paid, amend your E1 by 30 Dec and your IBAN by 31 Dec.' },
   { d: '2026-12-25', el: 'Προστέθηκαν 9 παροχές, ανάμεσά τους γονική άδεια, επίδομα ασθενείας, έξοδα κηδείας και Youth Pass.', en: 'Added 9 benefits, including parental leave, sickness benefit, funeral expenses and Youth Pass.' },
   { d: '2026-12-23', id: 'heating', el: 'Επίδομα θέρμανσης: πληρώθηκε η προκαταβολή σε όσους έκαναν αίτηση.', en: 'Heating allowance: the advance was paid to those who applied.' },
   { d: '2026-12-22', id: 'a21', el: 'Επίδομα παιδιού Α21: άνοιξε ξανά για αιτήσεις έως 15/1/2027.', en: 'Child benefit A21: reopened for applications until 15 Jan 2027.' }

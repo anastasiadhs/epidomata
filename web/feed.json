@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "benefits": [
   {
    "id": "a21",
@@ -219,6 +219,15 @@
   }
  ],
  "events": [
+  {
+   "benefit": "rent",
+   "type": "deadline",
+   "date": "2026-12-30",
+   "title": {
+    "el": "Επιστροφή ενοικίου: διορθώσεις Ε1 έως 30/12",
+    "en": "Rent refund: amend your E1 by 30 Dec"
+   }
+  },
   {
    "benefit": "rent",
    "type": "deadline",
